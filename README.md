@@ -93,7 +93,7 @@ Each of those chunks moves through an ordered pipeline: structure starts and ref
 
 ![All 441 chunks progressing through spawn-region preparation](Plots/seed_loading.gif)
 
-The large panel now follows the full spawn region until all 441 chunks expose their generated terrain. The smaller tracker separates the cyan 21 by 21 spawn square from the surrounding generation dependencies. Its square waves are a deterministic presentation of concurrent work, not a claim about the exact order chosen by worker threads.
+The left panel follows the 21 by 21 spawn region at exact 1:1 block resolution (336 by 336 blocks on seed `314159`, overridable via `--seed`) as each chunk transitions visually across blueprint starts, flat biomes, sculpted elevation noise, surface terrain, coastlines, forest features, daylight shading, and `FULL`. The right panel pairs the 45 by 45 dependency-halo tracker with a live stacked stage bar using one unified color key, driven by a deterministic dependency-constrained async frontier rather than a rigid concentric square wave.
 
 <details>
 <summary>Why the outer tracker does not finish uniformly</summary>
@@ -134,11 +134,11 @@ The candidate chunk is then $c_x=dR_x+J_x$ and $c_z=dR_z+J_z$.
 
 ### The Overworld grid
 
-![Overworld structure candidates across seed 42](Plots/structure_placement.gif)
+![Overworld structure placement across seed 42](Plots/structure_placement.gif)
 
-The map spans 3,280 by 3,280 chunks, or 52,480 blocks on each side. It contains candidates for villages, desert and jungle pyramids, swamp huts, pillager outposts, igloos, woodland mansions, ocean monuments, shipwrecks, ocean ruins, and ruined portals. Each family keeps its own spacing, separation, salt, and offset rule.
+The map zooms to a legible 8 by 8 village-region span (256 by 256 chunks, or 4,096 by 4,096 blocks on seed 42) over smooth hillshaded Java 1.16.1 biomes, so the 32 by 32 chunk region grid and local coastlines remain clear (for 52,000-block exploration, use the interactive Seed Atlas below). All eleven Overworld structure families follow their exact Java 1.16.1 spacing, separation, salt, and uniform versus triangular spread rules.
 
-Pillager outposts apply their one-in-five source roll and nearby-village exclusion. The remaining markers stay at the candidate stage so the map does not pretend that every later biome or terrain check has already happened. The fixed inset shows the local geometry that disappears at the full-map scale, while the terrain underneath supplies exact seed-42 biome and base-height context.
+Solid markers show biome-viable structures passing Cubiomes 1.16.1 `isViableStructurePos` (plus the Pillager Outpost 1/5 roll and nearby-village exclusion), while faint `x` markers show candidates rejected by the biome gate. The top-right panel magnifies the active scanning region, highlighting its candidate window, excluded separation strip, rolled offset, and gate outcome in real time.
 
 ### Fortresses and bastions share a dice roll
 
@@ -153,7 +153,7 @@ Ruined portals use a separate 25 by 25 grid and a separate random sequence. Shar
 
 ![Nether fortress, bastion, and ruined-portal candidates](Plots/multi_structure_generation.gif)
 
-This map uses the same 52,480-block span as the Overworld figure. Its background evaluates the four 1.16.1 Double Perlin fields and chooses among the five Nether multi-noise biomes. Lava is sampled separately at Y=31; it is terrain, not a sixth biome. Bastions exclude basalt deltas at their later biome gate, while the candidate arithmetic remains visible for every structure family.
+This map covers a 6 by 6 shared-region span (162 by 162 chunks, or 2,592 by 2,592 blocks on seed 42) over hillshaded Java 1.16.1 Multi-Noise biomes, navigable cave-floor relief, and the Y=31 lava sea. The shared 27 by 27 fortress/bastion grid (solid gold) sits over the independent 25 by 25 ruined-portal grid (dotted violet). Coral crosses mark bastion candidates rejected specifically by basalt deltas, while the right-hand panels magnify the active 27 by 27 region and animate the live `nextInt(5)` roll alongside the running 40/60 convergence count.
 
 ### Why strongholds form rings
 
@@ -168,7 +168,7 @@ The ring index $i$ moves the baseline outward, while the random term moves an in
 
 ![The eight stronghold rings and a first-ring biome search](Plots/stronghold_rings.png)
 
-The large panel shows all 128 pre-search candidates. The first-ring detail adds the 112-block biome-search neighborhood around each preliminary point. Minecraft can move a stronghold within that neighborhood before fixing its start, so an Eye of Ender targets the adjusted structure rather than the ideal ring coordinate. The first candidate ring spans 1,408 to 2,688 blocks from the origin.
+Panel (a) shows all 128 seeded ring candidates over hillshaded seed-42 biomes. Panel (b) zooms into the first ring (1,408 to 2,688 blocks), pairing each preliminary candidate and its dashed 112-block biome-search circle with the relocated Java 1.16.1 stronghold positions (cyan diamonds). Because `locateBiome()` consumes draws from the same `Random` stream in Java 1.16.1, Stronghold #1 snaps inside its 112-block neighborhood while Strongholds #2 and #3 also reflect that shared-RNG shift.
 
 ## The End at three scales
 
@@ -204,7 +204,7 @@ The start qualifies only when $H_{\min}\geq60$.
 
 ![End City candidates tested against generated End heights](Plots/end_structure_generation.png)
 
-The left panel marks qualified starts over the generated End surface. Cyan diamonds belong to the separate outer-gateway direction model; they are not End City points. The right panel exposes the height field and the four-sample gate directly: grey crosses fail, purpur squares pass, and the pale contour marks height 60. No marker represents an End ship.
+The left panel marks qualified End City starts (purpur squares) and the 20 modeled outer-gateway endpoints (cyan diamonds) over high-resolution hillshaded End stone and the 20 by 20 chunk placement grid. The right panel exposes the `WORLD_SURFACE_WG` height field and four-sample gate directly: coral crosses fail ($H_{\min}<60$), purpur squares pass ($H_{\min}\geq60$), the white contour marks height 60, and the gold box highlights one 20 by 20 region with its 9 by 9 triangular candidate window. No marker represents an End ship.
 
 ## How the dragon finds its way home
 

@@ -903,14 +903,16 @@ def create_trajectory_ensemble_animation(
         limits=88, island_alpha=0.48,
     )
 
+    heatmap_cmap = plt.get_cmap('viridis').copy()
+    heatmap_cmap.set_bad(alpha=0.0)
     image = axis.imshow(
-        np.zeros_like(cumulative[0]), origin='lower',
+        np.ma.masked_all(cumulative[0].shape, dtype=float), origin='lower',
         extent=(bins[0], bins[-1], bins[0], bins[-1]),
-        cmap='viridis',
+        cmap=heatmap_cmap,
         norm=PowerNorm(
             gamma=0.64, vmin=0.0, vmax=color_ceiling, clip=True,
         ),
-        interpolation='bilinear', alpha=0.74, zorder=2.8,
+        interpolation='bilinear', alpha=0.82, zorder=2.8,
     )
     lines = LineCollection(
         [], linewidths=0.78, colors=COLORS['cyan'],
@@ -997,7 +999,9 @@ def create_trajectory_ensemble_animation(
                 visible_prefix[:, 1], visible_prefix[:, 0], bins=(bins, bins),
             )
             current_frequency += partial > 0
-        image.set_data(current_frequency)
+        image.set_data(np.ma.masked_where(
+            current_frequency <= 0.0, current_frequency,
+        ))
         recent_start = max(0, shown - 28)
         recent_paths = [
             paths[index] for index in range(recent_start, shown)

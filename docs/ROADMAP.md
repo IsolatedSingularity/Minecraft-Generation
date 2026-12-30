@@ -68,11 +68,11 @@ This roadmap tracks the phased cleanup, accuracy hardening, visual redesign, and
    - Record updated source hashes, seeds, and parameters in `Plots/manifest.json`.
 
 **Phase 2 Testing & QA Gates:**
-- [ ] **Visual inspection QA**: Extract and inspect static PNGs + start/mid/end frames of every regenerated GIF and rendered SVG for legibility, contrast, legend-map agreement, and zero text overlap.
-- [ ] **Numerical accuracy QA**: Verify rendered Overworld/Nether candidate coordinates in `structure_placement.py` and `multi_structure_generation.py` match the Cubiomes 1.16.1 oracle (both raw candidates and biome-viable subset).
-- [ ] **Any-seed smoke QA**: Render sample outputs for at least 2 distinct seeds (positive and negative 64-bit) to confirm zero hardcoded seed assumptions.
-- [ ] **Asset budget & timing QA**: Verify `tests/test_assets.py` passes (dimensions, frame counts, loop timing, file-size budgets, manifest freshness).
-- [ ] **Memory regression check**: Confirm sequential full `render_all.py` completes cleanly without runaway figure retention.
+- [x] **Visual inspection QA**: Visually inspected all 3 upgraded PNGs (`brownian_noise_composition.png`, `stronghold_rings.png`, `end_structure_generation.png`), extracted frames of all 4 updated GIFs (`structure_placement.gif`, `multi_structure_generation.gif`, `seed_loading.gif`, `dragon_trajectory_ensemble.gif`), and XML-validated all 4 native vector SVGs—catching and fixing label overlaps, edge-region terrain padding, and palette drift.
+- [x] **Numerical accuracy QA**: Verified rendered Overworld and Nether candidates and viability against the Java 1.16.1 Cubiomes WASM oracle (`tests/test_cubiomes_parity.py`, 41/41 passing).
+- [x] **Any-seed smoke QA**: Rendered LCG, Brownian, Strongholds, Overworld, Nether, and Spawn Region for both positive (`1337`) and signed 64-bit negative (`-735619973123456789`) seeds cleanly with zero hardcoded seed assumptions.
+- [x] **Asset budget & timing QA**: `tests/test_assets.py` passes with tighter file-size budgets (`structure_placement.gif` 15.39 MB vs. 29.82 MB; `multi_structure_generation.gif` 12.24 MB vs. 27.63 MB; total `Plots/` down to 101.51 MB from 230.7 MB).
+- [x] **Memory & manifest hygiene**: `Code/render_all.py` calls `plt.close('all')` + `gc.collect()` after every render target and updates `Plots/manifest.json` with current SHA-256 source hashes.
 
 ---
 

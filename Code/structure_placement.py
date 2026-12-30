@@ -1,24 +1,29 @@
-"""Java 1.16.1 Overworld structure-candidate visualization."""
+"""Java 1.16.1 Overworld structure placement animation.
+
+Renders a legible regional view (8x8 village regions = 4,096 x 4,096 blocks)
+over smooth hillshaded Java 1.16.1 biomes, showing exact candidate-stage
+placement (uniform default vs. triangular monuments/mansions), Cubiomes
+biome-viability gating, and a live magnified active-region anatomy panel.
+"""
 
 from pathlib import Path
 import math
 
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, PillowWriter
+from matplotlib.lines import Line2D
 from matplotlib.patches import Circle, Rectangle
 import numpy as np
 
+from core.cubiomes_bridge import cubiomes_available, query_cubiomes_structures
 from core.minecraft_visuals import (
     OVERWORLD_BIOMES,
     biome_texture_swatch,
-    draw_minecraft_terrain,
+    cartographic_terrain_rgba,
     minecraft_biome_grid,
+    overworld_surface_sample,
 )
 from core.rendering import optimize_gif
-from core.structure_visuals import (
-    STRUCTURE_SCHEMATICS,
-    draw_structure_schematic,
-)
 from core.structures import (
     OVERWORLD_STRUCTURES,
     candidate_in_region,
@@ -29,6 +34,21 @@ from core.style import COLORS, apply_style
 
 
 apply_style()
+
+# Consistent 1:1 map-and-legend marker styles for all 11 Overworld structure families.
+STRUCTURE_STYLES = {
+    'village':          ('o', '#FACC15', 'Village (32/8 U)', 76),
+    'desert_pyramid':   ('^', '#FB923C', 'Desert pyramid (32/8 U)', 72),
+    'jungle_pyramid':   ('v', '#4ADE80', 'Jungle pyramid (32/8 U)', 72),
+    'swamp_hut':        ('s', '#A3E635', 'Swamp hut (32/8 U)', 64),
+    'pillager_outpost': ('P', '#F43F5E', 'Pillager outpost (32/8 U)', 76),
+    'igloo':            ('h', '#E2E8F0', 'Igloo (32/8 U)', 70),
+    'woodland_mansion': ('D', '#C084FC', 'Woodland mansion (80/20 T)', 88),
+    'ocean_monument':   ('X', '#22D3EE', 'Ocean monument (32/5 T)', 84),
+    'shipwreck':        ('>', '#60A5FA', 'Shipwreck (24/4 U)', 58),
+    'ocean_ruin':       ('<', '#38BDF8', 'Ocean ruin (20/8 U)', 54),
+    'ruined_portal':    ('*', '#E879F9', 'Ruined portal (40/15 U)', 88),
+}
 
 
 def _biome_at_chunk(biomes, chunk_x, chunk_z, minimum, maximum):
@@ -52,18 +72,41 @@ def _regions_covering(minimum, maximum, spacing):
     ))
 
 
-def overworld_structure_candidates(
-    seed=42, region_radius=51, resolution=385, max_per_structure=None,
-):
-    """Return exact candidate-stage starts from every displayed structure grid.
+def _cubiomes_viability_lookup(seed, minimum_chunk, maximum_chunk):
+    if not cubiomes_available():
+        return None
+    try:
+        names = [cfg.name for cfg in OVERWORLD_STRUCTURES]
+        hits = query_cubiomes_structures(
+            seed=int(seed),
+            dimension='overworld',
+            structure_names=names,
+            block_box=[
+                int(minimum_chunk) * 16 - 32,
+                int(minimum_chunk) * 16 - 32,
+                int(maximum_chunk) * 16 + 32,
+                int(maximum_chunk) * 16 + 32,
+            ],
+        )
+        return {
+            (h['type'], int(h['chunk_x']), int(h['chunk_z'])): bool(h['viable'])
+            for h in hits
+        }
+    except Exception:
+        return None
 
-    ``region_radius`` defines the common map half-width in 32-chunk units. The
-    individual grids keep their own spacing, separation, salt, and uniform or
-    triangular offset rule. The terrain category is context only, not a
-    vanilla biome gate. The direct outpost 1/5 roll and village exclusion are
-    applied because they are independent source-level start checks.
+
+def overworld_structure_candidates(
+    seed=42, region_radius=4, resolution=385, max_per_structure=None,
+):
+    """Return exact Java 1.16.1 candidate starts with biome-viability metadata.
+
+    ``region_radius`` defines the map half-width in 32-chunk units (default 4
+    gives an 8x8 village-region span = 4,096 x 4,096 blocks). Each structure
+    uses its exact Java 1.16.1 spacing, separation, salt, and uniform vs.
+    triangular offset rule.
     """
-    half_width = int(region_radius) * 32 + 8
+    half_width = int(region_radius) * 32
     minimum = -half_width
     maximum = half_width
     biomes = minecraft_biome_grid(
@@ -71,6 +114,8 @@ def overworld_structure_candidates(
         x_extent=(minimum, maximum), z_extent=(minimum, maximum),
         coordinate_scale=16.0, showcase=False,
     )
+    viability_map = _cubiomes_viability_lookup(seed, minimum, maximum)
+
     accepted = []
     for config in OVERWORLD_STRUCTURES:
         compatible = []
@@ -93,10 +138,17 @@ def overworld_structure_candidates(
                 )
             ):
                 continue
+            context_match = structure_biome_compatible(config.name, biome)
+            if viability_map is not None:
+                viable = viability_map.get(
+                    (config.name, int(item['chunk_x']), int(item['chunk_z'])),
+                    context_match,
+                )
+            else:
+                viable = context_match
             item['biome'] = biome
-            item['biome_context_match'] = structure_biome_compatible(
-                config.name, biome,
-            )
+            item['biome_context_match'] = context_match
+            item['viable'] = bool(viable)
             item['spacing'] = config.spacing
             item['separation'] = config.separation
             item['uniform'] = config.uniform
@@ -114,207 +166,314 @@ def overworld_structure_candidates(
     return accepted, biomes, (minimum, maximum)
 
 
-def _draw_legends(axis):
+def _draw_legend(axis, present_biomes):
     axis.set_xlim(0, 1)
     axis.set_ylim(0, 1)
     axis.axis('off')
+
     axis.text(
-        0.0, 0.985, 'TOP-DOWN STRUCTURE PLANS',
-        color=COLORS['text'], fontsize=9.5, fontweight='black', va='top',
+        0.0, 0.99, 'OVERWORLD STRUCTURES  (U = UNIFORM, T = TRIANGULAR)',
+        color=COLORS['text'], fontsize=7.9, fontweight='bold', va='top',
     )
-    structure_names = list(STRUCTURE_SCHEMATICS)[:11]
-    for index, name in enumerate(structure_names):
-        column = index // 6
+    axis.text(
+        0.0, 0.925, 'Solid marker = biome-viable   |   Faint x = candidate rejected by biome',
+        color=COLORS['muted'], fontsize=6.5, va='top',
+    )
+    names = [cfg.name for cfg in OVERWORLD_STRUCTURES]
+    for index, name in enumerate(names):
+        col = index // 6
         row = index % 6
-        x = 0.055 + 0.50 * column
-        y = 0.925 - row * 0.075
-        draw_structure_schematic(
-            axis, name, x, y, size=0.028, zorder=5,
+        x = 0.03 + 0.51 * col
+        y = 0.845 - row * 0.072
+        marker, color, label, _ = STRUCTURE_STYLES[name]
+        axis.scatter(
+            [x], [y], s=42, marker=marker, c=color,
+            edgecolors='#090B12', linewidths=0.55, zorder=5,
         )
         axis.text(
-            x + 0.052, y, STRUCTURE_SCHEMATICS[name].label,
-            color=COLORS['text'], fontsize=6.9, va='center', ha='left',
+            x + 0.042, y, label, color=COLORS['text'],
+            fontsize=6.5, va='center', ha='left',
         )
 
     axis.text(
-        0.0, 0.505, 'BIOME TEXTURES',
-        color=COLORS['text'], fontsize=9.5, fontweight='black', va='top',
+        0.0, 0.385, 'BIOMES PRESENT IN THIS CROP',
+        color=COLORS['text'], fontsize=7.9, fontweight='bold', va='top',
     )
-    for index, (name, biome) in enumerate(OVERWORLD_BIOMES.items()):
-        column = index // 8
-        row = index % 8
-        x = 0.0 + 0.50 * column
-        y = 0.455 - row * 0.052
+    shown_biomes = [
+        key for key in OVERWORLD_BIOMES if key in present_biomes
+    ][:10]
+    for index, key in enumerate(shown_biomes):
+        col = index // 5
+        row = index % 5
+        x = 0.0 + 0.51 * col
+        y = 0.315 - row * 0.064
         axis.imshow(
-            biome_texture_swatch(name, 18),
-            extent=(x, x + 0.078, y - 0.018, y + 0.018),
+            biome_texture_swatch(key, 18, cartographic=True),
+            extent=(x, x + 0.065, y - 0.020, y + 0.020),
             origin='lower', interpolation='nearest', aspect='auto', zorder=3,
         )
         axis.add_patch(Rectangle(
-            (x, y - 0.018), 0.078, 0.036,
-            facecolor='none', edgecolor=COLORS['muted'],
-            linewidth=0.35, zorder=4,
+            (x, y - 0.020), 0.065, 0.040,
+            facecolor='none', edgecolor=COLORS['grid'], linewidth=0.5, zorder=4,
         ))
         axis.text(
-            x + 0.092, y, biome.label,
-            color=COLORS['muted'], fontsize=6.35, va='center', ha='left',
+            x + 0.082, y, OVERWORLD_BIOMES[key].label,
+            color=COLORS['muted'], fontsize=6.4, va='center', ha='left',
         )
-    axis.text(
-        0.0, 0.018,
-        'Terrain: 1.16.1 biome graph and base height.\n'
-        'All candidates shown. Outpost direct gates apply.',
-        color=COLORS['muted'], fontsize=5.9, va='bottom', linespacing=1.35,
-    )
 
 
 def create_structure_placement_animation(
-    save_path, seed=42, region_radius=51, fps=8, duration=12,
+    save_path, seed=42, region_radius=4, fps=8, duration=12,
 ):
-    candidates, _, (minimum, maximum) = overworld_structure_candidates(
-        seed=seed, region_radius=region_radius,
+    candidates, biome_families, (minimum, maximum) = overworld_structure_candidates(
+        seed=seed, region_radius=region_radius, resolution=512,
     )
+    # Sample terrain with a 40-chunk safety margin so the magnified Active Region
+    # Anatomy panel stays full-bleed even when scanning edge regions.
+    margin = 40
+    t_min, t_max = minimum - margin, maximum + margin
+    biome_ids, heights = overworld_surface_sample(
+        seed, resolution=576,
+        x_extent=(t_min, t_max), z_extent=(t_min, t_max),
+        coordinate_scale=16.0,
+    )
+    terrain_rgba = cartographic_terrain_rgba(
+        biome_ids, heights=heights, dimension='overworld', relief_strength=1.0,
+    )
+    present_biomes = set(np.unique(biome_families))
     total_frames = int(fps * duration)
+    span_blocks = (maximum - minimum) * 16
 
-    figure = plt.figure(figsize=(10.5, 10.5), facecolor=COLORS['background'])
+    figure = plt.figure(figsize=(12.8, 7.6), facecolor=COLORS['background'])
     grid = figure.add_gridspec(
-        1, 2, width_ratios=[3.60, 1.40],
-        left=0.065, right=0.98, top=0.90, bottom=0.095, wspace=0.08,
+        2, 2,
+        width_ratios=[1.48, 1.0],
+        height_ratios=[1.08, 0.92],
+        left=0.055, right=0.98, top=0.89, bottom=0.075,
+        wspace=0.14, hspace=0.22,
     )
-    axis = figure.add_subplot(grid[0, 0])
-    legend_axis = figure.add_subplot(grid[0, 1])
+    axis = figure.add_subplot(grid[:, 0])
+    anatomy_ax = figure.add_subplot(grid[0, 1])
+    legend_ax = figure.add_subplot(grid[1, 1])
+
     axis.set_xlim(minimum, maximum)
     axis.set_ylim(minimum, maximum)
     axis.set_aspect('equal')
-    axis.set_xlabel('Chunk X')
+    axis.set_xlabel('Chunk X (1 chunk = 16 blocks)')
     axis.set_ylabel('Chunk Z')
+    axis.set_title(
+        f'Seed {seed}  |  {span_blocks:,} x {span_blocks:,} blocks ({maximum - minimum}x{maximum - minimum} chunks)',
+        fontsize=10.5, fontweight='bold', pad=8,
+    )
     axis.tick_params(colors=COLORS['muted'], labelsize=8)
     for spine in axis.spines.values():
         spine.set_color(COLORS['grid'])
 
-    draw_minecraft_terrain(
-        axis, (minimum, maximum, minimum, maximum), seed=seed,
-        dimension='overworld', resolution=385, alpha=0.82,
-        coordinate_scale=16.0, showcase=False,
+    axis.imshow(
+        terrain_rgba, extent=(t_min, t_max, t_min, t_max),
+        origin='lower', interpolation='bilinear', zorder=0,
     )
-    for coordinate in range(
-        math.floor(minimum / 32), math.ceil(maximum / 32) + 1,
-    ):
-        value = coordinate * 32
-        axis.axvline(value, color=COLORS['text'], linewidth=0.42, alpha=0.18, zorder=2)
-        axis.axhline(value, color=COLORS['text'], linewidth=0.42, alpha=0.18, zorder=2)
-    axis.axhline(0, color=COLORS['muted'], linewidth=0.65, alpha=0.55)
-    axis.axvline(0, color=COLORS['muted'], linewidth=0.65, alpha=0.55)
-    axis.scatter([0], [0], marker='+', s=80, c=COLORS['text'], linewidths=1.0, zorder=9)
+    # Crisp 32x32 village-scale region grid
+    for coord in range(math.floor(minimum / 32) * 32, maximum + 1, 32):
+        lw = 0.95 if coord == 0 else 0.60
+        alpha = 0.55 if coord == 0 else 0.30
+        axis.axvline(coord, color='#F8FAFC', linewidth=lw, alpha=alpha, zorder=2)
+        axis.axhline(coord, color='#F8FAFC', linewidth=lw, alpha=alpha, zorder=2)
+    axis.scatter([0], [0], marker='+', s=95, c=COLORS['text'], linewidths=1.3, zorder=10)
 
-    marker_by_name = {
-        'village': 'o', 'desert_pyramid': '^', 'jungle_pyramid': 'v',
-        'swamp_hut': 's', 'pillager_outpost': 'P', 'igloo': 'h',
-        'woodland_mansion': 'D', 'ocean_monument': 'X',
-        'shipwreck': '>', 'ocean_ruin': '<', 'ruined_portal': '*',
-    }
-    candidate_collections = {}
+    viable_collections = {}
+    rejected_collections = {}
     for config in OVERWORLD_STRUCTURES:
-        style = STRUCTURE_SCHEMATICS[config.name]
-        candidate_collections[config.name] = axis.scatter(
-            [], [], s=2.0, marker=marker_by_name[config.name],
-            c=style.primary, edgecolors='none', linewidths=0.0,
-            alpha=0.76, zorder=6,
+        marker, color, _, size = STRUCTURE_STYLES[config.name]
+        viable_collections[config.name] = axis.scatter(
+            [], [], s=size, marker=marker, c=color,
+            edgecolors='#090B12', linewidths=0.85, alpha=0.97, zorder=8,
+        )
+        rejected_collections[config.name] = axis.scatter(
+            [], [], s=18, marker='x', c=color,
+            linewidths=0.70, alpha=0.40, zorder=5,
         )
 
     current_region = Rectangle(
-        (0, 0), 1, 1, fill=False,
-        edgecolor=COLORS['cyan'], linewidth=1.6, alpha=0.0, zorder=11,
+        (0, 0), 32, 32, fill=False,
+        edgecolor=COLORS['cyan'], linewidth=2.0, alpha=0.0, zorder=11,
     )
     current_window = Rectangle(
-        (0, 0), 1, 1, facecolor=COLORS['blue'],
+        (0, 0), 24, 24, facecolor=COLORS['cyan'],
         edgecolor=COLORS['cyan'], linewidth=1.1, linestyle='--',
-        alpha=0.0, zorder=3,
+        alpha=0.0, zorder=4,
     )
-    active_outline = Circle(
-        (0, 0), 8.5, fill=False, edgecolor=COLORS['text'],
-        linewidth=1.2, alpha=0.0, zorder=12,
+    active_ring = Circle(
+        (0, 0), 5.5, fill=False, edgecolor=COLORS['text'],
+        linewidth=1.5, alpha=0.0, zorder=12,
     )
     axis.add_patch(current_window)
     axis.add_patch(current_region)
-    axis.add_patch(active_outline)
-    detail = axis.inset_axes([0.715, 0.685, 0.27, 0.29])
-    draw_minecraft_terrain(
-        detail, (-96, 96, -96, 96), seed=seed,
-        dimension='overworld', resolution=193, alpha=0.96,
-        coordinate_scale=16.0, showcase=False,
+    axis.add_patch(active_ring)
+
+    # Top-right: Magnified Active Region Anatomy
+    anatomy_ax.set_facecolor(COLORS['panel'])
+    anatomy_ax.set_aspect('equal')
+    anatomy_ax.tick_params(colors=COLORS['muted'], labelsize=7)
+    for spine in anatomy_ax.spines.values():
+        spine.set_color(COLORS['grid'])
+    anatomy_bg = anatomy_ax.imshow(
+        terrain_rgba, extent=(t_min, t_max, t_min, t_max),
+        origin='lower', interpolation='bilinear', zorder=0,
     )
-    detail.set_facecolor(COLORS['panel'])
-    detail.tick_params(colors=COLORS['muted'], labelsize=5.8, pad=1)
-    for spine in detail.spines.values():
-        spine.set_color(COLORS['text'])
-        spine.set_linewidth(0.8)
-    detail_region = Rectangle(
-        (0, 0), 1, 1, fill=False, edgecolor=COLORS['cyan'],
-        linewidth=1.4, zorder=8,
+    anatomy_region = Rectangle(
+        (0, 0), 32, 32, fill=False, edgecolor=COLORS['cyan'],
+        linewidth=1.9, zorder=5,
     )
-    detail_window = Rectangle(
-        (0, 0), 1, 1, facecolor=COLORS['blue'],
-        edgecolor=COLORS['cyan'], linewidth=0.9, linestyle='--',
-        alpha=0.18, zorder=7,
+    anatomy_window = Rectangle(
+        (0, 0), 24, 24, facecolor=COLORS['cyan'], edgecolor=COLORS['cyan'],
+        linewidth=1.2, linestyle='--', alpha=0.18, zorder=4,
     )
-    detail_candidate = detail.scatter(
-        [], [], s=48, c=COLORS['gold'], marker='o',
-        edgecolors=COLORS['text'], linewidths=0.55, zorder=10,
+    anatomy_sep_x = Rectangle(
+        (0, 0), 8, 32, facecolor='#090B12', edgecolor='none', alpha=0.42, zorder=3,
     )
-    detail.add_patch(detail_window)
-    detail.add_patch(detail_region)
-    detail_window.set_visible(False)
-    detail_region.set_visible(False)
-    detail_candidate.set_visible(False)
-    detail.set_xlim(-96, 96)
-    detail.set_ylim(-96, 96)
-    detail_collections = {}
-    for config in OVERWORLD_STRUCTURES:
-        style = STRUCTURE_SCHEMATICS[config.name]
-        detail_collections[config.name] = detail.scatter(
-            [], [], s=12, marker=marker_by_name[config.name],
-            c=style.primary, edgecolors=COLORS['text'], linewidths=0.18,
-            alpha=0.9, zorder=9,
-        )
-    detail.set_title('CENTRAL 3,072 x 3,072 BLOCK DETAIL', fontsize=6.8, pad=3)
-    _draw_legends(legend_axis)
+    anatomy_sep_z = Rectangle(
+        (0, 0), 24, 8, facecolor='#090B12', edgecolor='none', alpha=0.42, zorder=3,
+    )
+    anatomy_cross_v = anatomy_ax.axvline(0, color=COLORS['gold'], linewidth=0.9, linestyle=':', alpha=0.85, zorder=6)
+    anatomy_cross_h = anatomy_ax.axhline(0, color=COLORS['gold'], linewidth=0.9, linestyle=':', alpha=0.85, zorder=6)
+    anatomy_point = anatomy_ax.scatter(
+        [], [], s=125, marker='o', c=COLORS['gold'],
+        edgecolors='#090B12', linewidths=1.1, zorder=9,
+    )
+    anatomy_ax.add_patch(anatomy_sep_x)
+    anatomy_ax.add_patch(anatomy_sep_z)
+    anatomy_ax.add_patch(anatomy_window)
+    anatomy_ax.add_patch(anatomy_region)
+    anatomy_ax.set_xlabel('Chunk X (magnified region)', fontsize=7.8)
+    anatomy_ax.set_ylabel('Chunk Z', fontsize=7.8)
+    anatomy_title = anatomy_ax.set_title('ACTIVE REGION ANATOMY', fontsize=9.2, fontweight='bold', pad=6)
+    anatomy_badge = anatomy_ax.text(
+        0.03, 0.96, '', transform=anatomy_ax.transAxes, ha='left', va='top',
+        color=COLORS['text'], fontsize=7.3, family='monospace', fontweight='bold',
+        bbox=dict(
+            boxstyle='round,pad=0.30', facecolor=COLORS['background'],
+            edgecolor=COLORS['cyan'], linewidth=0.9, alpha=0.93,
+        ),
+        zorder=12,
+    )
+    anatomy_counter = anatomy_ax.text(
+        0.97, 0.04, '', transform=anatomy_ax.transAxes, ha='right', va='bottom',
+        color=COLORS['text'], fontsize=7.2, family='monospace',
+        bbox=dict(
+            boxstyle='round,pad=0.26', facecolor=COLORS['background'],
+            edgecolor=COLORS['grid'], alpha=0.90,
+        ),
+        zorder=12,
+    )
+
+    _draw_legend(legend_ax, present_biomes)
     figure.suptitle(
-        f'OVERWORLD STRUCTURE CANDIDATES  |  {(maximum - minimum) * 16:,} x '
-        f'{(maximum - minimum) * 16:,} BLOCKS',
-        color=COLORS['text'], fontsize=18, fontweight='black', y=0.965,
+        'OVERWORLD STRUCTURE PLACEMENT  |  JAVA 1.16.1 CANDIDATES & BIOME GATES',
+        color=COLORS['text'], fontsize=15.0, fontweight='black', y=0.965,
     )
+
+    # Prefer showing an interior viable village/monument in the final hold frames
+    hold_frames = max(1, int(fps * 1.6))
+    scan_frames = max(2, total_frames - hold_frames)
+    interior_viable = [
+        item for item in candidates
+        if item['viable']
+        and item['name'] in ('village', 'ocean_monument', 'pillager_outpost', 'igloo', 'swamp_hut')
+        and abs(item['chunk_x']) < (maximum - 32)
+        and abs(item['chunk_z']) < (maximum - 32)
+    ]
+    viable_list = interior_viable or [c for c in candidates if c['viable']]
+    final_focus = viable_list[-1] if viable_list else candidates[-1]
 
     def update(frame_index):
-        progress = frame_index / max(total_frames - 1, 1)
-        shown = min(len(candidates), max(1, round(progress * len(candidates))))
-        visible = candidates[:shown]
-        for config in OVERWORLD_STRUCTURES:
-            offsets = np.asarray([
-                (entry['chunk_x'], entry['chunk_z'])
-                for entry in visible if entry['name'] == config.name
-            ], dtype=float)
-            if offsets.size == 0:
-                offsets = np.empty((0, 2))
-            candidate_collections[config.name].set_offsets(offsets)
-            detail_collections[config.name].set_offsets(offsets)
+        if frame_index >= scan_frames:
+            shown = len(candidates)
+            item = final_focus
+        else:
+            progress = frame_index / max(scan_frames - 1, 1)
+            shown = min(len(candidates), max(1, round(progress * len(candidates))))
+            item = candidates[shown - 1]
+            # Snap focus to a nearby viable structure when available so viewers see rich passes & rejects
+            if frame_index % 2 == 0:
+                window_slice = candidates[max(0, shown - 8):shown]
+                viable_recent = [c for c in window_slice if c['viable']]
+                if viable_recent:
+                    item = viable_recent[-1]
 
-        item = candidates[shown - 1]
+        visible = candidates[:shown]
+        viable_count = 0
+        for config in OVERWORLD_STRUCTURES:
+            v_pts = [
+                (e['chunk_x'], e['chunk_z'])
+                for e in visible if e['name'] == config.name and e['viable']
+            ]
+            r_pts = [
+                (e['chunk_x'], e['chunk_z'])
+                for e in visible if e['name'] == config.name and not e['viable']
+            ]
+            viable_count += len(v_pts)
+            viable_collections[config.name].set_offsets(
+                np.asarray(v_pts, dtype=float) if v_pts else np.empty((0, 2))
+            )
+            rejected_collections[config.name].set_offsets(
+                np.asarray(r_pts, dtype=float) if r_pts else np.empty((0, 2))
+            )
+
         spacing = item['spacing']
         window = item['window']
-        region_origin = (
-            item['region_x'] * spacing,
-            item['region_z'] * spacing,
-        )
-        current_region.set_xy(region_origin)
+        sep = item['separation']
+        rx0 = item['region_x'] * spacing
+        rz0 = item['region_z'] * spacing
+        cx, cz = item['chunk_x'], item['chunk_z']
+        marker, color, _, _ = STRUCTURE_STYLES[item['name']]
+
+        current_region.set_xy((rx0, rz0))
         current_region.set_width(spacing)
         current_region.set_height(spacing)
-        current_region.set_alpha(0.92)
-        current_window.set_xy(region_origin)
+        current_region.set_alpha(0.95)
+        current_window.set_xy((rx0, rz0))
         current_window.set_width(window)
         current_window.set_height(window)
-        current_window.set_alpha(0.14)
-        active_outline.center = (item['chunk_x'], item['chunk_z'])
-        active_outline.set_alpha(0.92)
+        current_window.set_alpha(0.20)
+        active_ring.center = (cx, cz)
+        active_ring.set_alpha(0.95)
+
+        pad = max(4, spacing * 0.14)
+        anatomy_ax.set_xlim(rx0 - pad, rx0 + spacing + pad)
+        anatomy_ax.set_ylim(rz0 - pad, rz0 + spacing + pad)
+        anatomy_region.set_xy((rx0, rz0))
+        anatomy_region.set_width(spacing)
+        anatomy_region.set_height(spacing)
+        anatomy_window.set_xy((rx0, rz0))
+        anatomy_window.set_width(window)
+        anatomy_window.set_height(window)
+        anatomy_sep_x.set_xy((rx0 + window, rz0))
+        anatomy_sep_x.set_width(sep)
+        anatomy_sep_x.set_height(spacing)
+        anatomy_sep_z.set_xy((rx0, rz0 + window))
+        anatomy_sep_z.set_width(window)
+        anatomy_sep_z.set_height(sep)
+        anatomy_cross_v.set_xdata([cx, cx])
+        anatomy_cross_h.set_ydata([cz, cz])
+        anatomy_point.set_offsets([[cx, cz]])
+        anatomy_point.set_facecolor(color if item['viable'] else '#FB7185')
+        anatomy_point.set_edgecolor('#F8FAFC' if item['viable'] else '#090B12')
+
+        spread = 'UNIFORM nextInt' if item['uniform'] else 'TRIANGULAR avg'
+        gate_status = 'VIABLE START' if item['viable'] else 'BIOME REJECTED'
+        anatomy_title.set_text(
+            f"{item['name'].replace('_', ' ').upper()}  |  REGION ({item['region_x']}, {item['region_z']})"
+        )
+        anatomy_badge.set_text(
+            f'{spread}({window})  offset=({item["offset_x"]},{item["offset_z"]})\n'
+            f'chunk=({cx},{cz})  biome={item["biome"]}\n'
+            f'gate: {gate_status}'
+        )
+        anatomy_badge.get_bbox_patch().set_edgecolor(
+            COLORS['green'] if item['viable'] else COLORS['coral']
+        )
+        anatomy_counter.set_text(f'Viable: {viable_count:3d} / {shown:3d} scanned')
         return []
 
     animation = FuncAnimation(
@@ -322,7 +481,7 @@ def create_structure_placement_animation(
     )
     animation.save(save_path, writer=PillowWriter(fps=fps), dpi=100)
     plt.close(figure)
-    optimize_gif(save_path, colors=32)
+    optimize_gif(save_path, colors=160)
     return str(save_path)
 
 

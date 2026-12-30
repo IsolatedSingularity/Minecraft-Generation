@@ -98,23 +98,23 @@ def create_lcg_bit_figure(save_path, dpi=190, seed=42, calls=64):
 
 
 def create_brownian_composition_figure(save_path, dpi=190, seed=42):
-    """Show four weighted spatial octaves and their deterministic sum."""
-    coordinates = np.linspace(-3.2, 3.2, 241)
+    """Show four weighted spatial octaves (each normalized for legibility) and their sum."""
+    coordinates = np.linspace(-3.2, 3.2, 261)
     grid_x, grid_z = np.meshgrid(coordinates, coordinates)
     sampler = SimplexNoise2D(seed)
-    octaves = [
-        (0.5 ** index) * sampler.sample_grid(
+    raw_octaves = [
+        sampler.sample_grid(
             grid_x * (2.0 ** index),
             grid_z * (2.0 ** index),
         )
         for index in range(4)
     ]
+    weights = [0.5 ** index for index in range(4)]
+    octaves = [weight * raw for weight, raw in zip(weights, raw_octaves)]
     combined = np.sum(octaves, axis=0)
-    fields = [*octaves, combined]
-    maximum = max(float(np.max(np.abs(field))) for field in fields)
 
     figure, axes = plt.subplots(
-        2, 3, figsize=(13.4, 7.7), facecolor=COLORS['background'],
+        2, 3, figsize=(13.6, 7.9), facecolor=COLORS['background'],
     )
     image_axes = list(axes.flat[:5])
     titles = (
@@ -122,54 +122,85 @@ def create_brownian_composition_figure(save_path, dpi=190, seed=42):
         r'Octave 1: $\frac{1}{2}\eta(2x,2z)$',
         r'Octave 2: $\frac{1}{4}\eta(4x,4z)$',
         r'Octave 3: $\frac{1}{8}\eta(8x,8z)$',
-        'Weighted sum',
+        'Weighted sum (4 octaves)',
     )
+    badges = (
+        'freq 1x  |  weight 1.000',
+        'freq 2x  |  weight 0.500',
+        'freq 4x  |  weight 0.250',
+        'freq 8x  |  weight 0.125',
+        'true weighted sum',
+    )
+    # Display each octave on its own normalized range [-1, 1] so high-frequency
+    # octaves remain legible instead of fading to flat grey; keep the 1D slice
+    # in true weighted amplitude so relative contributions stay explicit.
+    display_fields = [
+        raw / max(float(np.max(np.abs(raw))), 1e-6) for raw in raw_octaves
+    ]
+    sum_max = max(float(np.max(np.abs(combined))), 1e-6)
+    display_fields.append(combined / sum_max)
+
     image = None
-    for axis, field, title in zip(image_axes, fields, titles):
+    for axis, field, title, badge in zip(image_axes, display_fields, titles, badges):
         image = axis.imshow(
             field, extent=(-3.2, 3.2, -3.2, 3.2), origin='lower',
-            cmap='coolwarm', vmin=-maximum, vmax=maximum,
+            cmap='coolwarm', vmin=-1.0, vmax=1.0,
             interpolation='bilinear',
         )
-        axis.set_title(title, fontsize=10.7, pad=7)
+        axis.set_title(title, fontsize=10.8, pad=7)
         axis.set_xlabel('x')
         axis.set_ylabel('z')
+        axis.text(
+            0.03, 0.96, badge, transform=axis.transAxes,
+            ha='left', va='top', color=COLORS['text'],
+            fontsize=7.3, family='monospace', fontweight='bold',
+            bbox=dict(
+                boxstyle='round,pad=0.22', facecolor=COLORS['background'],
+                edgecolor=COLORS['grid'], alpha=0.86,
+            ),
+        )
         style_axis(axis, equal=True, grid=False)
 
     profile_axis = axes.flat[5]
     center = len(coordinates) // 2
-    for index, field in enumerate(octaves):
+    octave_colors = (COLORS['cyan'], COLORS['gold'], COLORS['coral'], COLORS['violet'])
+    for index, (field, weight, color) in enumerate(zip(octaves, weights, octave_colors)):
         profile_axis.plot(
-            coordinates, field[center], linewidth=1.0,
-            alpha=0.54 + 0.10 * index, label=f'octave {index}',
+            coordinates, field[center], linewidth=1.15, color=color,
+            alpha=0.78, label=f'oct {index} (x{weight:g})',
         )
     profile_axis.plot(
         coordinates, combined[center], color=COLORS['text'],
-        linewidth=2.2, label='sum', zorder=5,
+        linewidth=2.3, label='weighted sum', zorder=5,
     )
-    profile_axis.set_title('One slice through every scale', fontsize=10.7, pad=7)
+    profile_axis.axhline(0.0, color=COLORS['grid'], linewidth=0.8, linestyle=':')
+    profile_axis.set_title('True weighted slice at z = 0', fontsize=10.8, pad=7)
     profile_axis.set_xlabel('x at z = 0')
     profile_axis.set_ylabel('Weighted noise value')
     style_axis(profile_axis, grid=True)
     profile_axis.legend(
-        loc='upper right', ncol=2, fontsize=7.4,
+        loc='upper right', ncol=2, fontsize=7.2,
         facecolor=COLORS['panel'], edgecolor=COLORS['grid'], framealpha=0.92,
     )
 
     figure.subplots_adjust(
-        left=0.06, right=0.985, top=0.875, bottom=0.17,
-        wspace=0.18, hspace=0.33,
+        left=0.06, right=0.985, top=0.87, bottom=0.17,
+        wspace=0.20, hspace=0.34,
     )
     colorbar_axis = figure.add_axes([0.20, 0.065, 0.60, 0.025])
     colorbar = figure.colorbar(image, cax=colorbar_axis, orientation='horizontal')
-    colorbar.set_label('Weighted contribution')
+    colorbar.set_ticks([-1.0, -0.5, 0.0, 0.5, 1.0])
+    colorbar.set_label(
+        'Per-panel normalized amplitude (summed using each octave weight; see 1D slice for true scale)',
+        fontsize=8.6,
+    )
     colorbar.outline.set_edgecolor(COLORS['grid'])
     figure.suptitle(
         'ONE LANDSCAPE, SEVERAL TEMPOS', color=COLORS['text'],
         fontsize=17.5, fontweight='black', y=0.985,
     )
     figure.text(
-        0.5, 0.94, 'Broad shapes carry the weight. Fine scales roughen the edges.',
+        0.5, 0.938, 'Broad shapes carry the weight. Fine scales roughen the edges.',
         ha='center', va='center', color=COLORS['muted'], fontsize=9.5,
         style='italic',
     )

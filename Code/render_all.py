@@ -34,7 +34,7 @@ from mathematical_foundations import (
 )
 from multi_structure_generation import create_multi_structure_animation
 from readme_diagrams import create_readme_diagrams
-from seed_loading import create_seed_loading_animation
+from seed_loading import DEFAULT_SPAWN_SEED, create_seed_loading_animation
 from stronghold_distribution import create_stronghold_distribution
 from structure_placement import create_structure_placement_animation
 
@@ -50,7 +50,7 @@ def _sha256_file(path):
 def _target_specs(plots, seed=None):
     """Return ordered renderer definitions with outputs and source dependencies."""
     default_seed = 42 if seed is None else int(seed)
-    spawn_seed = -4172144997902289642 if seed is None else int(seed)
+    spawn_seed = DEFAULT_SPAWN_SEED if seed is None else int(seed)
     return [
         {
             'id': 'readme_diagrams',

@@ -17,10 +17,10 @@ RENDERED_GIFS = {
     'dragon_takeoff.gif': (900, 500, 80),
     # The 3.2 s final hold is coalesced into the final optimized GIF frame.
     'dragon_trajectory_ensemble.gif': (1400, 800, 220),
-    # Unchanged wave cells are coalesced while their timing is retained.
-    'seed_loading.gif': (1200, 700, 20),
-    'structure_placement.gif': (1000, 1000, 90),
-    'multi_structure_generation.gif': (1000, 1000, 80),
+    # Unchanged wave/hold frames are coalesced while loop timing is preserved.
+    'seed_loading.gif': (1200, 700, 45),
+    'structure_placement.gif': (1200, 720, 70),
+    'multi_structure_generation.gif': (1200, 720, 50),
 }
 
 README_ASSETS = (
@@ -48,9 +48,10 @@ class AssetIntegrityTests(unittest.TestCase):
     def test_retained_gifs_decode_and_are_bounded(self):
         maximum_sizes = {
             'dragon_pathfinding_hero.gif': 32 * 1024 * 1024,
-            'dragon_trajectory_ensemble.gif': 55 * 1024 * 1024,
-            'structure_placement.gif': 35 * 1024 * 1024,
-            'multi_structure_generation.gif': 32 * 1024 * 1024,
+            'dragon_trajectory_ensemble.gif': 40 * 1024 * 1024,
+            'structure_placement.gif': 20 * 1024 * 1024,
+            'multi_structure_generation.gif': 20 * 1024 * 1024,
+            'seed_loading.gif': 8 * 1024 * 1024,
         }
         for name, dimensions in RENDERED_GIFS.items():
             minimum_width, minimum_height, minimum_frames = dimensions
