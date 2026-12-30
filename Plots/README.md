@@ -7,12 +7,13 @@ This directory contains only the active publication figures, animations, vector 
 | File | Generator | Description |
 |---|---|---|
 | `dragon_pathfinding_hero.gif` | `Code/dragon_pathfinding.py` | Slate Card 24-node graph pathfinding, all 11 Java 1.16.1 dragon phases, crystal HUD, and steering effects |
+| `dragon_pathfinding.gif` | Legacy archive (`1280x720`, 25 fps) | Original fast diamond-dragon pathfinding animation preserved at the bottom of `README.md` |
 | `dragon_holding_strafe.gif` | `Code/dragon_pathfinding.py` | Slate Card detail clip: holding pattern and fireball strafing |
 | `dragon_landing_perch.gif` | `Code/dragon_pathfinding.py` | Slate Card detail clip: landing approach, sitting phases, and charging player |
 | `dragon_takeoff.gif` | `Code/dragon_pathfinding.py` | Slate Card detail clip: damage-triggered takeoff and return to outer ring |
-| `dragon_trajectory_ensemble.gif` | `Code/dragon_pathfinding.py` | Slate Card 480-route landing ensemble with zero-masked occupancy and top 10 legal-edge usage |
-| `lcg_bit_extraction.png` | `Code/mathematical_foundations.py` | Slate Card 64 exact 48-bit Java Random updates and high-bit extraction raster |
-| `brownian_noise_composition.png` | `Code/mathematical_foundations.py` | Six-card color-keyed spatial octaves, combined field, and true-scale 1D slice |
+| `dragon_trajectory_ensemble.gif` | `Code/dragon_pathfinding.py` | Slate Card 480-route landing ensemble with zero-masked occupancy and enlarged top 10 legal-edge bars |
+| `lcg_bit_extraction.png` | `Code/mathematical_foundations.py` | Slate Card 48-bit LED register, LSB periodicity strip, and high-bit vs. low-bit 2D phase-space proof |
+| `brownian_noise_composition.png` | `Code/mathematical_foundations.py` | Cumulative 1-to-4 octave topographic build-up, stacked 1D octave waves, and filled `z = 0` elevation profile |
 | `seed_loading.gif` | `Code/seed_loading.py` | Slate Card 1:1 Overworld 21x21 spawn region (seed 314159) beside 45x45 async dependency halo |
 | `seed_loading_nether.gif` | `Code/seed_loading.py` | Compact Nether 21x21 chunk preparation over Multi-Noise biomes and Y=31 lava sea |
 | `seed_loading_end.gif` | `Code/seed_loading.py` | Compact End central-arena chunk preparation showing island and spikes emerging at `FEATURES` |

@@ -13,6 +13,7 @@ PLOTS = ROOT / 'Plots'
 
 RENDERED_GIFS = {
     'dragon_pathfinding_hero.gif': (1200, 700, 420),
+    'dragon_pathfinding.gif': (1200, 680, 1400),
     'dragon_holding_strafe.gif': (900, 500, 88),
     'dragon_landing_perch.gif': (900, 500, 88),
     'dragon_takeoff.gif': (900, 500, 80),
@@ -44,6 +45,7 @@ SVG_ASSETS = (
 
 README_ASSETS = (
     'dragon_pathfinding_hero.gif',
+    'dragon_pathfinding.gif',
     'dragon_holding_strafe.gif',
     'dragon_landing_perch.gif',
     'dragon_takeoff.gif',
@@ -66,6 +68,7 @@ class AssetIntegrityTests(unittest.TestCase):
     def test_retained_gifs_decode_and_are_bounded(self):
         maximum_sizes = {
             'dragon_pathfinding_hero.gif': 32 * 1024 * 1024,
+            'dragon_pathfinding.gif': 16 * 1024 * 1024,
             'dragon_trajectory_ensemble.gif': 40 * 1024 * 1024,
             'structure_placement.gif': 20 * 1024 * 1024,
             'multi_structure_generation.gif': 20 * 1024 * 1024,
@@ -104,6 +107,7 @@ class AssetIntegrityTests(unittest.TestCase):
     def test_deliberately_slow_animations_retain_their_timing(self):
         expected_duration_ranges = {
             'dragon_pathfinding_hero.gif': (43_000, 47_000),
+            'dragon_pathfinding.gif': (58_000, 62_000),
             'dragon_holding_strafe.gif': (7_000, 9_000),
             'dragon_landing_perch.gif': (7_000, 9_000),
             'dragon_takeoff.gif': (7_000, 9_000),
@@ -143,9 +147,10 @@ class AssetIntegrityTests(unittest.TestCase):
         )
         self.assertEqual(plot_media, sorted(README_ASSETS))
         intro_section = root_text.split('## From one seed to a world', 1)[0]
-        self.assertNotIn('Plots/dragon_pathfinding_hero.gif', intro_section)
+        self.assertIn('Plots/dragon_pathfinding_hero.gif', intro_section)
+        self.assertIn('## Legacy Simulation', root_text)
         self.assertTrue(
-            root_text.rstrip().endswith('Plots/dragon_pathfinding_hero.gif)')
+            root_text.rstrip().endswith('Plots/dragon_pathfinding.gif)')
         )
 
     def test_svg_diagrams_and_legends_are_valid_xml_at_native_width(self):

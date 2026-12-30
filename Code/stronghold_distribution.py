@@ -32,8 +32,8 @@ from core.strongholds import generate_stronghold_candidates
 apply_design_system()
 
 RING_COLORS = [
-    '#FB7185', '#F59E72', '#F6C85F', '#A5D66A',
-    '#43D9C2', '#65C7F7', '#A78BFA', '#E879F9',
+    '#2DD4BF', '#22D3EE', '#38BDF8', '#60A5FA',
+    '#81B8F8', '#A5CEF9', '#C8E1FA', '#E2EEFA',
 ]
 
 
@@ -76,8 +76,8 @@ def create_stronghold_distribution(save_path, dpi=200, seed=42):
 
     figure = create_card_figure(figsize=(14.4, 8.6))
     add_card(figure, (0.020, 0.036, 0.562, 0.928), accent=RING_COLORS[0])
-    add_card(figure, (0.600, 0.422, 0.380, 0.542), accent=THEME['cyan'])
-    add_card(figure, (0.600, 0.036, 0.380, 0.360), accent=THEME['violet'])
+    add_card(figure, (0.600, 0.422, 0.380, 0.542), accent=THEME['amber'])
+    add_card(figure, (0.600, 0.036, 0.380, 0.360), accent=RING_COLORS[2])
 
     ring_axis = figure.add_axes([0.072, 0.104, 0.490, 0.818])
     first_axis = figure.add_axes([0.650, 0.484, 0.308, 0.442])
@@ -104,11 +104,11 @@ def create_stronghold_distribution(save_path, dpi=200, seed=42):
     for item in first_ring:
         ring_axis.plot(
             [0, item['x']], [0, item['z']],
-            color=THEME['amber'], linewidth=1.0, alpha=0.72, zorder=5,
+            color=RING_COLORS[0], linewidth=1.05, alpha=0.78, zorder=5,
         )
     ring_axis.scatter(
         [0], [0], marker='*', s=185, c=THEME['text'],
-        edgecolors=THEME['amber'], linewidths=0.85, zorder=9,
+        edgecolors=RING_COLORS[0], linewidths=0.85, zorder=9,
     )
     ring_axis.set_xlim(-maximum, maximum)
     ring_axis.set_ylim(-maximum, maximum)
@@ -144,8 +144,8 @@ def create_stronghold_distribution(save_path, dpi=200, seed=42):
     for index, item in enumerate(first_ring, start=1):
         first_axis.add_patch(Circle(
             (item['x'], item['z']), 112, fill=False,
-            edgecolor=THEME['amber'], linewidth=1.35,
-            linestyle='--', alpha=0.96, zorder=7,
+            edgecolor='#E2E8F0', linewidth=1.40,
+            linestyle='--', alpha=0.95, zorder=7,
         ))
         first_axis.plot(
             [0, item['x']], [0, item['z']],
@@ -173,7 +173,7 @@ def create_stronghold_distribution(save_path, dpi=200, seed=42):
         rx = [item['block_x'] for item in relocated_ring1]
         rz = [item['block_z'] for item in relocated_ring1]
         first_axis.scatter(
-            rx, rz, s=96, marker='D', c=THEME['cyan'],
+            rx, rz, s=96, marker='D', c=THEME['amber'],
             edgecolors='#090C14', linewidths=0.9, zorder=10,
         )
         first_axis.annotate(
@@ -181,14 +181,14 @@ def create_stronghold_distribution(save_path, dpi=200, seed=42):
             xy=(relocated_ring1[0]['block_x'], relocated_ring1[0]['block_z']),
             xytext=(first_ring[0]['x'], first_ring[0]['z']),
             arrowprops=dict(
-                arrowstyle='->', color=THEME['cyan'], lw=1.45, shrinkA=5, shrinkB=5,
+                arrowstyle='->', color=THEME['amber'], lw=1.45, shrinkA=5, shrinkB=5,
             ),
             zorder=11,
         )
 
     first_axis.scatter(
         [0], [0], marker='*', s=135, c=THEME['text'],
-        edgecolors=THEME['amber'], linewidths=0.8, zorder=8,
+        edgecolors=RING_COLORS[0], linewidths=0.8, zorder=8,
     )
     first_axis.set_xlim(-first_limit, first_limit)
     first_axis.set_ylim(-first_limit, first_limit)

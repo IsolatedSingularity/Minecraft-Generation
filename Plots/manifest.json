@@ -25,11 +25,11 @@
         },
         "legend_lcg_bits.svg": {
           "exists": true,
-          "bytes": 2014
+          "bytes": 2496
         },
         "legend_brownian_noise.svg": {
           "exists": true,
-          "bytes": 3191
+          "bytes": 3384
         },
         "legend_spawn_statuses.svg": {
           "exists": true,
@@ -58,12 +58,12 @@
       },
       "current_source_hashes": {
         "Code/readme_diagrams.py": "994a0c1d50f8763829a8609999132da2807f2cda88d3e461f409e887fa5f7cb7",
-        "Code/core/svg_legends.py": "924a241f35c70ba393b4c40f3faf9c5a842863e90c63cec04b19d5beed623da2",
+        "Code/core/svg_legends.py": "874d408151ceee0bd0af4fb91e110f69e53216644e107fcd4d51062221ae6448",
         "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       },
       "rendered_source_hashes": {
         "Code/readme_diagrams.py": "994a0c1d50f8763829a8609999132da2807f2cda88d3e461f409e887fa5f7cb7",
-        "Code/core/svg_legends.py": "924a241f35c70ba393b4c40f3faf9c5a842863e90c63cec04b19d5beed623da2",
+        "Code/core/svg_legends.py": "874d408151ceee0bd0af4fb91e110f69e53216644e107fcd4d51062221ae6448",
         "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       }
     },
@@ -97,16 +97,16 @@
       "outputs": {
         "lcg_bit_extraction.png": {
           "exists": true,
-          "bytes": 172086
+          "bytes": 540367
         }
       },
       "current_source_hashes": {
-        "Code/mathematical_foundations.py": "0165c76ca323ad8776ee5c55ddbf7abde17964a570f6b7a6de7973e101b2ec18",
+        "Code/mathematical_foundations.py": "f08c0aa57502e523e126379e07b968456aa30a532875dbf90514c005f78b670d",
         "Code/core/lcg.py": "7480f4416bc4bf2c765a709b0316c6c6f9f9e236288f790502fb16d1b7230d59",
         "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       },
       "rendered_source_hashes": {
-        "Code/mathematical_foundations.py": "0165c76ca323ad8776ee5c55ddbf7abde17964a570f6b7a6de7973e101b2ec18",
+        "Code/mathematical_foundations.py": "f08c0aa57502e523e126379e07b968456aa30a532875dbf90514c005f78b670d",
         "Code/core/lcg.py": "7480f4416bc4bf2c765a709b0316c6c6f9f9e236288f790502fb16d1b7230d59",
         "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       }
@@ -118,16 +118,16 @@
       "outputs": {
         "brownian_noise_composition.png": {
           "exists": true,
-          "bytes": 3215640
+          "bytes": 1625331
         }
       },
       "current_source_hashes": {
-        "Code/mathematical_foundations.py": "0165c76ca323ad8776ee5c55ddbf7abde17964a570f6b7a6de7973e101b2ec18",
+        "Code/mathematical_foundations.py": "f08c0aa57502e523e126379e07b968456aa30a532875dbf90514c005f78b670d",
         "Code/core/end_generation.py": "8311ec86377ba3216c093522041cb7a6dd6b0f1b44bf1d95df81050d245e6467",
         "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       },
       "rendered_source_hashes": {
-        "Code/mathematical_foundations.py": "0165c76ca323ad8776ee5c55ddbf7abde17964a570f6b7a6de7973e101b2ec18",
+        "Code/mathematical_foundations.py": "f08c0aa57502e523e126379e07b968456aa30a532875dbf90514c005f78b670d",
         "Code/core/end_generation.py": "8311ec86377ba3216c093522041cb7a6dd6b0f1b44bf1d95df81050d245e6467",
         "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       }
@@ -139,17 +139,17 @@
       "outputs": {
         "stronghold_rings.png": {
           "exists": true,
-          "bytes": 4459020
+          "bytes": 4478006
         }
       },
       "current_source_hashes": {
-        "Code/stronghold_distribution.py": "ce34232da1eacefd73c44f0ea723ed24f01e4661169262ea63b84e786e439032",
+        "Code/stronghold_distribution.py": "136b9be82a69dd466f7d720b838056db49a40be64e12560e18ebab135b20262c",
         "Code/core/strongholds.py": "531dc586cf4f968015508a736cdda8ddd59b46982535df4500c454132d062a90",
         "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa",
         "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       },
       "rendered_source_hashes": {
-        "Code/stronghold_distribution.py": "ce34232da1eacefd73c44f0ea723ed24f01e4661169262ea63b84e786e439032",
+        "Code/stronghold_distribution.py": "136b9be82a69dd466f7d720b838056db49a40be64e12560e18ebab135b20262c",
         "Code/core/strongholds.py": "531dc586cf4f968015508a736cdda8ddd59b46982535df4500c454132d062a90",
         "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa",
         "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
@@ -189,7 +189,7 @@
         }
       },
       "current_source_hashes": {
-        "Code/dragon_pathfinding.py": "5aea4cb8922d214fd9b3a7f6e1fdc564308ee00fe5458965df461c58136f7657",
+        "Code/dragon_pathfinding.py": "052fe95c225cb03f7a6ad2c87bc70c28736720adfc9451381ca244e92396f102",
         "Code/core/dragon.py": "01163bc7fea5f10e7702819f34c27b8e92143a08b517d3666c5e9c1d394ed1d0",
         "Code/core/end_visuals.py": "4cdf0c54ae5473917500501d0fe5596240b8bdcc0006e666ee9a4c5a063ac86b",
         "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
@@ -220,7 +220,7 @@
         }
       },
       "current_source_hashes": {
-        "Code/dragon_pathfinding.py": "5aea4cb8922d214fd9b3a7f6e1fdc564308ee00fe5458965df461c58136f7657",
+        "Code/dragon_pathfinding.py": "052fe95c225cb03f7a6ad2c87bc70c28736720adfc9451381ca244e92396f102",
         "Code/core/dragon.py": "01163bc7fea5f10e7702819f34c27b8e92143a08b517d3666c5e9c1d394ed1d0",
         "Code/core/end_visuals.py": "4cdf0c54ae5473917500501d0fe5596240b8bdcc0006e666ee9a4c5a063ac86b",
         "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
@@ -239,17 +239,17 @@
       "outputs": {
         "dragon_trajectory_ensemble.gif": {
           "exists": true,
-          "bytes": 21933905
+          "bytes": 23054043
         }
       },
       "current_source_hashes": {
-        "Code/dragon_pathfinding.py": "5aea4cb8922d214fd9b3a7f6e1fdc564308ee00fe5458965df461c58136f7657",
+        "Code/dragon_pathfinding.py": "052fe95c225cb03f7a6ad2c87bc70c28736720adfc9451381ca244e92396f102",
         "Code/core/dragon.py": "01163bc7fea5f10e7702819f34c27b8e92143a08b517d3666c5e9c1d394ed1d0",
         "Code/core/end_visuals.py": "4cdf0c54ae5473917500501d0fe5596240b8bdcc0006e666ee9a4c5a063ac86b",
         "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       },
       "rendered_source_hashes": {
-        "Code/dragon_pathfinding.py": "d4eb0a6c250d657c0e965c88c9c59d6c3b9cefb649e795cb6460946b20ca3d55",
+        "Code/dragon_pathfinding.py": "052fe95c225cb03f7a6ad2c87bc70c28736720adfc9451381ca244e92396f102",
         "Code/core/dragon.py": "01163bc7fea5f10e7702819f34c27b8e92143a08b517d3666c5e9c1d394ed1d0",
         "Code/core/end_visuals.py": "4cdf0c54ae5473917500501d0fe5596240b8bdcc0006e666ee9a4c5a063ac86b",
         "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"

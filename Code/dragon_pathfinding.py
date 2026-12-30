@@ -898,10 +898,10 @@ def create_trajectory_ensemble_animation(
 
     apply_design_system()
     figure = create_card_figure(figsize=(13.6, 7.0))
-    add_card(figure, (0.024, 0.042, 0.530, 0.916), accent=THEME['violet'])
-    add_card(figure, (0.574, 0.042, 0.402, 0.916), accent=THEME['teal'])
-    axis = figure.add_axes([0.072, 0.105, 0.456, 0.808])
-    frequency_axis = figure.add_axes([0.654, 0.105, 0.296, 0.808])
+    add_card(figure, (0.022, 0.042, 0.514, 0.916), accent=THEME['violet'])
+    add_card(figure, (0.554, 0.042, 0.424, 0.916), accent=THEME['teal'])
+    axis = figure.add_axes([0.068, 0.105, 0.448, 0.808])
+    frequency_axis = figure.add_axes([0.664, 0.105, 0.292, 0.808])
     _arena_static(
         axis, seed=42, compact=True, axis_off=False,
         limits=88, island_alpha=0.52,
@@ -937,9 +937,9 @@ def create_trajectory_ensemble_animation(
 
     bars = frequency_axis.barh(
         np.arange(len(selected_edges)), np.zeros(len(selected_edges)),
-        height=0.64,
-        color=plt.get_cmap('viridis')(0.0),
-        edgecolor='none', alpha=0.94,
+        height=0.72,
+        color=plt.get_cmap('viridis')(0.32),
+        edgecolor='#090C14', linewidth=0.55, alpha=0.96,
     )
     frequency_axis.set_facecolor(THEME['card'])
     frequency_axis.set_yticks(
@@ -950,29 +950,34 @@ def create_trajectory_ensemble_animation(
     maximum_edge_count = max(float(np.max(selected_edge_counts)), 1.0)
     minimum_edge_count = float(np.min(selected_edge_counts))
     bar_norm = Normalize(
-        vmin=minimum_edge_count,
+        vmin=minimum_edge_count * 0.35,
         vmax=max(maximum_edge_count, minimum_edge_count + 1.0),
         clip=True,
     )
     maximum_final_percentage = 100.0 * maximum_edge_count / trajectories
     bar_axis_limit = min(
         100.0,
-        max(26.0, 5.0 * np.ceil((maximum_final_percentage + 7.0) / 5.0)),
+        max(18.0, 5.0 * np.ceil((maximum_final_percentage + 3.8) / 5.0)),
     )
     frequency_axis.set_xlim(0, bar_axis_limit)
-    frequency_axis.set_xlabel('%', fontsize=8.4)
-    frequency_axis.grid(axis='x', color=THEME['grid'], alpha=0.55, linewidth=0.65)
+    frequency_axis.set_xticks(np.arange(0, bar_axis_limit + 0.1, 5.0))
+    frequency_axis.set_xlabel('%', fontsize=10.8, labelpad=4, color=THEME['text_soft'])
+    frequency_axis.grid(axis='x', color=THEME['grid'], alpha=0.55, linewidth=0.75)
     frequency_axis.set_axisbelow(True)
     for side_name in ('top', 'right'):
         frequency_axis.spines[side_name].set_visible(False)
     for side_name in ('bottom', 'left'):
         frequency_axis.spines[side_name].set_color(THEME['inner_border'])
-        frequency_axis.spines[side_name].set_linewidth(0.9)
-    frequency_axis.tick_params(colors=THEME['muted'], labelsize=8.0, length=0)
+        frequency_axis.spines[side_name].set_linewidth(1.0)
+    frequency_axis.tick_params(axis='x', colors=THEME['muted'], labelsize=10.2, length=3.5, width=0.8)
+    frequency_axis.tick_params(axis='y', colors=THEME['text_soft'], labelsize=11.4, length=0, pad=7)
+    for tick_label in frequency_axis.get_yticklabels():
+        tick_label.set_fontfamily('monospace')
+        tick_label.set_fontweight('bold')
     bar_value_texts = [
         frequency_axis.text(
             0.0, index, '', ha='left', va='center',
-            color=THEME['text_soft'], fontsize=7.8, family='monospace',
+            color=THEME['text'], fontsize=11.0, fontweight='bold', family='monospace',
         )
         for index in range(len(selected_edges))
     ]
@@ -1040,8 +1045,8 @@ def create_trajectory_ensemble_animation(
         for bar, label, value in zip(bars, bar_value_texts, current_edge_counts):
             percentage = 100.0 * float(value) / trajectories
             bar.set_width(percentage)
-            bar.set_facecolor(plt.get_cmap('viridis')(bar_norm(float(value))))
-            label.set_x(min(percentage + 0.6, bar_axis_limit - 3.0))
+            bar.set_facecolor(plt.get_cmap('viridis')(0.30 + 0.68 * bar_norm(float(value))))
+            label.set_x(min(percentage + 0.45, bar_axis_limit - 3.6))
             label.set_text(f'{percentage:4.1f}%')
         return []
 

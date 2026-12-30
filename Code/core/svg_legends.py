@@ -264,34 +264,44 @@ def build_end_legend():
 
 def build_lcg_legend():
     w, h = 880, 56
-    lines = _svg_card_shell(w, h, 'Java 48-bit LCG state and bit raster legend', '#38BDF8')
+    lines = _svg_card_shell(w, h, 'Java 48-bit LCG hardware register and phase space legend', '#38BDF8')
     y = 31.0
-    # 1. State update (cyan line + amber dot)
+    # 1. Returned high bit (47..32)
     lines.append(
-        f'  <line x1="26" y1="{y:.1f}" x2="52" y2="{y:.1f}" stroke="#38BDF8" stroke-width="2.0"/>'
-        f'  <circle cx="39" cy="{y:.1f}" r="4.6" fill="#FBBF24" stroke="#090C14" stroke-width="1.2"/>'
-        f'  <text x="61" y="{y + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="12.0" font-weight="600">State update</text>'
+        f'  <circle cx="31" cy="{y:.1f}" r="8.5" fill="#38BDF8" fill-opacity="0.20"/>'
+        f'  <rect x="25.5" y="{y - 5.5:.1f}" width="11" height="11" rx="2" fill="#38BDF8"/>'
+        f'  <text x="46" y="{y + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="11.8" font-weight="600">Returned (47..32)</text>'
     )
-    # 2. Bit 0
+    # 2. Internal bit (31..4)
     lines.append(
-        f'  <rect x="206" y="{y - 7:.1f}" width="16" height="14" rx="3" fill="#151E2E" stroke="#334155" stroke-width="1.0"/>'
-        f'  <text x="230" y="{y + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="12.0" font-weight="600">Bit 0</text>'
+        f'  <rect x="196" y="{y - 5.5:.1f}" width="11" height="11" rx="2" fill="#768BB4"/>'
+        f'  <text x="215" y="{y + 4.2:.1f}" fill="{MUTED}" font-family="{SANS}" font-size="11.8" font-weight="600">Internal (31..4)</text>'
     )
-    # 3. Bit 1
+    # 3. Periodic low bit (3..0)
     lines.append(
-        f'  <rect x="326" y="{y - 7:.1f}" width="16" height="14" rx="3" fill="#C084FC" stroke="#334155" stroke-width="1.0"/>'
-        f'  <text x="350" y="{y + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="12.0" font-weight="600">Bit 1</text>'
+        f'  <circle cx="352" cy="{y:.1f}" r="8.5" fill="#FB7185" fill-opacity="0.22"/>'
+        f'  <rect x="346.5" y="{y - 5.5:.1f}" width="11" height="11" rx="2" fill="#FB7185"/>'
+        f'  <text x="367" y="{y + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="11.8" font-weight="600">Low bit (3..0)</text>'
     )
-    # 4. High 16 bits (returned)
+    # 4. Bit 0 socket
     lines.append(
-        f'  <rect x="454" y="{y - 7:.1f}" width="20" height="14" rx="3" fill="#38BDF8" fill-opacity="0.22" stroke="#38BDF8" stroke-width="1.3"/>'
-        f'  <line x1="474" y1="{y - 8:.1f}" x2="474" y2="{y + 8:.1f}" stroke="#38BDF8" stroke-width="2.0"/>'
-        f'  <text x="484" y="{y + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="12.0" font-weight="600">Returned (47..32)</text>'
+        f'  <rect x="492" y="{y - 5.5:.1f}" width="11" height="11" rx="2" fill="#132338" stroke="#334155" stroke-width="0.9"/>'
+        f'  <text x="511" y="{y + 4.2:.1f}" fill="{MUTED}" font-family="{SANS}" font-size="11.8" font-weight="600">Bit 0</text>'
     )
-    # 5. Low 32 bits (internal)
+    # 5. High-bit pair
     lines.append(
-        f'  <rect x="668" y="{y - 7:.1f}" width="20" height="14" rx="3" fill="#151E2E" stroke="#475569" stroke-width="1.1"/>'
-        f'  <text x="698" y="{y + 4.2:.1f}" fill="{MUTED}" font-family="{SANS}" font-size="12.0" font-weight="600">Internal (31..0)</text>'
+        f'  <circle cx="590" cy="{y - 3:.1f}" r="2.2" fill="#38BDF8"/>'
+        f'  <circle cx="597" cy="{y + 2:.1f}" r="2.2" fill="#38BDF8"/>'
+        f'  <circle cx="592" cy="{y + 4:.1f}" r="2.2" fill="#38BDF8"/>'
+        f'  <circle cx="598" cy="{y - 4:.1f}" r="2.2" fill="#38BDF8"/>'
+        f'  <text x="609" y="{y + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="11.8" font-weight="600">High-bit pairs</text>'
+    )
+    # 6. Low-bit cycle
+    lines.append(
+        f'  <line x1="734" y1="{y + 3:.1f}" x2="746" y2="{y - 3:.1f}" stroke="#FB7185" stroke-width="1.4" stroke-opacity="0.7"/>'
+        f'  <circle cx="734" cy="{y + 3:.1f}" r="3.4" fill="#FB7185" stroke="#F8FAFC" stroke-width="0.9"/>'
+        f'  <circle cx="746" cy="{y - 3:.1f}" r="3.4" fill="#FB7185" stroke="#F8FAFC" stroke-width="0.9"/>'
+        f'  <text x="758" y="{y + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="11.8" font-weight="600">16-state cycle</text>'
     )
     lines.append('</svg>')
     return '\n'.join(lines) + '\n'
@@ -299,13 +309,13 @@ def build_lcg_legend():
 
 def build_brownian_legend():
     w, h = 880, 92
-    lines = _svg_card_shell(w, h, 'Brownian noise octaves and field scale legend', '#38BDF8')
+    lines = _svg_card_shell(w, h, 'Brownian noise octaves and topographic elevation legend', '#2DD4BF')
     series = [
         ('#38BDF8', 2.4, 'Octave 0 (1x)'),
-        ('#FBBF24', 2.4, 'Octave 1 (1/2)'),
-        ('#FB7185', 2.4, 'Octave 2 (1/4)'),
-        ('#A78BFA', 2.4, 'Octave 3 (1/8)'),
-        ('#F1F5F9', 3.4, 'Weighted sum'),
+        ('#2DD4BF', 2.4, 'Octave 1 (1/2)'),
+        ('#4ADE80', 2.4, 'Octave 2 (1/4)'),
+        ('#FBBF24', 2.4, 'Octave 3 (1/8)'),
+        ('#F8FAFC', 3.4, '4-octave sum'),
     ]
     col_w = (w - 44) / 5.0
     for i, (color, sw, label) in enumerate(series):
@@ -322,21 +332,24 @@ def build_brownian_legend():
 
     lines.append(f'  <line x1="22" y1="48" x2="{w - 22}" y2="48" stroke="{DIVIDER}" stroke-width="1"/>')
     lines.append(
-        '  <defs><linearGradient id="coolwarmGrad" x1="0%" y1="0%" x2="100%" y2="0%">'
-        '<stop offset="0%" stop-color="#3B4CC0"/>'
-        '<stop offset="25%" stop-color="#7B9FF9"/>'
-        '<stop offset="50%" stop-color="#DDDDDD"/>'
-        '<stop offset="75%" stop-color="#F18D6F"/>'
-        '<stop offset="100%" stop-color="#B40426"/>'
+        '  <defs><linearGradient id="topoGrad" x1="0%" y1="0%" x2="100%" y2="0%">'
+        '<stop offset="0%" stop-color="#07111F"/>'
+        '<stop offset="28%" stop-color="#145870"/>'
+        '<stop offset="49%" stop-color="#1D8498"/>'
+        '<stop offset="51%" stop-color="#1D5E4A"/>'
+        '<stop offset="72%" stop-color="#7EA86A"/>'
+        '<stop offset="92%" stop-color="#D9D6AE"/>'
+        '<stop offset="100%" stop-color="#F5F4E6"/>'
         '</linearGradient></defs>'
     )
     lines.append(
-        f'  <text x="150" y="73.5" text-anchor="end" fill="{MUTED}" font-family="{SANS}" font-size="11.6">Normalized field</text>'
-        f'  <text x="206" y="73.5" text-anchor="end" fill="{MUTED}" font-family="{MONO}" font-size="10.6">-1.0</text>'
-        '  <rect x="216" y="63" width="380" height="13" rx="3.5" fill="url(#coolwarmGrad)" stroke="#334155" stroke-width="0.9"/>'
-        f'  <text x="606" y="73.5" fill="{MUTED}" font-family="{MONO}" font-size="10.6">+1.0</text>'
-        f'  <line x1="704" y1="69.5" x2="734" y2="69.5" stroke="#F8FAFC" stroke-width="1.5" stroke-dasharray="3 3"/>'
-        f'  <text x="742" y="73.5" fill="{MUTED}" font-family="{SANS}" font-size="11.5">z = 0 slice</text>'
+        f'  <text x="116" y="73.5" text-anchor="end" fill="{MUTED}" font-family="{SANS}" font-size="11.4">Ocean (-1)</text>'
+        '  <rect x="126" y="63" width="320" height="13" rx="3.5" fill="url(#topoGrad)" stroke="#334155" stroke-width="0.9"/>'
+        f'  <text x="456" y="73.5" fill="{MUTED}" font-family="{SANS}" font-size="11.4">Highland (+1)</text>'
+        f'  <line x1="572" y1="69.5" x2="600" y2="69.5" stroke="#7DD3FC" stroke-width="1.8"/>'
+        f'  <text x="608" y="73.5" fill="{MUTED}" font-family="{SANS}" font-size="11.4">Sea level (0)</text>'
+        f'  <line x1="726" y1="69.5" x2="754" y2="69.5" stroke="#F8FAFC" stroke-width="1.6" stroke-dasharray="3 3"/>'
+        f'  <text x="762" y="73.5" fill="{MUTED}" font-family="{SANS}" font-size="11.4">z = 0 slice</text>'
     )
     lines.append('</svg>')
     return '\n'.join(lines) + '\n'
@@ -344,33 +357,33 @@ def build_brownian_legend():
 
 def build_strongholds_legend():
     w, h = 880, 96
-    lines = _svg_card_shell(w, h, 'Stronghold rings and biome search legend', '#FB7185')
+    lines = _svg_card_shell(w, h, 'Stronghold rings and biome search legend', '#2DD4BF')
     # Row 1: markers
     y1 = 28.0
-    lines.append(_marker_svg('o', 34, y1, '#FB7185', r=6.0, stroke='#F1F5F9'))
+    lines.append(_marker_svg('o', 34, y1, '#2DD4BF', r=6.0, stroke='#F1F5F9'))
     lines.append(f'  <text x="49" y="{y1 + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="12.0" font-weight="600">Ring candidate</text>')
 
     lines.append(
-        f'  <circle cx="238" cy="{y1:.1f}" r="6.8" fill="none" stroke="#FBBF24" stroke-width="1.7" stroke-dasharray="3.5 2.5"/>'
+        f'  <circle cx="238" cy="{y1:.1f}" r="6.8" fill="none" stroke="#E2E8F0" stroke-width="1.7" stroke-dasharray="3.5 2.5"/>'
         f'  <text x="254" y="{y1 + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="12.0" font-weight="600">112m biome search</text>'
     )
 
-    lines.append(_marker_svg('D', 466, y1, '#38BDF8', r=6.0, stroke='#090C14'))
+    lines.append(_marker_svg('D', 466, y1, '#FBBF24', r=6.0, stroke='#090C14'))
     lines.append(f'  <text x="481" y="{y1 + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="12.0" font-weight="600">Relocated stronghold</text>')
 
-    lines.append(_marker_svg('*', 706, y1, '#F1F5F9', r=6.6, stroke='#FBBF24'))
+    lines.append(_marker_svg('*', 706, y1, '#F1F5F9', r=6.6, stroke='#2DD4BF'))
     lines.append(f'  <text x="722" y="{y1 + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="12.0" font-weight="600">World origin</text>')
 
     lines.append(f'  <line x1="22" y1="49" x2="{w - 22}" y2="49" stroke="{DIVIDER}" stroke-width="1"/>')
     rings = [
-        ('#FB7185', 'R1 (3)'),
-        ('#F59E72', 'R2 (6)'),
-        ('#F6C85F', 'R3 (10)'),
-        ('#A5D66A', 'R4 (15)'),
-        ('#43D9C2', 'R5 (21)'),
-        ('#65C7F7', 'R6 (28)'),
-        ('#A78BFA', 'R7 (36)'),
-        ('#E879F9', 'R8 (9)'),
+        ('#2DD4BF', 'R1 (3)'),
+        ('#22D3EE', 'R2 (6)'),
+        ('#38BDF8', 'R3 (10)'),
+        ('#60A5FA', 'R4 (15)'),
+        ('#81B8F8', 'R5 (21)'),
+        ('#A5CEF9', 'R6 (28)'),
+        ('#C8E1FA', 'R7 (36)'),
+        ('#E2EEFA', 'R8 (9)'),
     ]
     col_w = (w - 44) / 8.0
     for i, (color, label) in enumerate(rings):

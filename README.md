@@ -19,6 +19,8 @@ raw JAR extractions, assets, tooling environments, or all mapped sources.
 
 *One seed goes in. Terrain, villages, strongholds, and one surprisingly opinionated dragon come out.*
 
+![Ender Dragon pathfinding across the central End island](Plots/dragon_pathfinding_hero.gif)
+
 ## From one seed to a world
 
 Minecraft worlds feel improvised. They are not. A world seed enters a chain of deterministic systems: Java's pseudorandom generator advances, noise fields give nearby coordinates related values, biome rules interpret those fields, and placement algorithms decide where a structure is allowed to try spawning. The same world seed produces the same decisions because the order of those operations is part of the algorithm.
@@ -41,11 +43,11 @@ $$
 
 The state space is finite, the update is exact, and calls must occur in the correct order. Replacing this generator with NumPy's default random generator might produce equally random-looking dots, but they would not be Minecraft's dots.
 
-![The Java Random state and the high bits returned to a caller](Plots/lcg_bit_extraction.png)
+![The Java Random 48-bit register and high-bit vs low-bit phase space](Plots/lcg_bit_extraction.png)
 
-![Java 48-bit LCG state and bit raster legend](Plots/legend_lcg_bits.svg)
+![Java 48-bit LCG hardware register and phase space legend](Plots/legend_lcg_bits.svg)
 
-The left card follows 64 exact state updates $X_n/2^{48}$. The right card shows the 48-bit internal state for calls 1 to 24, separating the 16 cyan-tinted high bits returned by calls such as `next_bits(16)` from the 32 low bits retained inside the generator. This distinction is easy to miss and essential when reproducing seed-dependent behavior.
+The left card tracks all 48 internal register bits across 32 exact updates: the 16 cyan high bits (`47..32`) returned by `next_bits(16)`, the 28 muted internal bits (`31..4`), and the 4 coral low bits (`3..0`) expanded horizontally below to expose their rigid periods of 2, 4, 8, and 16. On the right, 2,048 consecutive pairs prove why Java shifts out the low bits: the high 16 bits fill $(U_n, U_{n+1})$ uniformly (top-right), whereas the lowest 4 bits collapse onto a repeating 16-state cycle (bottom-right).
 
 <details>
 <summary>See the matching Python update</summary>
@@ -81,11 +83,11 @@ Here, $\eta$ is a smooth noise field. Each octave increases the frequency by $f$
 
 ![How several noise scales combine](Plots/noise_composition_flow.svg)
 
-![Weighted noise octaves and their combined field](Plots/brownian_noise_composition.png)
+![Progressive four-octave Brownian terrain build-up and 1D decomposition](Plots/brownian_noise_composition.png)
 
-![Brownian noise octaves and field scale legend](Plots/legend_brownian_noise.svg)
+![Brownian noise octaves and topographic elevation legend](Plots/legend_brownian_noise.svg)
 
-Across the two rows, the first four cards show octaves 0 through 3 (frequencies $1\times$, $2\times$, $4\times$, and $8\times$, each normalized to $[-1, 1]$ so fine structure stays legible), the bottom-middle card shows their weighted sum with its $z=0$ slice marked, and the bottom-right card plots all four weighted octaves and their sum at true amplitude along $z=0$. Each card's top accent bar matches its curve in the 1D slice.
+Across the top row, the four topographic cards add one octave at a time ($1$, $1+2$, $1+2+3$, and $1+2+3+4$ octaves), sculpting smooth ocean basins into detailed coastlines and highlands around the cyan sea-level contour. Below, the left card separates each weighted octave along $z=0$ at true relative amplitude ($1\times, 1/2, 1/4, 1/8$), and the right card shows the resulting filled terrain cross-section against the dashed 1-octave silhouette.
 
 The Brownian figure is an explanation of the idea, not a substitute for Minecraft's generator. [`Code/core/vanilla_noise.py`](Code/core/vanilla_noise.py), [`Code/core/vanilla_biomes.py`](Code/core/vanilla_biomes.py), and [`Code/core/vanilla_terrain.py`](Code/core/vanilla_terrain.py) carry the version-specific work: Java-compatible initialization, octave Perlin and Double Perlin sampling, the Overworld biome-layer graph, Nether multi-noise selection, and the three-dimensional density calculations used for base height.
 
@@ -189,7 +191,7 @@ The ring index $i$ moves the baseline outward, while the random term moves an in
 
 ![Stronghold rings and biome search legend](Plots/legend_strongholds.svg)
 
-The left card shows all 128 seeded ring candidates over hillshaded seed-42 biomes. The top-right card zooms into the first ring (1,408 to 2,688 blocks), pairing each preliminary candidate (1 to 3) and its dashed 112-block biome-search circle with the relocated Java 1.16.1 stronghold positions (cyan diamonds). Because `locateBiome()` consumes draws from the same `Random` stream in Java 1.16.1, Stronghold #1 snaps inside its 112-block neighborhood while Strongholds #2 and #3 also reflect that shared-RNG shift. The bottom-right card plots the eight ring populations and their radial bands in thousands of blocks.
+The left card shows all 128 seeded ring candidates over hillshaded seed-42 biomes. The top-right card zooms into the first ring (1,408 to 2,688 blocks), pairing each preliminary candidate (1 to 3) and its dashed 112-block biome-search circle with the relocated Java 1.16.1 stronghold positions (gold diamonds). Because `locateBiome()` consumes draws from the same `Random` stream in Java 1.16.1, Stronghold #1 snaps inside its 112-block neighborhood while Strongholds #2 and #3 also reflect that shared-RNG shift. The bottom-right card plots the eight ring populations and their radial bands in thousands of blocks.
 
 ## The End at three scales
 
@@ -453,4 +455,8 @@ JAR can still be selected as an optional override, but it is not required.
 
 </details>
 
-![Ender Dragon pathfinding across the central End island](Plots/dragon_pathfinding_hero.gif)
+## Legacy Simulation
+
+The original dragon pathfinding animation remains here as a record of an earlier model. Its motion is faster and its dark circular arena is more abstract, using a diamond marker rather than the source-checked End island terrain and 11-phase controller above.
+
+![Original dragon pathfinding simulation](Plots/dragon_pathfinding.gif)

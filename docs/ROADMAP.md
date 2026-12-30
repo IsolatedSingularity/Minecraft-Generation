@@ -84,16 +84,17 @@ This roadmap tracks the phased cleanup, accuracy hardening, visual design-system
 ## Phase 3: Design-System Overhaul for Remaining Static Figures & Hero Consistency (Complete)
 
 **Goals:**
-1. Restyled all remaining older-styled static figures onto the unified **Slate Card & Gabarito Design System** (eliminating pitch-black backgrounds, generic `DejaVu Sans`, baked-in prose titles/footers, and internal legends) paired with standalone `880px` vector SVG legend strips:
-   - **Java's 48-Bit Clockwork** (`Plots/lcg_bit_extraction.png` + `Plots/legend_lcg_bits.svg`)
-   - **Brownian Noise Composition** (`Plots/brownian_noise_composition.png` + `Plots/legend_brownian_noise.svg`)
-   - **Stronghold Candidate Rings** (`Plots/stronghold_rings.png` + `Plots/legend_strongholds.svg`)
-   - **End Dimension Overview** (`Plots/end_dimension_overview.png` + `Plots/legend_end_overview.svg`)
-2. Completed the Slate Card & Gabarito consistency pass on `Plots/dragon_pathfinding_hero.gif` (two-card arena + state machine + aligned Gabarito HUD) and its 3 detail clips (`dragon_holding_strafe.gif`, `dragon_landing_perch.gif`, `dragon_takeoff.gif`, removing redundant all-caps baked-in titles), and relocated the top-of-README dragon hero banner to the very bottom of `README.md`.
+1. Restyled all remaining static figures onto the unified **Slate Card & Gabarito Design System** (eliminating pitch-black backgrounds, generic `DejaVu Sans`, baked-in prose titles/footers, and internal legends) paired with standalone `880px` vector SVG legend strips:
+   - **Java's 48-Bit Clockwork** (`Plots/lcg_bit_extraction.png` + `Plots/legend_lcg_bits.svg`): 48-bit hardware LED register, horizontal zoomed `b3..b0` periodicity strip (periods 2, 4, 8, 16), and side-by-side high-16-bit uniform vs. low-4-bit 16-state periodic 2D phase space.
+   - **Brownian Noise Composition** (`Plots/brownian_noise_composition.png` + `Plots/legend_brownian_noise.svg`): Cumulative `1 -> 2 -> 3 -> 4` octave dark topographic ocean/emerald/parchment build-up with sea-level contours, stacked non-overlapping `1x / 1/2 / 1/4 / 1/8` 1D waves, and filled `z = 0` elevation cross-section.
+   - **Stronghold Candidate Rings** (`Plots/stronghold_rings.png` + `Plots/legend_strongholds.svg`): Monochromatic Ender Eye teal-to-cyan-to-ice 8-ring ramp over hillshaded biomes, gold relocated Ring-1 diamonds with unoccluded radial labels, and ring-count chart.
+   - **End Dimension Overview** (`Plots/end_dimension_overview.png` + `Plots/legend_end_overview.svg`): Three-card `±30M` overflow lattice, central arena, and outer-island seed ring.
+2. Completed the Slate Card & Gabarito pass on `Plots/dragon_pathfinding_hero.gif` (kept at the top of `README.md` and inside the dragon section), its 3 headerless detail clips (`dragon_holding_strafe.gif`, `dragon_landing_perch.gif`, `dragon_takeoff.gif`), and scaled up the right-hand bar chart labels, bar width, and colormap contrast in `Plots/dragon_trajectory_ensemble.gif` while matching the left card height.
+3. Restored the original fast 25 fps diamond-dragon simulation (`Plots/dragon_pathfinding.gif`, downscaled cleanly to `1280 x 720` with a true-color 224-color global palette at **9.01 MB**, preserving all 1,500 frames and exact 60s duration) under `## Legacy Simulation` at the very bottom of `README.md`.
 
 **Phase 3 Testing & QA Gates:**
-- [x] **Visual inspection QA**: Inspected all 4 regenerated static PNGs, early/mid/final frames of `dragon_pathfinding_hero.gif`, mid frames of all 3 detail clips, and exact Gabarito pixel bounding boxes for all 4 new `880px` SVG legend strips (zero text collisions, clean card balance, cohesive typography).
-- [x] **Numerical & asset integrity QA**: Full `python -m unittest discover -s tests -v` passed (**42/42 OK**, 0 skips, 0 failures), any-seed smoke QA passed for positive (`1337`) and signed 64-bit negative (`-735619973123456789`) seeds across all 4 static figures, `Plots/` holds 27 referenced assets (**97.75 MB**, zero unreferenced files), and `Plots/manifest.json` reports all 14 targets `"current"`.
+- [x] **Visual inspection QA**: Inspected all 4 regenerated static PNGs, early/mid/final frames of `dragon_pathfinding_hero.gif`, `dragon_trajectory_ensemble.gif`, and `dragon_pathfinding.gif`, mid frames of all 3 detail clips, and exact Gabarito pixel bounding boxes for all 4 new `880px` SVG legend strips (zero text collisions, crisp contrast, cohesive typography).
+- [x] **Numerical & asset integrity QA**: Full `python -m unittest discover -s tests -v` passed (**42/42 OK**, 0 skips, 0 failures), any-seed smoke QA passed for positive (`1337`) and signed 64-bit negative (`-735619973123456789`) seeds across all 4 static figures, `Plots/` holds 28 referenced assets (**106.69 MB**, zero unreferenced files, down from 230.7 MB originally), and `Plots/manifest.json` reports all 14 targets `"current"`.
 - [x] **Viewer smoke QA**: All 5 Node Viewer smoke tests (`builtins`, `client-assets`, `worldgen-registry`, `later-assets`, `legacy1161`) passed.
 
 ---
