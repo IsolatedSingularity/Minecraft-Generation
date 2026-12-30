@@ -1,11 +1,12 @@
 """Unified Slate Card Design System for Minecraft Generation figures.
 
-Aligns every Matplotlib visualization with the native vector SVG flow diagrams
-and legend strips:
+Enforces the project's Visual Minimalism & Zero-Text-Bloat Rule:
   - Deep midnight-slate canvas (#090C14) instead of flat black
-  - Elevated rounded cards (#0F1624) with subtle hairline borders (#1E293B)
+  - Elevated rounded Slate Cards (#0F1624) with subtle hairline borders (#1E293B)
   - Bundled Gabarito sans-serif typography (zero DejaVu Sans fallback warnings)
-  - Clean card headers positioned cleanly outside map/data surfaces
+  - Zero baked-in figure titles, eyebrows, subtitles, card headers, counters,
+    status banners, or legends inside animated plots (prose lives in README.md;
+    legends live in standalone 880px vector SVG strips)
 """
 
 from functools import lru_cache
@@ -43,10 +44,10 @@ THEME = {
 }
 
 # Canonical 13-status chunk pipeline palette shared 1:1 by Overworld, Nether,
-# End spawn animations and Plots/legend_spawn_statuses.svg.
+# End chunk-preparation animations and Plots/legend_spawn_statuses.svg.
 CHUNK_STATUS_SHORT = [
-    'EMPTY', 'STARTS', 'REFS', 'BIOMES', 'NOISE', 'SURFACE', 'CARVE',
-    'LIQUID', 'FEATURES', 'LIGHT', 'SPAWN', 'MAPS', 'FULL',
+    'Empty', 'Starts', 'Refs', 'Biomes', 'Noise', 'Surface', 'Carvers',
+    'Liquid', 'Features', 'Light', 'Spawn', 'Heightmaps', 'Full',
 ]
 CHUNK_STATUS_COLORS = [
     '#0C1018',  # 0 EMPTY
@@ -106,45 +107,21 @@ def apply_design_system():
     return primary_font
 
 
-def create_card_figure(figsize=(12.8, 7.0), title=None, subtitle=None, eyebrow=None):
-    """Create a deep-slate figure with a clean editorial top header."""
+def create_card_figure(figsize=(12.2, 6.2)):
+    """Create a clean, headerless deep-slate figure canvas."""
     apply_design_system()
-    fig = mpl.pyplot.figure(figsize=figsize, facecolor=THEME['canvas'])
-    if eyebrow:
-        fig.text(
-            0.032, 0.968, eyebrow.upper(),
-            color=THEME['cyan'], fontsize=8.4, fontweight='bold',
-            va='top', ha='left',
-        )
-    if title:
-        fig.text(
-            0.032, 0.942 if eyebrow else 0.962, title,
-            color=THEME['text'], fontsize=16.5, fontweight='bold',
-            va='top', ha='left',
-        )
-    if subtitle:
-        fig.text(
-            0.968, 0.940 if eyebrow else 0.958, subtitle,
-            color=THEME['muted'], fontsize=9.6,
-            va='top', ha='right',
-        )
-    return fig
+    return mpl.pyplot.figure(figsize=figsize, facecolor=THEME['canvas'])
 
 
 def add_card(
     fig,
     rect,
-    title=None,
     accent=None,
-    right_label=None,
     facecolor=None,
     radius=0.016,
+    show_accent_bar=True,
 ):
-    """Draw an elevated rounded Slate Card container directly in figure coords.
-
-    ``rect`` is ``(left, bottom, width, height)`` in figure fraction units.
-    Returns a dict with the card patch and optional dynamic header text artists.
-    """
+    """Draw a clean, text-free elevated rounded Slate Card in figure coords."""
     left, bottom, width, height = rect
     card = FancyBboxPatch(
         (left, bottom), width, height,
@@ -157,43 +134,23 @@ def add_card(
     )
     fig.add_artist(card)
 
-    accent_color = accent or THEME['cyan']
-    # Clean top accent bar inset inside the card's top border
-    bar_pad = min(0.016, width * 0.04)
-    bar_h = 0.0045
-    bar = FancyBboxPatch(
-        (left + bar_pad, bottom + height - bar_h - 0.003),
-        max(0.02, width * 0.16), bar_h,
-        boxstyle='round,pad=0.0,rounding_size=0.002',
-        transform=fig.transFigure,
-        facecolor=accent_color,
-        edgecolor='none',
-        alpha=0.92,
-        zorder=-1.0,
-    )
-    fig.add_artist(bar)
-
-    title_artist = None
-    right_artist = None
-    header_y = bottom + height - 0.024
-    if title is not None:
-        title_artist = fig.text(
-            left + bar_pad, header_y, title,
-            color=THEME['text'], fontsize=10.6, fontweight='bold',
-            va='top', ha='left', zorder=2.0,
+    bar = None
+    if show_accent_bar:
+        accent_color = accent or THEME['cyan']
+        bar_pad = min(0.016, width * 0.04)
+        bar_h = 0.0048
+        bar = FancyBboxPatch(
+            (left + bar_pad, bottom + height - bar_h - 0.003),
+            max(0.022, width * 0.14), bar_h,
+            boxstyle='round,pad=0.0,rounding_size=0.002',
+            transform=fig.transFigure,
+            facecolor=accent_color,
+            edgecolor='none',
+            alpha=0.90,
+            zorder=-1.0,
         )
-    if right_label is not None:
-        right_artist = fig.text(
-            left + width - bar_pad, header_y, right_label,
-            color=THEME['muted'], fontsize=9.0, family='monospace',
-            va='top', ha='right', zorder=2.0,
-        )
-    return {
-        'patch': card,
-        'accent_bar': bar,
-        'title': title_artist,
-        'right_label': right_artist,
-    }
+        fig.add_artist(bar)
+    return {'patch': card, 'accent_bar': bar}
 
 
 def style_map_axis(ax, show_ticks=True, tick_size=7.5):

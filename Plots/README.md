@@ -17,7 +17,7 @@ This directory contains only the active publication figures, animations, vector 
 | `seed_loading_nether.gif` | `Code/seed_loading.py` | Compact Nether 21x21 chunk preparation over Multi-Noise biomes and Y=31 lava sea |
 | `seed_loading_end.gif` | `Code/seed_loading.py` | Compact End central-arena chunk preparation showing island and spikes emerging at `FEATURES` |
 | `structure_placement.gif` | `Code/structure_placement.py` | Two-card Overworld 8x8 structure map (4,096x4,096 blocks, seed 42) and magnified active region |
-| `multi_structure_generation.gif` | `Code/multi_structure_generation.py` | Two-card Nether 6x6 map (2,592x2,592 blocks, seed 42) with shared 27x27 roll, 25x25 portals, and live `nextInt(5)` strip |
+| `multi_structure_generation.gif` | `Code/multi_structure_generation.py` | Two-card Nether 6x6 map (2,592x2,592 blocks, seed 42) with shared 27x27 roll, 25x25 portals, and 5-slot roll indicator |
 | `end_structure_placement.gif` | `Code/end_structure_generation.py` | Two-card End City 20x20 grid (6,400x6,400 blocks, seed 42) with magnified 9x9 window and rotated 4-corner `H_min >= 60` gate |
 | `stronghold_rings.png` | `Code/stronghold_distribution.py` | 128 seeded stronghold candidates over hillshaded seed-42 biomes plus Ring-1 biome-search relocation detail |
 | `end_dimension_overview.png` | `Code/end_dimension_overview.py` | 32-bit overflow moire lattice, central fight arena, and first outer-island ring |

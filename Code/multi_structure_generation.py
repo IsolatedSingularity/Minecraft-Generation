@@ -1,11 +1,12 @@
 """Java 1.16.1 Nether structure placement animation (Slate Card design).
 
-Decluttered two-card visualization (zero baked-in legend; paired with
-``Plots/legend_nether_structures.svg`` in README.md):
+Follows the Visual Minimalism & Zero-Text-Bloat Rule (zero baked-in titles,
+eyebrows, status counters, telemetry text, or legends; paired with
+``Plots/legend_nether_structures.svg`` and prose in README.md):
   - Left card : 6x6 shared-region Nether map (2,592 x 2,592 blocks) over
                 hillshaded Multi-Noise biomes and Y=31 lava seas.
-  - Right card: Magnified active 27x27 region stacked above a live 5-slot
-                ``random.nextInt(5)`` dice-roll convergence strip.
+  - Right card: Magnified active 27x27 region above a clean 5-slot visual roll
+                indicator (0-1 crimson, 2-4 gold).
 """
 
 from pathlib import Path
@@ -182,37 +183,19 @@ def create_multi_structure_animation(
         biome_ids, heights=heights, dimension='nether', lava=lava, relief_strength=1.05,
     )
     total_frames = int(fps * duration)
-    span_blocks = (maximum - minimum) * 16
 
-    fig = create_card_figure(
-        figsize=(12.6, 6.8),
-        eyebrow='Java 1.16.1  ·  Shared 27x27 Roll & 25x25 Portals',
-        title='Nether Structure Placement',
-        subtitle=f'Seed {seed}  ·  {span_blocks:,} x {span_blocks:,} blocks (6x6 shared regions)',
-    )
-    left_card = add_card(
-        fig, (0.030, 0.055, 0.555, 0.815),
-        title='Regional Map (162 x 162 chunks)',
-        accent=THEME['amber'],
-        right_label='0 Fort · 0 Bast',
-    )
-    right_card = add_card(
-        fig, (0.606, 0.055, 0.364, 0.815),
-        title='Active 27 x 27 Region',
-        accent=THEME['amber'],
-        right_label='ROLL',
-    )
+    fig = create_card_figure(figsize=(12.2, 6.2))
+    add_card(fig, (0.024, 0.042, 0.512, 0.916), accent=THEME['amber'])
+    add_card(fig, (0.556, 0.042, 0.420, 0.916), accent=THEME['amber'])
 
-    axis = fig.add_axes([0.068, 0.125, 0.488, 0.660])
-    anatomy_ax = fig.add_axes([0.656, 0.320, 0.272, 0.460])
-    roll_ax = fig.add_axes([0.628, 0.115, 0.320, 0.125])
+    axis = fig.add_axes([0.072, 0.105, 0.440, 0.808])
+    anatomy_ax = fig.add_axes([0.614, 0.250, 0.322, 0.655])
+    roll_ax = fig.add_axes([0.604, 0.088, 0.340, 0.108])
 
     axis.set_xlim(minimum, maximum)
     axis.set_ylim(minimum, maximum)
     axis.set_aspect('equal')
     style_map_axis(axis, show_ticks=True, tick_size=7.6)
-    axis.set_xlabel('Nether Chunk X', fontsize=8.4)
-    axis.set_ylabel('Nether Chunk Z', fontsize=8.4)
     axis.imshow(
         terrain_rgba, extent=(t_min, t_max, t_min, t_max),
         origin='lower', interpolation='bilinear', zorder=0,
@@ -267,9 +250,8 @@ def create_multi_structure_animation(
     axis.add_patch(active_shared)
     axis.add_patch(active_ring)
 
-    # Magnified 27x27 region inside right card (zero overlapping text!)
     anatomy_ax.set_aspect('equal')
-    style_map_axis(anatomy_ax, show_ticks=True, tick_size=7.0)
+    style_map_axis(anatomy_ax, show_ticks=True, tick_size=7.2)
     anatomy_ax.imshow(
         terrain_rgba, extent=(t_min, t_max, t_min, t_max),
         origin='lower', interpolation='bilinear', zorder=0,
@@ -286,7 +268,7 @@ def create_multi_structure_animation(
     anatomy_cross_v = anatomy_ax.axvline(0, color='#F8FAFC', linewidth=0.85, linestyle=':', alpha=0.8, zorder=6)
     anatomy_cross_h = anatomy_ax.axhline(0, color='#F8FAFC', linewidth=0.85, linestyle=':', alpha=0.8, zorder=6)
     anatomy_point = anatomy_ax.scatter(
-        [], [], s=130, marker='s', c='#FF4D6D',
+        [], [], s=135, marker='s', c='#FF4D6D',
         edgecolors='#F8FAFC', linewidths=1.1, zorder=9,
     )
     anatomy_ax.add_patch(anatomy_sep_x)
@@ -294,45 +276,25 @@ def create_multi_structure_animation(
     anatomy_ax.add_patch(anatomy_window)
     anatomy_ax.add_patch(anatomy_region)
 
-    spec_line = fig.text(
-        0.788, 0.268, '', color=THEME['text_soft'], fontsize=8.5,
-        family='monospace', ha='center', va='center',
-    )
-
-    # Clean 5-slot nextInt(5) dice-roll strip
+    # Pure 5-slot roll chips (0-1 crimson, 2-4 gold; zero prose headers/footers)
     roll_ax.set_xlim(0, 5)
-    roll_ax.set_ylim(0, 1.35)
+    roll_ax.set_ylim(0, 1)
     roll_ax.axis('off')
-    roll_ax.text(
-        0.0, 1.28, 'SHARED ROLL:  random.nextInt(5)',
-        color=THEME['muted'], fontsize=7.8, fontweight='bold', va='top',
-    )
     roll_boxes = []
     for slot in range(5):
-        is_fort = slot < 2
-        base_col = '#FF4D6D' if is_fort else '#FBBF24'
+        base_col = '#FF4D6D' if slot < 2 else '#FBBF24'
         box = FancyBboxPatch(
-            (slot + 0.08, 0.14), 0.84, 0.78,
-            boxstyle='round,pad=0.0,rounding_size=0.10',
+            (slot + 0.08, 0.12), 0.84, 0.76,
+            boxstyle='round,pad=0.0,rounding_size=0.12',
             facecolor=base_col, edgecolor='#090C14',
-            linewidth=1.0, alpha=0.24, zorder=2,
+            linewidth=1.0, alpha=0.22, zorder=2,
         )
         roll_ax.add_patch(box)
         roll_ax.text(
-            slot + 0.50, 0.64, str(slot), ha='center', va='center',
-            color=THEME['text'], fontsize=10.5, fontweight='bold', zorder=3,
-        )
-        roll_ax.text(
-            slot + 0.50, 0.32, 'FORT' if is_fort else 'BAST',
-            ha='center', va='center', color=THEME['text'],
-            fontsize=6.5, fontweight='bold', zorder=3,
+            slot + 0.50, 0.50, str(slot), ha='center', va='center',
+            color=THEME['text'], fontsize=11.5, fontweight='bold', zorder=3,
         )
         roll_boxes.append((box, base_col))
-
-    roll_summary = fig.text(
-        0.788, 0.086, '', color=THEME['muted'], fontsize=8.0,
-        family='monospace', ha='center', va='center',
-    )
 
     hold_frames = max(1, int(fps * 1.5))
     scan_frames = max(2, total_frames - hold_frames)
@@ -387,35 +349,18 @@ def create_multi_structure_animation(
         anatomy_point.set_offsets([[cx, cz]])
 
         if item['name'] == 'fortress':
-            p_color, status_text = '#FF4D6D', 'FORTRESS'
+            p_color = '#FF4D6D'
         elif item['viable']:
-            p_color, status_text = '#FBBF24', 'BASTION'
+            p_color = '#FBBF24'
         else:
-            p_color, status_text = '#FB7185', 'BASALT REJ'
+            p_color = '#FB7185'
         anatomy_point.set_facecolor(p_color)
-
-        n_fort = len(fort_pts)
-        n_bast = len(bast_ok_pts) + len(bast_rej_pts)
-        pct_f = 100.0 * n_fort / max(shared_count, 1)
-        pct_b = 100.0 * n_bast / max(shared_count, 1)
-
-        left_card['right_label'].set_text(f'{n_fort} Fort · {n_bast} Bast · {portal_count} Port')
-        right_card['title'].set_text(f"Region ({item['region_x']}, {item['region_z']})  ·  Roll {item['type_roll']}")
-        right_card['right_label'].set_text(status_text)
-        right_card['right_label'].set_color(p_color)
-        spec_line.set_text(
-            f"offset ({item['offset_x']},{item['offset_z']})  ·  chunk ({cx},{cz})  ·  {item['biome']}"
-        )
 
         for slot, (box, _) in enumerate(roll_boxes):
             is_active = slot == item['type_roll']
             box.set_alpha(0.96 if is_active else 0.22)
             box.set_edgecolor('#F8FAFC' if is_active else '#090C14')
             box.set_linewidth(2.0 if is_active else 0.8)
-
-        roll_summary.set_text(
-            f'{pct_f:.0f}% Fort / {pct_b:.0f}% Bast ({len(bast_rej_pts)} basalt-rej)  ·  Theory 40/60%'
-        )
         return []
 
     animation = FuncAnimation(

@@ -899,33 +899,16 @@ def create_trajectory_ensemble_animation(
     selected_edge_counts = final_edge_counts[selected_edge_indices]
 
     apply_design_system()
-    figure = create_card_figure(
-        figsize=(14.0, 7.8),
-        eyebrow='Java 1.16.1  ·  480 Seeded Landing Approaches',
-        title='Dragon Trajectory Distribution & Degeneracy',
-        subtitle='24-node legal graph  ·  occupancy capped at P98.5',
-    )
-    left_card = add_card(
-        figure, (0.026, 0.052, 0.544, 0.818),
-        title='Spatial Occupancy (Central End Island)',
-        accent=THEME['violet'],
-        right_label=f'000 / {trajectories} routes',
-    )
-    add_card(
-        figure, (0.590, 0.052, 0.384, 0.818),
-        title='Top 10 Decoded Legal Edges',
-        accent=THEME['teal'],
-        right_label=f'Share of {trajectories} (%)',
-    )
-    axis = figure.add_axes([0.062, 0.120, 0.484, 0.665])
-    frequency_axis = figure.add_axes([0.674, 0.120, 0.280, 0.665])
+    figure = create_card_figure(figsize=(13.6, 7.0))
+    add_card(figure, (0.024, 0.042, 0.530, 0.916), accent=THEME['violet'])
+    add_card(figure, (0.574, 0.042, 0.402, 0.916), accent=THEME['teal'])
+    axis = figure.add_axes([0.072, 0.105, 0.456, 0.808])
+    frequency_axis = figure.add_axes([0.654, 0.105, 0.296, 0.808])
     _arena_static(
         axis, seed=42, compact=True, axis_off=False,
         limits=88, island_alpha=0.52,
     )
     style_map_axis(axis, show_ticks=True, tick_size=7.6)
-    axis.set_xlabel('Block X', fontsize=8.4)
-    axis.set_ylabel('Block Z', fontsize=8.4)
 
     heatmap_cmap = plt.get_cmap('viridis').copy()
     heatmap_cmap.set_bad(alpha=0.0)
@@ -979,7 +962,7 @@ def create_trajectory_ensemble_animation(
         max(26.0, 5.0 * np.ceil((maximum_final_percentage + 7.0) / 5.0)),
     )
     frequency_axis.set_xlim(0, bar_axis_limit)
-    frequency_axis.set_xlabel('Ensemble share (%)', fontsize=8.4)
+    frequency_axis.set_xlabel('%', fontsize=8.4)
     frequency_axis.grid(axis='x', color=THEME['grid'], alpha=0.55, linewidth=0.65)
     frequency_axis.set_axisbelow(True)
     for side_name in ('top', 'right'):
@@ -1060,9 +1043,8 @@ def create_trajectory_ensemble_animation(
             percentage = 100.0 * float(value) / trajectories
             bar.set_width(percentage)
             bar.set_facecolor(plt.get_cmap('viridis')(bar_norm(float(value))))
-            label.set_x(min(percentage + 0.6, bar_axis_limit - 3.5))
-            label.set_text(f'{int(value):3d} ({percentage:4.1f}%)')
-        left_card['right_label'].set_text(f'{shown:03d} / {trajectories} routes')
+            label.set_x(min(percentage + 0.6, bar_axis_limit - 3.0))
+            label.set_text(f'{percentage:4.1f}%')
         return []
 
     animation = FuncAnimation(

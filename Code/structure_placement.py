@@ -1,11 +1,12 @@
 """Java 1.16.1 Overworld structure placement animation (Slate Card design).
 
-Decluttered two-card visualization (zero baked-in legend; paired with
-``Plots/legend_overworld_structures.svg`` in README.md):
+Follows the Visual Minimalism & Zero-Text-Bloat Rule (zero baked-in titles,
+eyebrows, status counters, rejected/viable banners, or legends; paired with
+``Plots/legend_overworld_structures.svg`` and prose in README.md):
   - Left card : 8x8 village-region map (4,096 x 4,096 blocks) over smooth
-                hillshaded Java 1.16.1 biomes with viable vs. rejected gating.
-  - Right card: Magnified full-bleed active region anatomy showing candidate
-                window, separation gap, rolled offset, and gate status.
+                hillshaded Java 1.16.1 biomes.
+  - Right card: Magnified active region showing candidate window, separation
+                strip, crosshair, and candidate structure marker.
 """
 
 from pathlib import Path
@@ -182,36 +183,18 @@ def create_structure_placement_animation(
         biome_ids, heights=heights, dimension='overworld', relief_strength=1.0,
     )
     total_frames = int(fps * duration)
-    span_blocks = (maximum - minimum) * 16
 
-    fig = create_card_figure(
-        figsize=(12.6, 6.8),
-        eyebrow='Java 1.16.1  ·  Overworld Random-Spread Grids',
-        title='Overworld Structure Placement',
-        subtitle=f'Seed {seed}  ·  {span_blocks:,} x {span_blocks:,} blocks (8x8 village regions)',
-    )
-    left_card = add_card(
-        fig, (0.030, 0.055, 0.555, 0.815),
-        title='Regional Map (256 x 256 chunks)',
-        accent=THEME['cyan'],
-        right_label='0 / 0 viable',
-    )
-    right_card = add_card(
-        fig, (0.606, 0.055, 0.364, 0.815),
-        title='Active Region',
-        accent=THEME['cyan'],
-        right_label='SCANNING',
-    )
+    fig = create_card_figure(figsize=(12.2, 6.2))
+    add_card(fig, (0.024, 0.042, 0.512, 0.916), accent=THEME['cyan'])
+    add_card(fig, (0.556, 0.042, 0.420, 0.916), accent=THEME['cyan'])
 
-    axis = fig.add_axes([0.068, 0.125, 0.488, 0.660])
-    anatomy_ax = fig.add_axes([0.642, 0.240, 0.300, 0.540])
+    axis = fig.add_axes([0.072, 0.105, 0.440, 0.808])
+    anatomy_ax = fig.add_axes([0.606, 0.140, 0.346, 0.735])
 
     axis.set_xlim(minimum, maximum)
     axis.set_ylim(minimum, maximum)
     axis.set_aspect('equal')
     style_map_axis(axis, show_ticks=True, tick_size=7.6)
-    axis.set_xlabel('Chunk X', fontsize=8.4)
-    axis.set_ylabel('Chunk Z', fontsize=8.4)
     axis.imshow(
         terrain_rgba, extent=(t_min, t_max, t_min, t_max),
         origin='lower', interpolation='bilinear', zorder=0,
@@ -253,9 +236,8 @@ def create_structure_placement_animation(
     axis.add_patch(current_region)
     axis.add_patch(active_ring)
 
-    # Magnified Active Region card (zero overlapping text over terrain!)
     anatomy_ax.set_aspect('equal')
-    style_map_axis(anatomy_ax, show_ticks=True, tick_size=7.0)
+    style_map_axis(anatomy_ax, show_ticks=True, tick_size=7.2)
     anatomy_ax.imshow(
         terrain_rgba, extent=(t_min, t_max, t_min, t_max),
         origin='lower', interpolation='bilinear', zorder=0,
@@ -272,23 +254,13 @@ def create_structure_placement_animation(
     anatomy_cross_v = anatomy_ax.axvline(0, color=THEME['amber'], linewidth=0.9, linestyle=':', alpha=0.85, zorder=6)
     anatomy_cross_h = anatomy_ax.axhline(0, color=THEME['amber'], linewidth=0.9, linestyle=':', alpha=0.85, zorder=6)
     anatomy_point = anatomy_ax.scatter(
-        [], [], s=135, marker='o', c=THEME['amber'],
+        [], [], s=140, marker='o', c=THEME['amber'],
         edgecolors='#090C14', linewidths=1.15, zorder=9,
     )
     anatomy_ax.add_patch(anatomy_sep_x)
     anatomy_ax.add_patch(anatomy_sep_z)
     anatomy_ax.add_patch(anatomy_window)
     anatomy_ax.add_patch(anatomy_region)
-
-    # Clean structured readout below anatomy axes inside the card
-    spec_line_1 = fig.text(
-        0.628, 0.160, '', color=THEME['text'], fontsize=9.3,
-        family='monospace', fontweight='bold', va='center', ha='left',
-    )
-    spec_line_2 = fig.text(
-        0.628, 0.115, '', color=THEME['muted'], fontsize=8.8,
-        family='monospace', va='center', ha='left',
-    )
 
     hold_frames = max(1, int(fps * 1.6))
     scan_frames = max(2, total_frames - hold_frames)
@@ -316,7 +288,6 @@ def create_structure_placement_animation(
                     item = recent[-1]
 
         visible = candidates[:shown]
-        viable_count = 0
         for config in OVERWORLD_STRUCTURES:
             v_pts = [
                 (e['chunk_x'], e['chunk_z'])
@@ -326,7 +297,6 @@ def create_structure_placement_animation(
                 (e['chunk_x'], e['chunk_z'])
                 for e in visible if e['name'] == config.name and not e['viable']
             ]
-            viable_count += len(v_pts)
             viable_collections[config.name].set_offsets(
                 np.asarray(v_pts, dtype=float) if v_pts else np.empty((0, 2))
             )
@@ -340,7 +310,7 @@ def create_structure_placement_animation(
         rx0 = item['region_x'] * spacing
         rz0 = item['region_z'] * spacing
         cx, cz = item['chunk_x'], item['chunk_z']
-        _, color, label, _ = STRUCTURE_STYLES[item['name']]
+        _, color, _, _ = STRUCTURE_STYLES[item['name']]
 
         current_region.set_xy((rx0, rz0))
         current_region.set_width(spacing)
@@ -373,19 +343,6 @@ def create_structure_placement_animation(
         anatomy_point.set_offsets([[cx, cz]])
         anatomy_point.set_facecolor(color if item['viable'] else THEME['coral'])
         anatomy_point.set_edgecolor('#F8FAFC' if item['viable'] else '#090C14')
-
-        left_card['right_label'].set_text(f'{viable_count:3d} / {shown:3d} viable')
-        right_card['title'].set_text(f"{label}  ·  R({item['region_x']}, {item['region_z']})")
-        right_card['right_label'].set_text('VIABLE' if item['viable'] else 'REJECTED')
-        right_card['right_label'].set_color(THEME['green'] if item['viable'] else THEME['coral'])
-
-        spread = 'UNIFORM' if item['uniform'] else 'TRIANGULAR'
-        spec_line_1.set_text(
-            f'{spread} ({window}x{window})   offset ({item["offset_x"]}, {item["offset_z"]})'
-        )
-        spec_line_2.set_text(
-            f'chunk ({cx}, {cz})   biome: {item["biome"]}'
-        )
         return []
 
     animation = FuncAnimation(

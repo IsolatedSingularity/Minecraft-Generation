@@ -1,14 +1,13 @@
 """Java 1.16.1 End City structure placement animation (Slate Card design).
 
-Replaces the older static End structure PNG with a decluttered two-card
-animation matching the Overworld and Nether structure-placement format (zero
-baked-in legend; paired with ``Plots/legend_end_structures.svg`` in README.md):
+Follows the Visual Minimalism & Zero-Text-Bloat Rule (zero baked-in titles,
+eyebrows, qualified/rejected counters, telemetry text, or legends; paired with
+``Plots/legend_end_structures.svg`` and prose in README.md):
   - Left card : Outer End islands over a 20x20 chunk grid with 20 modeled outer
-                gateways and progressive reveal of qualified vs. rejected End
-                City candidates.
+                gateways and progressive End City reveal.
   - Right card: Magnified active 20x20 region over WORLD_SURFACE_WG viridis
-                heightmap + H=60 contour, displaying the 9x9 triangular window
-                and the 4 exact rotated height-sample corners.
+                heightmap + Y=60 contour, 9x9 triangular window, and 4 rotated
+                height-sample corners.
 """
 
 from pathlib import Path
@@ -79,8 +78,8 @@ def _high_res_end_heights(seed, limit, resolution=451):
 
 
 def create_end_structure_generation(save_path, seed=42, fps=8, duration=12):
-    """Render the animated two-card End City placement & 4-corner height gate."""
-    limit = 3200.0  # 200 chunks radius = exact 20x20 End City region grid
+    """Render the clean two-card End City placement & 4-corner height gate."""
+    limit = 3200.0
     margin = 400.0
     sample_limit = limit + margin
     coords_cb, height_cb = _high_res_end_heights(seed, sample_limit, resolution=451)
@@ -94,37 +93,18 @@ def create_end_structure_generation(save_path, seed=42, fps=8, duration=12):
     outer_gateways = outer_gateway_positions(seed)
     end_rgba = _end_surface_rgba(generated_height)
     total_frames = int(fps * duration)
-    span_blocks = int(limit * 2)
 
-    fig = create_card_figure(
-        figsize=(12.6, 6.8),
-        eyebrow='Java 1.16.1  ·  20x20 Triangular Grid & H_min >= 60 Gate',
-        title='End City Structure Placement',
-        subtitle=f'Seed {seed}  ·  {span_blocks:,} x {span_blocks:,} blocks (20x20 chunk regions)',
-    )
-    left_card = add_card(
-        fig, (0.030, 0.055, 0.555, 0.815),
-        title='Outer Islands & Gateways',
-        accent=THEME['purpur'],
-        right_label='0 / 0 qualified',
-    )
-    right_card = add_card(
-        fig, (0.606, 0.055, 0.364, 0.815),
-        title='Active 20 x 20 Region',
-        accent=THEME['purpur'],
-        right_label='H_MIN GATE',
-    )
+    fig = create_card_figure(figsize=(12.2, 6.2))
+    add_card(fig, (0.024, 0.042, 0.512, 0.916), accent=THEME['purpur'])
+    add_card(fig, (0.556, 0.042, 0.420, 0.916), accent=THEME['purpur'])
 
-    axis = fig.add_axes([0.068, 0.125, 0.488, 0.660])
-    anatomy_ax = fig.add_axes([0.642, 0.240, 0.300, 0.540])
+    axis = fig.add_axes([0.078, 0.105, 0.436, 0.808])
+    anatomy_ax = fig.add_axes([0.610, 0.140, 0.342, 0.735])
 
-    # Left card: Outer islands + 20x20 chunk grid + 20 gateways + spiral End Cities
     axis.set_xlim(-limit, limit)
     axis.set_ylim(-limit, limit)
     axis.set_aspect('equal')
     style_map_axis(axis, show_ticks=True, tick_size=7.6)
-    axis.set_xlabel('Block X', fontsize=8.4)
-    axis.set_ylabel('Block Z', fontsize=8.4)
     axis.set_facecolor('#06080F')
     axis.imshow(
         end_rgba,
@@ -171,9 +151,8 @@ def create_end_structure_generation(save_path, seed=42, fps=8, duration=12):
     axis.add_patch(active_region)
     axis.add_patch(active_ring)
 
-    # Right card: Magnified 20x20 region over viridis heightmap + H=60 contour + 4 corners
     anatomy_ax.set_aspect('equal')
-    style_map_axis(anatomy_ax, show_ticks=True, tick_size=7.0)
+    style_map_axis(anatomy_ax, show_ticks=True, tick_size=7.2)
     anatomy_ax.set_facecolor('#06080F')
     anatomy_ax.imshow(
         generated_height,
@@ -197,26 +176,17 @@ def create_end_structure_generation(save_path, seed=42, fps=8, duration=12):
     anat_cross_v = anatomy_ax.axvline(0, color='#F8FAFC', linewidth=0.8, linestyle=':', alpha=0.75, zorder=6)
     anat_cross_h = anatomy_ax.axhline(0, color='#F8FAFC', linewidth=0.8, linestyle=':', alpha=0.75, zorder=6)
     anat_corners = anatomy_ax.scatter(
-        [], [], s=46, marker='o', c=THEME['amber'],
+        [], [], s=48, marker='o', c=THEME['amber'],
         edgecolors='#090C14', linewidths=0.85, zorder=10,
     )
     anat_point = anatomy_ax.scatter(
-        [], [], s=130, marker='s', c='#D946EF',
+        [], [], s=135, marker='s', c='#D946EF',
         edgecolors='#F8FAFC', linewidths=1.1, zorder=9,
     )
     anatomy_ax.add_patch(anat_sep_x)
     anatomy_ax.add_patch(anat_sep_z)
     anatomy_ax.add_patch(anat_window)
     anatomy_ax.add_patch(anat_region)
-
-    spec_line_1 = fig.text(
-        0.628, 0.160, '', color=THEME['text'], fontsize=9.1,
-        family='monospace', fontweight='bold', va='center', ha='left',
-    )
-    spec_line_2 = fig.text(
-        0.628, 0.115, '', color=THEME['muted'], fontsize=8.6,
-        family='monospace', va='center', ha='left',
-    )
 
     hold_frames = max(1, int(fps * 1.6))
     scan_frames = max(2, total_frames - hold_frames)
@@ -265,21 +235,6 @@ def create_end_structure_generation(save_path, seed=42, fps=8, duration=12):
         anat_point.set_offsets([[bx, bz]])
         anat_point.set_facecolor('#D946EF' if item['qualified'] else '#FB7185')
         anat_corners.set_offsets(np.asarray(item['sample_positions'], dtype=float))
-
-        left_card['right_label'].set_text(f'{len(q_pts):2d} / {shown:3d} qualified')
-        rot_short = item['rotation'].replace('COUNTERCLOCKWISE_', 'CCW ').replace('CLOCKWISE_', 'CW ')
-        right_card['title'].set_text(f"Region ({item['region_x']}, {item['region_z']})  ·  {rot_short}")
-        right_card['right_label'].set_text('QUALIFIED' if item['qualified'] else 'REJECTED')
-        right_card['right_label'].set_color(THEME['green'] if item['qualified'] else THEME['coral'])
-
-        hs = ', '.join(str(v) for v in item['sample_heights'])
-        cmp_sym = '>=' if item['qualified'] else '<'
-        spec_line_1.set_text(
-            f"TRIANGULAR (9x9)   offset ({item['offset_x']}, {item['offset_z']})"
-        )
-        spec_line_2.set_text(
-            f"4-corner Y=[{hs}]  H_min={item['min_height']} {cmp_sym} 60"
-        )
         return []
 
     animation = FuncAnimation(

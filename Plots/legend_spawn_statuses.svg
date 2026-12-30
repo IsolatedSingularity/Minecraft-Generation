@@ -1,43 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="126" viewBox="0 0 880 126" role="img" aria-label="Chunk status pipeline legend">
-  <rect x="0.75" y="0.75" width="878.5" height="124.5" rx="12" fill="#0F1624" stroke="#1E293B" stroke-width="1.3"/>
-  <rect x="18" y="0.75" width="76" height="3.2" rx="1.6" fill="#38BDF8"/>
-  <text x="20" y="25" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8">CHUNK GENERATION STATUS KEY  (13 ORDERED JAVA 1.16.1 STAGES)</text>
-  <text x="860" y="25" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="10.2">CYAN BOX = 21x21 START TICKET (FULL)  ·  OUTER HALO = DEPENDENCIES</text>
-  <line x1="20" y1="35" x2="860" y2="35" stroke="#1E293B" stroke-width="1"/>
-  <rect x="20.0" y="54.0" width="18" height="14" rx="3.5" fill="#475569" stroke="#334155" stroke-width="1.2"/>
-  <text x="45.0" y="65.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">STARTS</text>
-  <text x="112.0" y="64.5" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">#01</text>
-  <rect x="160.0" y="54.0" width="18" height="14" rx="3.5" fill="#5E7059" stroke="#334155" stroke-width="1.2"/>
-  <text x="185.0" y="65.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">REFS</text>
-  <text x="252.0" y="64.5" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">#02</text>
-  <rect x="300.0" y="54.0" width="18" height="14" rx="3.5" fill="#65A30D" stroke="#334155" stroke-width="1.2"/>
-  <text x="325.0" y="65.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">BIOMES</text>
-  <text x="392.0" y="64.5" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">#03</text>
-  <rect x="440.0" y="54.0" width="18" height="14" rx="3.5" fill="#94A3B8" stroke="#334155" stroke-width="1.2"/>
-  <text x="465.0" y="65.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">NOISE</text>
-  <text x="532.0" y="64.5" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">#04</text>
-  <rect x="580.0" y="54.0" width="18" height="14" rx="3.5" fill="#B5945B" stroke="#334155" stroke-width="1.2"/>
-  <text x="605.0" y="65.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">SURFACE</text>
-  <text x="672.0" y="64.5" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">#05</text>
-  <rect x="720.0" y="54.0" width="18" height="14" rx="3.5" fill="#78716C" stroke="#334155" stroke-width="1.2"/>
-  <text x="745.0" y="65.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">CARVE</text>
-  <text x="812.0" y="64.5" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">#06</text>
-  <rect x="20.0" y="88.0" width="18" height="14" rx="3.5" fill="#2563EB" stroke="#334155" stroke-width="1.2"/>
-  <text x="45.0" y="99.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">LIQUID</text>
-  <text x="112.0" y="98.5" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">#07</text>
-  <rect x="160.0" y="88.0" width="18" height="14" rx="3.5" fill="#22C55E" stroke="#334155" stroke-width="1.2"/>
-  <text x="185.0" y="99.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">FEATURES</text>
-  <text x="252.0" y="98.5" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">#08</text>
-  <rect x="300.0" y="88.0" width="18" height="14" rx="3.5" fill="#E2E8F0" stroke="#334155" stroke-width="1.2"/>
-  <text x="325.0" y="99.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">LIGHT</text>
-  <text x="392.0" y="98.5" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">#09</text>
-  <rect x="440.0" y="88.0" width="18" height="14" rx="3.5" fill="#F97316" stroke="#334155" stroke-width="1.2"/>
-  <text x="465.0" y="99.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">SPAWN</text>
-  <text x="532.0" y="98.5" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">#10</text>
-  <rect x="580.0" y="88.0" width="18" height="14" rx="3.5" fill="#38BDF8" stroke="#334155" stroke-width="1.2"/>
-  <text x="605.0" y="99.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">MAPS</text>
-  <text x="672.0" y="98.5" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">#11</text>
-  <rect x="720.0" y="88.0" width="18" height="14" rx="3.5" fill="#F8FAFC" stroke="#38BDF8" stroke-width="1.2"/>
-  <text x="745.0" y="99.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">FULL</text>
-  <text x="812.0" y="98.5" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">#12</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="86" viewBox="0 0 880 86" role="img" aria-label="Chunk generation status legend">
+  <rect x="0.75" y="0.75" width="878.5" height="84.5" rx="12" fill="#0F1624" stroke="#1E293B" stroke-width="1.3"/>
+  <rect x="18" y="0.75" width="64" height="3.0" rx="1.5" fill="#38BDF8"/>
+  <rect x="24.0" y="22.0" width="18" height="14" rx="3.5" fill="#475569" stroke="#334155" stroke-width="1.2"/>
+  <text x="50.0" y="33.2" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="600">Starts</text>
+  <rect x="163.3" y="22.0" width="18" height="14" rx="3.5" fill="#5E7059" stroke="#334155" stroke-width="1.2"/>
+  <text x="189.3" y="33.2" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="600">Refs</text>
+  <rect x="302.7" y="22.0" width="18" height="14" rx="3.5" fill="#65A30D" stroke="#334155" stroke-width="1.2"/>
+  <text x="328.7" y="33.2" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="600">Biomes</text>
+  <rect x="442.0" y="22.0" width="18" height="14" rx="3.5" fill="#94A3B8" stroke="#334155" stroke-width="1.2"/>
+  <text x="468.0" y="33.2" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="600">Noise</text>
+  <rect x="581.3" y="22.0" width="18" height="14" rx="3.5" fill="#B5945B" stroke="#334155" stroke-width="1.2"/>
+  <text x="607.3" y="33.2" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="600">Surface</text>
+  <rect x="720.7" y="22.0" width="18" height="14" rx="3.5" fill="#78716C" stroke="#334155" stroke-width="1.2"/>
+  <text x="746.7" y="33.2" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="600">Carvers</text>
+  <rect x="24.0" y="54.0" width="18" height="14" rx="3.5" fill="#2563EB" stroke="#334155" stroke-width="1.2"/>
+  <text x="50.0" y="65.2" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="600">Liquid</text>
+  <rect x="163.3" y="54.0" width="18" height="14" rx="3.5" fill="#22C55E" stroke="#334155" stroke-width="1.2"/>
+  <text x="189.3" y="65.2" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="600">Features</text>
+  <rect x="302.7" y="54.0" width="18" height="14" rx="3.5" fill="#E2E8F0" stroke="#334155" stroke-width="1.2"/>
+  <text x="328.7" y="65.2" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="600">Light</text>
+  <rect x="442.0" y="54.0" width="18" height="14" rx="3.5" fill="#F97316" stroke="#334155" stroke-width="1.2"/>
+  <text x="468.0" y="65.2" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="600">Spawn</text>
+  <rect x="581.3" y="54.0" width="18" height="14" rx="3.5" fill="#38BDF8" stroke="#334155" stroke-width="1.2"/>
+  <text x="607.3" y="65.2" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="600">Heightmaps</text>
+  <rect x="720.7" y="54.0" width="18" height="14" rx="3.5" fill="#F8FAFC" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="746.7" y="65.2" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="600">Full</text>
 </svg>

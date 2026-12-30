@@ -95,8 +95,8 @@ Each of those chunks moves through an ordered pipeline: structure starts and ref
 
 <table>
 <tr>
-<th>Nether chunk preparation (Multi-Noise + Y=31 lava)</th>
-<th>End arena chunk preparation (island + spikes at FEATURES)</th>
+<th>Nether chunk preparation</th>
+<th>End chunk preparation</th>
 </tr>
 <tr>
 <td><img src="Plots/seed_loading_nether.gif" alt="Nether 21x21 chunk preparation and 45x45 dependency halo" /></td>
@@ -106,7 +106,7 @@ Each of those chunks moves through an ordered pipeline: structure starts and ref
 
 ![Chunk generation status legend](Plots/legend_spawn_statuses.svg)
 
-The Overworld panel follows the 21 by 21 spawn region at exact 1:1 block scale (336 by 336 blocks on seed `314159`, overridable via `--seed`) as each chunk steps visually across blueprint starts, flat biomes, sculpted elevation noise, surface terrain, coastlines, forest features, daylight shading, and `FULL`. Underneath it, the Nether and End animations apply the same dependency-constrained async frontier and 45 by 45 dependency halo to Nether Multi-Noise biomes with Y=31 lava seas and to the central End island where obsidian spikes and the exit fountain appear at `FEATURES`. All three animations share the vector status key below.
+In each figure, the left card renders the 21 by 21 target square (336 by 336 blocks at 1:1 scale) while the right card pairs the 45 by 45 dependency halo (outlined inner square = 21 by 21 `FULL` target) with a live chunk-status progress bar. Overworld (seed `314159`, overridable via `--seed`) steps across structure starts, flat biomes, sculpted elevation noise, surface terrain, coastlines, forest features, daylight shading, and `FULL`. Nether (seed `42`) applies the same async frontier to Multi-Noise biomes and the Y=31 lava sea, and End (seed `42`) builds the central arena island with obsidian spikes and exit fountain appearing at `FEATURES`. All three share the status legend above.
 
 <details>
 <summary>Why the outer tracker does not finish uniformly</summary>
@@ -151,7 +151,7 @@ The candidate chunk is then $c_x=dR_x+J_x$ and $c_z=dR_z+J_z$.
 
 ![Overworld structures and biome legend](Plots/legend_overworld_structures.svg)
 
-The left card zooms to a legible 8 by 8 village-region span (256 by 256 chunks, or 4,096 by 4,096 blocks on seed 42) over smooth hillshaded Java 1.16.1 biomes so the 32 by 32 chunk grid and local coastlines stay clear (for 52,000-block exploration, use the interactive Seed Atlas below). Solid markers show biome-viable structures passing Cubiomes 1.16.1 `isViableStructurePos` (plus the Pillager Outpost 1/5 roll and nearby-village exclusion), while faint `x` markers show biome-rejected candidates. The right card magnifies the active scanning region, highlighting its candidate window, excluded separation strip, rolled offset, and gate outcome.
+The left card spans 8 by 8 village regions (256 by 256 chunks, or 4,096 by 4,096 blocks on seed 42; axes in chunks) over smooth hillshaded Java 1.16.1 biomes so the 32 by 32 chunk grid and coastlines stay legible (for 52,000-block exploration, use the interactive Seed Atlas below). Solid markers show biome-viable structures passing Cubiomes 1.16.1 `isViableStructurePos` (plus the Pillager Outpost 1/5 roll and nearby-village exclusion), while faint `x` markers show biome-rejected candidates. The right card magnifies the active region, highlighting its dashed candidate window, shaded separation strip, and rolled candidate chunk.
 
 ### Fortresses and bastions share a dice roll
 
@@ -168,7 +168,7 @@ Ruined portals use a separate 25 by 25 grid and a separate random sequence. Shar
 
 ![Nether structures and Multi-Noise biome legend](Plots/legend_nether_structures.svg)
 
-The left card covers a 6 by 6 shared-region span (162 by 162 chunks, or 2,592 by 2,592 blocks on seed 42) over hillshaded Java 1.16.1 Multi-Noise biomes, navigable cave-floor relief, and the Y=31 lava sea. The shared 27 by 27 fortress/bastion grid (solid gold) sits over the independent 25 by 25 ruined-portal grid (dotted violet), with coral crosses marking bastions rejected specifically by basalt deltas. The right card magnifies the active 27 by 27 region above the live `nextInt(5)` roll strip and running 40/60 convergence readout.
+The left card spans 6 by 6 shared regions (162 by 162 chunks, or 2,592 by 2,592 blocks on seed 42; axes in chunks) over hillshaded Java 1.16.1 Multi-Noise biomes, navigable cave-floor relief, and the Y=31 lava sea. The shared 27 by 27 fortress/bastion grid (solid gold, 23 by 23 candidate window) sits over the independent 25 by 25 ruined-portal grid (dotted violet), with coral crosses marking bastions rejected by basalt deltas. The right card magnifies the active 27 by 27 region above the 5-slot `nextInt(5)` roll indicator (0 and 1 crimson for fortress; 2, 3, and 4 gold for bastion).
 
 ### Why strongholds form rings
 
@@ -221,7 +221,7 @@ The start qualifies only when $H_{\min}\geq60$.
 
 ![End City placement and height-gate legend](Plots/legend_end_structures.svg)
 
-Matching the Overworld and Nether animations above, the left card scans outer End regions across a 6,400 by 6,400 block span over hillshaded End stone, marking qualified End City starts (purpur squares), rejected candidates (coral crosses), and the 20 modeled outer-gateway endpoints (teal diamonds) around the 1,024-block void gulf. The right card magnifies each active 20 by 20 region over the `WORLD_SURFACE_WG` heightmap and white $H=60$ contour, exposing the 9 by 9 triangular candidate window, the deterministic `BlockRotation`, and the four rotated amber corner samples whose minimum decides qualification. No marker represents an End ship.
+The left card scans outer End regions across 6,400 by 6,400 blocks (seed 42; axes in blocks) over hillshaded End stone and the 20 by 20 chunk grid, marking qualified End City starts (purpur squares), rejected candidates (coral crosses), and the 20 modeled outer-gateway endpoints (teal diamonds) around the 1,024-block void gulf. The right card magnifies each active 20 by 20 region over the `WORLD_SURFACE_WG` heightmap (`Y = 20..80`) and white $H=60$ contour, showing the 9 by 9 triangular candidate window, shaded 11-chunk separation margin, and four rotated amber corner samples whose minimum decides qualification. No marker represents an End ship.
 
 ## How the dragon finds its way home
 
@@ -270,7 +270,7 @@ One flight shows what happened once. An ensemble shows which approaches remain i
 
 ![Accumulated dragon approach trajectories](Plots/dragon_trajectory_ensemble.gif)
 
-The animation accumulates 480 seeded landing approaches. Each trajectory contributes at most once to a spatial cell, so a slow route cannot inflate a location merely by leaving more samples there. The right-hand bars avoid raster size altogether and count how many distinct approaches use each decoded legal edge.
+The left card accumulates 480 seeded landing approaches across the central End island (axes in blocks), where each trajectory contributes at most once to a spatial cell so slow routes cannot inflate a location by leaving extra samples. The right card avoids raster size altogether and ranks the top 10 decoded legal graph edges by the share of all 480 approaches that traverse each edge.
 
 The representative dragon advances along the same route being added to the density field. Counts only move upward, the final denominator stays fixed at 480, and the brightest colors are capped at the stated 98.5th percentile for contrast without changing the underlying values.
 

@@ -15,6 +15,10 @@ This roadmap tracks the phased cleanup, accuracy hardening, visual design-system
   1. *Source-exact* (Java RNG, structure candidate coordinates, biome IDs, 128 stronghold candidates, End overflow predicate, 24-node dragon topology, 11 phase transitions).
   2. *Base-density / heightmap exact* (Overworld/Nether/End density stacks and `WORLD_SURFACE_WG` base heights without full carver/decorator block serialization).
   3. *Deliberately modeled presentation* (async chunk-loading worker schedule, 2D planar dragon steering, visual relief shading).
+- **Visual Minimalism & Zero-Text-Bloat Policy (Enforced in `AGENTS.md`)**:
+  - `README.md` carries all prose, titles, and explanations; plots never bake in figure titles, uppercase eyebrows, subtitles, card headers, live telemetry counters, status banners, or legends.
+  - Standalone `880px` vector legend SVGs contain only geometric markers, color swatches, or colorbars plus concise labels (zero header banners or explanatory captions).
+  - Flow SVGs use a single concise title (no top subtitle row) and draw explicit, symmetrical, full filled `<polygon>` arrowheads with straight lead-in stubs instead of SVG `<marker>`.
 
 ---
 
@@ -57,8 +61,8 @@ This roadmap tracks the phased cleanup, accuracy hardening, visual design-system
    - Unify surfaces onto deep midnight slate (`#090C14`) with elevated rounded cards (`#0F1624`, `#1E293B` hairline borders), generous padding, minimal card headers outside plot areas, and **zero legends baked inside animations**.
    - Generate crisp GitHub-native (`880px`-wide) vector SVG legend strips placed beneath figures in `README.md`.
 2. **Flow SVG Polish** (`Code/readme_diagrams.py`):
-   - Redesign all 4 flow diagrams at native GitHub README width (`880px`) with larger `13–16px` typography so they are crisp and readable inline without opening a new tab.
-   - Fix every arrowhead using `markerUnits="userSpaceOnUse"`, dedicated color-matched markers for every accent hue, and exact border-flush curve geometry.
+   - Redesign all 4 flow diagrams at native GitHub README width (`880px`) with single-line titles (zero top subtitles) and larger typography so they are crisp and readable inline without opening a new tab.
+   - Replace SVG `<marker>` with explicit, full, symmetrical filled `<polygon>` arrowheads preceded by straight lead-in stubs so every arrowhead is crisp, color-matched, and never half-clipped.
 3. **Spawn Preparation Suite** (`Code/seed_loading.py`):
    - Restyle Overworld Spawn Region (`Plots/seed_loading.gif`) into the decluttered Slate Card system (zero baked-in legend, zero floating map HUD boxes).
    - Add side-by-side **Nether** (`Plots/seed_loading_nether.gif`) and **End** (`Plots/seed_loading_end.gif`) chunk-loading animations in a 2-column table below Overworld, sharing one sleek vector SVG legend (`Plots/legend_spawn_statuses.svg`).

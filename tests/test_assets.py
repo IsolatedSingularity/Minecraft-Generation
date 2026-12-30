@@ -17,14 +17,14 @@ RENDERED_GIFS = {
     'dragon_landing_perch.gif': (900, 500, 88),
     'dragon_takeoff.gif': (900, 500, 80),
     # The 3.2 s final hold is coalesced into the final optimized GIF frame.
-    'dragon_trajectory_ensemble.gif': (1400, 800, 220),
+    'dragon_trajectory_ensemble.gif': (1400, 700, 220),
     # Unchanged wave/hold frames are coalesced while loop timing is preserved.
-    'seed_loading.gif': (1200, 650, 45),
-    'seed_loading_nether.gif': (720, 440, 40),
-    'seed_loading_end.gif': (720, 440, 40),
-    'structure_placement.gif': (1200, 650, 70),
-    'multi_structure_generation.gif': (1200, 650, 50),
-    'end_structure_placement.gif': (1200, 650, 70),
+    'seed_loading.gif': (1200, 600, 45),
+    'seed_loading_nether.gif': (720, 390, 40),
+    'seed_loading_end.gif': (720, 390, 40),
+    'structure_placement.gif': (1200, 600, 70),
+    'multi_structure_generation.gif': (1200, 600, 50),
+    'end_structure_placement.gif': (1200, 600, 70),
 }
 
 SVG_ASSETS = (
@@ -141,11 +141,26 @@ class AssetIntegrityTests(unittest.TestCase):
         self.assertTrue(root_text.rstrip().endswith('</details>'))
 
     def test_svg_diagrams_and_legends_are_valid_xml_at_native_width(self):
+        forbidden_legend_phrases = (
+            'cyan box',
+            'outer halo',
+            'solid = viable',
+            'solid gold grid',
+            '20x20 chunk grid',
+        )
         for name in SVG_ASSETS:
             path = PLOTS / name
             self.assertTrue(path.is_file(), name)
+            raw = path.read_text(encoding='utf-8')
             root = ET.parse(path).getroot()
             self.assertEqual(root.attrib.get('width'), '880', name)
+            if name.endswith('_flow.svg'):
+                # Enforce full explicit polygon arrowheads instead of SVG <marker>
+                self.assertNotIn('<marker', raw, name)
+            if name.startswith('legend_'):
+                lowered = raw.lower()
+                for phrase in forbidden_legend_phrases:
+                    self.assertNotIn(phrase, lowered, f'{name} contains bloat: {phrase}')
 
     def test_repo_layout_sprites_docs_and_manifest(self):
         self.assertTrue((ROOT / 'Assets' / 'sprites' / 'ender_dragon.png').is_file())

@@ -37,8 +37,8 @@ Running `python Code/render_all.py` from the repository root or `cd Code && pyth
 | `dragon.py` | Exact 24-node End navigation graph, adjacency bitmasks, 11 phase types, and reduced-order 2D steering |
 | `cubiomes_bridge.py` & `cubiomes_sampler.mjs` | Fast Java 1.16.1 Cubiomes WASM terrain, relief, and structure-viability bridge (with pure-Python fallback) |
 | `minecraft_visuals.py` | Cartographic NW-hillshaded Overworld/Nether terrain renderer and fallback samplers |
-| `design_system.py` | Shared Slate Card layout system and bundled Gabarito typography registration |
-| `svg_legends.py` | Native 880px vector SVG legend strip generator for README figures |
+| `design_system.py` | Shared zero-text-bloat Slate Card layout system and bundled Gabarito typography registration |
+| `svg_legends.py` | Native 880px swatch-only vector SVG legend strip generator for README figures |
 | `structure_visuals.py` | Top-down architectural structure schematic helpers |
 | `end_visuals.py` | Central End island, fountain, obsidian spikes, and crystal drawing helpers |
 | `rendering.py` | Atomic GIF palette optimization and metadata inspection |

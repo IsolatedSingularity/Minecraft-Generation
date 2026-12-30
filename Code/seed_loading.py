@@ -1,7 +1,8 @@
 """Java 1.16.1 chunk-status preparation animations for Overworld, Nether, and End.
 
-Renders decluttered Slate Card visualizations (zero legends baked inside the
-GIFs; paired with ``Plots/legend_spawn_statuses.svg`` in README.md):
+Follows the Visual Minimalism & Zero-Text-Bloat Rule (zero baked-in titles,
+subtitles, counters, footers, or legends; paired with
+``Plots/legend_spawn_statuses.svg`` and prose in README.md):
   - ``Plots/seed_loading.gif``        : Full-width Overworld 21x21 spawn region
   - ``Plots/seed_loading_nether.gif`` : Compact Nether 21x21 chunk preparation
   - ``Plots/seed_loading_end.gif``    : Compact End central-arena chunk preparation
@@ -13,7 +14,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, PillowWriter
 from matplotlib.colors import ListedColormap, to_rgb
-from matplotlib.patches import Circle, Rectangle
+from matplotlib.patches import Rectangle
 import numpy as np
 from scipy.ndimage import gaussian_filter, sobel
 
@@ -264,12 +265,10 @@ def _precompute_nether_layers(biome_ids, heights, lava, seed):
         biome_ids, heights=heights, dimension='nether', lava=None, relief_strength=0.72,
     )[..., :3] * 0.88
 
-    # Liquid carvers bring in the glowing Y=31 lava sea!
     carved_rgb = cartographic_terrain_rgba(
         biome_ids, heights=heights, dimension='nether', lava=lava, relief_strength=0.85,
     )[..., :3] * 0.92
 
-    # Features add warped/crimson fungus & basalt-pillar texture flecks on land
     features_rgb = carved_rgb.copy()
     land = ~np.asarray(lava, dtype=bool)
     fungi_biome = np.isin(biome_ids, [171, 172]) & land
@@ -299,11 +298,9 @@ def _precompute_end_layers(seed, resolution=252):
     elev = np.asarray(proj.filled(0.0), dtype=float)
     void_rgb = np.asarray(to_rgb('#070A12'))
 
-    # Stage 3: BIOMES (the_end central island vs outer void)
     biomes_rgb = np.broadcast_to(void_rgb, (resolution, resolution, 3)).copy()
     biomes_rgb[island_mask] = to_rgb('#2A2644')
 
-    # Stage 4: NOISE (grayscale sculpted island elevation dome)
     smooth = gaussian_filter(elev, sigma=1.1)
     gx = sobel(smooth, axis=1) / 8.0
     gz = sobel(smooth, axis=0) / 8.0
@@ -312,7 +309,6 @@ def _precompute_end_layers(seed, resolution=252):
     nv = np.clip(0.28 + 0.56 * elev + slope, 0.14, 0.92)
     noise_rgb[island_mask] = np.stack([nv * 0.85, nv * 0.87, nv * 0.96], axis=-1)[island_mask]
 
-    # Stage 5-7: SURFACE & CARVERS (hillshaded End stone)
     low_stone = np.asarray(to_rgb('#9E9B6C'))
     high_stone = np.asarray(to_rgb('#E4E2AE'))
     shade = np.clip(0.92 + slope * 0.9 + 0.18 * elev, 0.65, 1.20)
@@ -321,26 +317,26 @@ def _precompute_end_layers(seed, resolution=252):
     surface_rgb[island_mask] = np.clip(stone[island_mask], 0.0, 1.0)
     carved_rgb = surface_rgb.copy()
 
-    # Stage 8: FEATURES (10 obsidian spikes, iron cages, central Exit Fountain & gateways!)
     features_rgb = surface_rgb.copy()
-    # Central Exit Fountain at (0, 0)
     r_center = np.hypot(gx_grid, gz_grid)
     fountain_rim = (r_center <= 8.5) & (r_center >= 4.5)
     fountain_core = r_center < 4.5
     features_rgb[fountain_rim] = to_rgb('#64748B')
     features_rgb[fountain_core] = to_rgb('#2DD4BF')
 
-    # 10 Obsidian Spikes + glowing crystal cores + cage rims
     for spike in spike_layout(seed):
         dist = np.hypot(gx_grid - spike['x'], gz_grid - spike['z'])
         rad = max(4.2, float(spike['radius']) * 1.15)
         features_rgb[dist <= rad] = to_rgb('#1D1230')
         features_rgb[dist <= 1.9] = to_rgb('#E879F9')
         if spike['caged']:
-            cage = (np.abs(gx_grid - spike['x']) <= rad + 1.8) & (np.abs(gz_grid - spike['z']) <= rad + 1.8) & (dist > rad)
+            cage = (
+                (np.abs(gx_grid - spike['x']) <= rad + 1.8)
+                & (np.abs(gz_grid - spike['z']) <= rad + 1.8)
+                & (dist > rad)
+            )
             features_rgb[cage] = to_rgb('#94A3B8')
 
-    # Subtle cyan markers on the 20 post-fight gateway circle (R=96)
     for gw in gateway_positions():
         dist = np.hypot(gx_grid - gw['x'], gz_grid - gw['z'])
         features_rgb[dist <= 2.4] = to_rgb('#38BDF8')
@@ -396,11 +392,6 @@ def _render_spawn_card_gif(
     layers,
     *,
     figsize,
-    eyebrow,
-    title,
-    subtitle,
-    left_card_title,
-    right_card_title,
     accent,
     fps=10,
     duration=7.2,
@@ -408,7 +399,7 @@ def _render_spawn_card_gif(
     schedule_seed=1161042,
     compact=False,
 ):
-    """Shared Slate Card animation builder for Overworld, Nether, and End."""
+    """Pure visual Slate Card animation with zero baked-in text bloat."""
     total_frames = int(round(fps * duration))
     radius = SPAWN_RADIUS
     tracker_radius = TRACKER_RADIUS
@@ -420,37 +411,20 @@ def _render_spawn_card_gif(
     )
     init_world = _compose_world_rgba(layers, init_stages, None)
 
-    fig = create_card_figure(
-        figsize=figsize,
-        eyebrow=None if compact else eyebrow,
-        title=title,
-        subtitle=subtitle,
-    )
+    fig = create_card_figure(figsize=figsize)
 
     if compact:
-        left_rect = (0.028, 0.055, 0.565, 0.805)
-        right_rect = (0.612, 0.055, 0.360, 0.805)
-        left_card = add_card(fig, left_rect, left_card_title, accent=accent, right_label='0 / 441', radius=0.022)
-        right_card = add_card(fig, right_rect, right_card_title, accent=accent, right_label='0%', radius=0.022)
-        axis = fig.add_axes([0.052, 0.105, 0.515, 0.655])
-        tracker = fig.add_axes([0.635, 0.245, 0.314, 0.510])
-        bar_ax = fig.add_axes([0.635, 0.135, 0.314, 0.055])
-        fig.text(
-            0.792, 0.095, '21x21 FULL  ·  45x45 halo',
-            color=THEME['muted'], fontsize=7.6, ha='center', va='center',
-        )
+        add_card(fig, (0.026, 0.048, 0.516, 0.904), accent=accent, radius=0.022)
+        add_card(fig, (0.564, 0.048, 0.410, 0.904), accent=accent, radius=0.022)
+        axis = fig.add_axes([0.054, 0.095, 0.460, 0.810])
+        tracker = fig.add_axes([0.604, 0.228, 0.330, 0.676])
+        bar_ax = fig.add_axes([0.604, 0.095, 0.330, 0.072])
     else:
-        left_rect = (0.030, 0.055, 0.555, 0.815)
-        right_rect = (0.606, 0.055, 0.364, 0.815)
-        left_card = add_card(fig, left_rect, left_card_title, accent=accent, right_label='0 / 441 FULL')
-        right_card = add_card(fig, right_rect, right_card_title, accent=accent, right_label='0%')
-        axis = fig.add_axes([0.068, 0.125, 0.488, 0.660])
-        tracker = fig.add_axes([0.636, 0.245, 0.304, 0.535])
-        bar_ax = fig.add_axes([0.636, 0.140, 0.304, 0.052])
-        fig.text(
-            0.788, 0.095, 'Inner 21x21 -> FULL   ·   Outer halo -> FEATURES / LIQUID / STARTS',
-            color=THEME['muted'], fontsize=8.0, ha='center', va='center',
-        )
+        add_card(fig, (0.024, 0.042, 0.510, 0.916), accent=accent)
+        add_card(fig, (0.554, 0.042, 0.422, 0.916), accent=accent)
+        axis = fig.add_axes([0.056, 0.095, 0.446, 0.810])
+        tracker = fig.add_axes([0.604, 0.215, 0.322, 0.695])
+        bar_ax = fig.add_axes([0.604, 0.095, 0.322, 0.068])
 
     world_image = axis.imshow(
         init_world, origin='lower', interpolation='nearest',
@@ -459,12 +433,7 @@ def _render_spawn_card_gif(
     axis.set_aspect('equal')
     axis.set_xlim(-display_radius, display_radius)
     axis.set_ylim(-display_radius, display_radius)
-    style_map_axis(axis, show_ticks=not compact, tick_size=7.8)
-    if not compact:
-        axis.set_xlabel('Chunk X', fontsize=8.6)
-        axis.set_ylabel('Chunk Z', fontsize=8.6)
-        axis.set_xticks([-10, -5, 0, 5, 10])
-        axis.set_yticks([-10, -5, 0, 5, 10])
+    style_map_axis(axis, show_ticks=False)
     axis.scatter([0], [0], marker='+', s=72 if compact else 95, c=THEME['text'], linewidths=1.2, zorder=8)
     for boundary in np.arange(-10.5, 11.5, 1.0):
         axis.axvline(boundary, color='#090C14', linewidth=0.25, alpha=0.35, zorder=4)
@@ -524,13 +493,6 @@ def _render_spawn_card_gif(
         )
         tracker_image.set_data(np.ma.masked_where(th | (ts == 0), ts))
 
-        full_chunks = int(np.count_nonzero(stages == FULL_STATUS))
-        pct = round(100.0 * float(np.sum(stages)) / (stages.size * FULL_STATUS))
-        left_card['right_label'].set_text(
-            f'{full_chunks:3d} / 441' if compact else f'{full_chunks:3d} / 441 FULL'
-        )
-        right_card['right_label'].set_text(f'{pct:3d}%')
-
         cursor = 0.0
         for idx, patch in reversed(bar_patches):
             cnt = int(np.count_nonzero(stages == idx))
@@ -560,12 +522,7 @@ def create_seed_loading_animation(
     return _render_spawn_card_gif(
         save_path,
         layers,
-        figsize=(12.6, 6.8),
-        eyebrow='Java 1.16.1  ·  Start-Ticket Chunk Pipeline',
-        title='Preparing the Overworld Spawn Region',
-        subtitle=f'Seed {seed}  ·  336 x 336 blocks (1:1 scale)',
-        left_card_title='21 x 21 Spawn Region',
-        right_card_title='45 x 45 Dependency Halo',
+        figsize=(12.2, 6.2),
         accent=THEME['cyan'],
         fps=fps,
         duration=duration,
@@ -579,7 +536,6 @@ def create_nether_loading_animation(
     save_path, seed=DEFAULT_NETHER_SPAWN_SEED, fps=10, duration=6.8, full_hold=1.2,
 ):
     """Render the compact Nether 21x21 chunk-preparation GIF."""
-    # Center on (-320, 480) on seed 42 (or origin for custom seeds) for rich lava/biome variety
     cx, cz = (-320, 480) if int(seed) == 42 else (0, 0)
     biome_ids, heights, lava = nether_surface_sample(
         seed, resolution=252,
@@ -590,12 +546,7 @@ def create_nether_loading_animation(
     return _render_spawn_card_gif(
         save_path,
         layers,
-        figsize=(7.6, 4.7),
-        eyebrow=None,
-        title='Nether Chunk Preparation',
-        subtitle=f'Seed {seed}  ·  Multi-Noise + Y=31 lava',
-        left_card_title='21 x 21 Region',
-        right_card_title='Halo',
+        figsize=(7.4, 4.1),
         accent=THEME['amber'],
         fps=fps,
         duration=duration,
@@ -613,12 +564,7 @@ def create_end_loading_animation(
     return _render_spawn_card_gif(
         save_path,
         layers,
-        figsize=(7.6, 4.7),
-        eyebrow=None,
-        title='End Arena Chunk Preparation',
-        subtitle=f'Seed {seed}  ·  Island + spikes at FEATURES',
-        left_card_title='21 x 21 Arena',
-        right_card_title='Halo',
+        figsize=(7.4, 4.1),
         accent=THEME['violet'],
         fps=fps,
         duration=duration,

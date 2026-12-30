@@ -9,46 +9,46 @@
       "outputs": {
         "world_generation_flow.svg": {
           "exists": true,
-          "bytes": 12585
+          "bytes": 11184
         },
         "noise_composition_flow.svg": {
           "exists": true,
-          "bytes": 11554
+          "bytes": 10083
         },
         "structure_candidate_flow.svg": {
           "exists": true,
-          "bytes": 11361
+          "bytes": 9930
         },
         "dragon_navigation_flow.svg": {
           "exists": true,
-          "bytes": 11430
+          "bytes": 9862
         },
         "legend_spawn_statuses.svg": {
           "exists": true,
-          "bytes": 6343
+          "bytes": 3958
         },
         "legend_overworld_structures.svg": {
           "exists": true,
-          "bytes": 9915
+          "bytes": 7231
         },
         "legend_nether_structures.svg": {
           "exists": true,
-          "bytes": 4767
+          "bytes": 3517
         },
         "legend_end_structures.svg": {
           "exists": true,
-          "bytes": 4480
+          "bytes": 3179
         }
       },
       "current_source_hashes": {
-        "Code/readme_diagrams.py": "6b2427cf5e7eac2d9d693a4c4e8af925506201ccf1f0b577d5008293ef428e40",
-        "Code/core/svg_legends.py": "a671e89dc6c0e0e8703e0f3a92b8832ed3b3d97f98b0c01f31cdf7e265b28090",
-        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
+        "Code/readme_diagrams.py": "994a0c1d50f8763829a8609999132da2807f2cda88d3e461f409e887fa5f7cb7",
+        "Code/core/svg_legends.py": "651bd85395bc440f4b8ae133ee82eab7300c12d88891e5a2ae4e127474819c2a",
+        "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       },
       "rendered_source_hashes": {
-        "Code/readme_diagrams.py": "6b2427cf5e7eac2d9d693a4c4e8af925506201ccf1f0b577d5008293ef428e40",
-        "Code/core/svg_legends.py": "a671e89dc6c0e0e8703e0f3a92b8832ed3b3d97f98b0c01f31cdf7e265b28090",
-        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
+        "Code/readme_diagrams.py": "994a0c1d50f8763829a8609999132da2807f2cda88d3e461f409e887fa5f7cb7",
+        "Code/core/svg_legends.py": "651bd85395bc440f4b8ae133ee82eab7300c12d88891e5a2ae4e127474819c2a",
+        "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       }
     },
     "end_dimension_overview": {
@@ -131,20 +131,20 @@
       "outputs": {
         "end_structure_placement.gif": {
           "exists": true,
-          "bytes": 10242421
+          "bytes": 10802524
         }
       },
       "current_source_hashes": {
-        "Code/end_structure_generation.py": "a5e265938277fd631d44567a4ee930db1d16fc7adb3e5b458f821dc60db7fa7f",
+        "Code/end_structure_generation.py": "1f4f86bc80590b63680577e049a634159bf1455ea9518505d644ef4f09a3a78a",
         "Code/core/end_generation.py": "8311ec86377ba3216c093522041cb7a6dd6b0f1b44bf1d95df81050d245e6467",
         "Code/core/structures.py": "305699c52a3933d1594562db9845beb2876cd54ffeda002aac6c40944fabd8bb",
-        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
+        "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       },
       "rendered_source_hashes": {
-        "Code/end_structure_generation.py": "a5e265938277fd631d44567a4ee930db1d16fc7adb3e5b458f821dc60db7fa7f",
+        "Code/end_structure_generation.py": "1f4f86bc80590b63680577e049a634159bf1455ea9518505d644ef4f09a3a78a",
         "Code/core/end_generation.py": "8311ec86377ba3216c093522041cb7a6dd6b0f1b44bf1d95df81050d245e6467",
         "Code/core/structures.py": "305699c52a3933d1594562db9845beb2876cd54ffeda002aac6c40944fabd8bb",
-        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
+        "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       }
     },
     "dragon_hero": {
@@ -158,7 +158,7 @@
         }
       },
       "current_source_hashes": {
-        "Code/dragon_pathfinding.py": "e749bbb728146072c6d8c3fe2db6b402ae4519562480c152b5ff040ffa69a168",
+        "Code/dragon_pathfinding.py": "d4eb0a6c250d657c0e965c88c9c59d6c3b9cefb649e795cb6460946b20ca3d55",
         "Code/core/dragon.py": "01163bc7fea5f10e7702819f34c27b8e92143a08b517d3666c5e9c1d394ed1d0",
         "Code/core/end_visuals.py": "4cdf0c54ae5473917500501d0fe5596240b8bdcc0006e666ee9a4c5a063ac86b"
       },
@@ -183,7 +183,7 @@
         }
       },
       "current_source_hashes": {
-        "Code/dragon_pathfinding.py": "e749bbb728146072c6d8c3fe2db6b402ae4519562480c152b5ff040ffa69a168",
+        "Code/dragon_pathfinding.py": "d4eb0a6c250d657c0e965c88c9c59d6c3b9cefb649e795cb6460946b20ca3d55",
         "Code/core/dragon.py": "01163bc7fea5f10e7702819f34c27b8e92143a08b517d3666c5e9c1d394ed1d0",
         "Code/core/end_visuals.py": "4cdf0c54ae5473917500501d0fe5596240b8bdcc0006e666ee9a4c5a063ac86b"
       },
@@ -196,20 +196,20 @@
       "outputs": {
         "dragon_trajectory_ensemble.gif": {
           "exists": true,
-          "bytes": 23935845
+          "bytes": 21933905
         }
       },
       "current_source_hashes": {
-        "Code/dragon_pathfinding.py": "e749bbb728146072c6d8c3fe2db6b402ae4519562480c152b5ff040ffa69a168",
+        "Code/dragon_pathfinding.py": "d4eb0a6c250d657c0e965c88c9c59d6c3b9cefb649e795cb6460946b20ca3d55",
         "Code/core/dragon.py": "01163bc7fea5f10e7702819f34c27b8e92143a08b517d3666c5e9c1d394ed1d0",
         "Code/core/end_visuals.py": "4cdf0c54ae5473917500501d0fe5596240b8bdcc0006e666ee9a4c5a063ac86b",
-        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
+        "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       },
       "rendered_source_hashes": {
-        "Code/dragon_pathfinding.py": "e749bbb728146072c6d8c3fe2db6b402ae4519562480c152b5ff040ffa69a168",
+        "Code/dragon_pathfinding.py": "d4eb0a6c250d657c0e965c88c9c59d6c3b9cefb649e795cb6460946b20ca3d55",
         "Code/core/dragon.py": "01163bc7fea5f10e7702819f34c27b8e92143a08b517d3666c5e9c1d394ed1d0",
         "Code/core/end_visuals.py": "4cdf0c54ae5473917500501d0fe5596240b8bdcc0006e666ee9a4c5a063ac86b",
-        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
+        "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       }
     },
     "seed_loading": {
@@ -219,18 +219,18 @@
       "outputs": {
         "seed_loading.gif": {
           "exists": true,
-          "bytes": 3425788
+          "bytes": 3151725
         }
       },
       "current_source_hashes": {
-        "Code/seed_loading.py": "f32215238120219c70bd55b4a226781fafaef17ea3d3c0905af17dc336c8106a",
+        "Code/seed_loading.py": "f64b692a777e7449cab126859ed66a70f22ae6908c80121b973507101d8445d7",
         "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa",
-        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
+        "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       },
       "rendered_source_hashes": {
-        "Code/seed_loading.py": "f32215238120219c70bd55b4a226781fafaef17ea3d3c0905af17dc336c8106a",
+        "Code/seed_loading.py": "f64b692a777e7449cab126859ed66a70f22ae6908c80121b973507101d8445d7",
         "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa",
-        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
+        "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       }
     },
     "seed_loading_nether": {
@@ -240,18 +240,18 @@
       "outputs": {
         "seed_loading_nether.gif": {
           "exists": true,
-          "bytes": 1794473
+          "bytes": 1663675
         }
       },
       "current_source_hashes": {
-        "Code/seed_loading.py": "f32215238120219c70bd55b4a226781fafaef17ea3d3c0905af17dc336c8106a",
+        "Code/seed_loading.py": "f64b692a777e7449cab126859ed66a70f22ae6908c80121b973507101d8445d7",
         "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa",
-        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
+        "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       },
       "rendered_source_hashes": {
-        "Code/seed_loading.py": "f32215238120219c70bd55b4a226781fafaef17ea3d3c0905af17dc336c8106a",
+        "Code/seed_loading.py": "f64b692a777e7449cab126859ed66a70f22ae6908c80121b973507101d8445d7",
         "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa",
-        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
+        "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       }
     },
     "seed_loading_end": {
@@ -261,18 +261,18 @@
       "outputs": {
         "seed_loading_end.gif": {
           "exists": true,
-          "bytes": 1119845
+          "bytes": 889754
         }
       },
       "current_source_hashes": {
-        "Code/seed_loading.py": "f32215238120219c70bd55b4a226781fafaef17ea3d3c0905af17dc336c8106a",
+        "Code/seed_loading.py": "f64b692a777e7449cab126859ed66a70f22ae6908c80121b973507101d8445d7",
         "Code/core/end_generation.py": "8311ec86377ba3216c093522041cb7a6dd6b0f1b44bf1d95df81050d245e6467",
-        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
+        "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       },
       "rendered_source_hashes": {
-        "Code/seed_loading.py": "f32215238120219c70bd55b4a226781fafaef17ea3d3c0905af17dc336c8106a",
+        "Code/seed_loading.py": "f64b692a777e7449cab126859ed66a70f22ae6908c80121b973507101d8445d7",
         "Code/core/end_generation.py": "8311ec86377ba3216c093522041cb7a6dd6b0f1b44bf1d95df81050d245e6467",
-        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
+        "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       }
     },
     "structure_placement": {
@@ -282,20 +282,20 @@
       "outputs": {
         "structure_placement.gif": {
           "exists": true,
-          "bytes": 11392719
+          "bytes": 12222076
         }
       },
       "current_source_hashes": {
-        "Code/structure_placement.py": "426f94008fbc1acfb7175b7b0ffe8b62f2c4a795260157585a5c98e19ab65b94",
+        "Code/structure_placement.py": "504e611c66041936bbf271010032a79cfd71d39f9a65644a118f65d27b706a6a",
         "Code/core/structures.py": "305699c52a3933d1594562db9845beb2876cd54ffeda002aac6c40944fabd8bb",
         "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa",
-        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
+        "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       },
       "rendered_source_hashes": {
-        "Code/structure_placement.py": "426f94008fbc1acfb7175b7b0ffe8b62f2c4a795260157585a5c98e19ab65b94",
+        "Code/structure_placement.py": "504e611c66041936bbf271010032a79cfd71d39f9a65644a118f65d27b706a6a",
         "Code/core/structures.py": "305699c52a3933d1594562db9845beb2876cd54ffeda002aac6c40944fabd8bb",
         "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa",
-        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
+        "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       }
     },
     "multi_structure_generation": {
@@ -305,20 +305,20 @@
       "outputs": {
         "multi_structure_generation.gif": {
           "exists": true,
-          "bytes": 9367581
+          "bytes": 10380522
         }
       },
       "current_source_hashes": {
-        "Code/multi_structure_generation.py": "4cbd7e16d4e473dbfc136f14e721e51cf38e3eda1ce1a524c3ad78119fd77320",
+        "Code/multi_structure_generation.py": "1d5ec168da26e28324e5f5910cccfa38a26217831a896bfde91e0a12b54f415f",
         "Code/core/structures.py": "305699c52a3933d1594562db9845beb2876cd54ffeda002aac6c40944fabd8bb",
         "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa",
-        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
+        "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       },
       "rendered_source_hashes": {
-        "Code/multi_structure_generation.py": "4cbd7e16d4e473dbfc136f14e721e51cf38e3eda1ce1a524c3ad78119fd77320",
+        "Code/multi_structure_generation.py": "1d5ec168da26e28324e5f5910cccfa38a26217831a896bfde91e0a12b54f415f",
         "Code/core/structures.py": "305699c52a3933d1594562db9845beb2876cd54ffeda002aac6c40944fabd8bb",
         "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa",
-        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
+        "Code/core/design_system.py": "f123a14befd30a2320368d437989ddb89b2354750645315b3dcd1a7824c8812f"
       }
     }
   }
