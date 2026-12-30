@@ -47,7 +47,7 @@ class StructureConfig:
     spacing: int
     separation: int
     salt: int
-    uniform: bool = False
+    uniform: bool = True
 
 
 VILLAGE = StructureConfig(
@@ -73,10 +73,11 @@ IGLOO = StructureConfig(
 )
 WOODLAND_MANSION = StructureConfig(
     'woodland_mansion', MANSION_SPACING, MANSION_SEPARATION, MANSION_SALT,
+    uniform=False,
 )
 OCEAN_MONUMENT = StructureConfig(
     'ocean_monument', MONUMENT_SPACING, MONUMENT_SEPARATION,
-    MONUMENT_SALT, uniform=True,
+    MONUMENT_SALT, uniform=False,
 )
 SHIPWRECK = StructureConfig(
     'shipwreck', SHIPWRECK_SPACING, SHIPWRECK_SEPARATION, SHIPWRECK_SALT,
@@ -134,7 +135,7 @@ NETHER_RUINED_PORTAL = StructureConfig(
 )
 END_CITY = StructureConfig(
     'end_city', END_CITY_SPACING, END_CITY_SEPARATION,
-    END_CITY_SALT,
+    END_CITY_SALT, uniform=False,
 )
 
 
@@ -173,17 +174,25 @@ def structure_biome_compatible(structure_name, biome_name):
     return biome_name in OVERWORLD_STRUCTURE_BIOMES[structure_name]
 
 
+def pillager_outpost_attempt_roll(world_seed, chunk_x, chunk_z):
+    """Apply Java 1.16.1 PillagerOutpostFeature's 1-in-5 weak-seed roll."""
+    section_x = int(chunk_x) >> 4
+    section_z = int(chunk_z) >> 4
+    mixed = (section_x ^ (section_z << 4)) & 0xFFFFFFFF
+    if mixed >= 0x80000000:
+        mixed -= 0x100000000
+    random = MinecraftLCG(mixed ^ int(world_seed))
+    random.next_int()
+    return random.next_int(5) == 0
+
+
 def pillager_outpost_source_gate(world_seed, chunk_x, chunk_z):
     """Apply the Java 1.16.1 outpost 1/5 roll and village exclusion.
 
     This is the structure-specific gate in ``PillagerOutpostFeature``. Biome
     qualification remains a separate generator/configuration concern.
     """
-    section_x = int(chunk_x) >> 4
-    section_z = int(chunk_z) >> 4
-    random = MinecraftLCG(section_x ^ (section_z << 4) ^ int(world_seed))
-    random.next_int()
-    if random.next_int(5) != 0:
+    if not pillager_outpost_attempt_roll(world_seed, chunk_x, chunk_z):
         return False
 
     minimum_x = int(chunk_x) - 10

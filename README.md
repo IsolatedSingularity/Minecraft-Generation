@@ -112,7 +112,7 @@ $$
 S=W+341873128712R_x+132897987541R_z+\sigma.
 $$
 
-Spacing $d$ and separation $s$ leave a candidate window of width $w=d-s$. Most structures average two bounded random draws per axis, which favors the middle of that window. Ocean monuments use a uniform draw instead. A candidate is only the first question; biome, terrain, spacing from another structure, or a structure-specific roll may still reject it later.
+Spacing $d$ and separation $s$ leave a candidate window of width $w=d-s$. In Java 1.16.1, standard structure families (villages, temples, huts, outposts, igloos, shipwrecks, ocean ruins, and ruined portals) draw a uniform offset in $[0, w)$. Only large structures (ocean monuments, woodland mansions, and End cities) average two bounded random draws per axis, favoring the center of the window. A candidate is only the first question; biome, terrain, spacing from another structure, or a structure-specific roll may still reject it later.
 
 ![From a world seed to one structure candidate](Plots/structure_candidate_flow.svg)
 
@@ -286,11 +286,15 @@ cd Minecraft-Generation
 pip install -r requirements.txt
 python -m unittest discover -s tests -v
 
-cd Code
-python render_all.py
+# List or render specific figures from the repository root
+python -m Code --list
+python -m Code --only lcg_bit_extraction --seed 42
+
+# Render every README visualization (CPU-intensive)
+python -m Code
 ```
 
-Run `render_all.py` from inside `Code/`. The visualization scripts import sibling modules, so `python Code/render_all.py` from the repository root is not supported. Rendering every animation is CPU-intensive; the unit suite is the faster way to check the numerical invariants.
+Rendering every animation is CPU-intensive; the unit and Cubiomes parity test suite is the faster way to check numerical invariants. For the repository map and multi-phase improvement plan, see [`docs/INDEX.md`](docs/INDEX.md) and [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## What is exact and what is modeled
 
@@ -320,12 +324,6 @@ The implementation was checked against a private, version-locked Minecraft Java 
 7. [Minecraft Wiki](https://minecraft.wiki/) for player-facing mechanics and historical version context.
 
 *Author: Jeffrey Morais*
-
-## Legacy Simulations
-
-The original dragon animation remains as a record of an earlier model. Its motion is freer and its arena more abstract, but the graph and geometry do not meet the source-backed standard used above. Keeping it here makes the improvement visible and preserves the experiment that led to the current controller.
-
-![Original dragon pathfinding simulation](Plots/dragon_pathfinding.gif)
 
 ## Scroll of Forbidden Knowledge
 

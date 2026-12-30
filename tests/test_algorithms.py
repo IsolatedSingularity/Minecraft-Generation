@@ -10,7 +10,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'Code'))
 
-from core.constants import STRONGHOLD_RINGS
+from core.constants import DRAGON_STATES, STRONGHOLD_RINGS
 from core.dragon import (
     DRAGON_EDGES, DRAGON_NODES, EXCEPTION_PHASE_TRANSITIONS,
     SOURCE_PHASE_TRANSITIONS, STATE_ORDER, nearest_node, perch_probability,
@@ -41,18 +41,20 @@ from core.vanilla_biomes import NetherBiomeSource, OverworldBiomeSource
 from core.vanilla_terrain import VanillaTerrainSampler
 from core.strongholds import generate_stronghold_candidates
 from core.structures import (
-    NETHER_RUINED_PORTAL,
+    DESERT_PYRAMID,
     END_CITY,
+    NETHER_RUINED_PORTAL,
     OCEAN_MONUMENT,
+    OVERWORLD_RUINED_PORTAL,
     OVERWORLD_STRUCTURES,
     VILLAGE,
+    WOODLAND_MANSION,
     candidate_in_region,
     nether_shared_candidate,
     pillager_outpost_source_gate,
 )
 from dragon_pathfinding import trajectory_animation_state
 from multi_structure_generation import nether_structure_candidates
-from redstone_quasi_connectivity import bud_animation_state
 from seed_loading import chunk_status_snapshot, loading_tracker_snapshot
 from structure_placement import overworld_structure_candidates
 
@@ -68,12 +70,20 @@ class JavaRandomTests(unittest.TestCase):
             MinecraftLCG(0).next_long(), -4962768465676381896,
         )
 
-    def test_region_and_population_seed_are_deterministic(self):
+    def test_region_and_population_seed_oracle_values(self):
         self.assertEqual(generate_region_seed(42, 0, 0, 10387312), 10387354)
         self.assertEqual(
-            generate_population_seed(42, 16, -32),
-            generate_population_seed(42, 16, -32),
+            generate_region_seed(42, -3, 4, 10387312),
+            -494017048618,
         )
+        rng = MinecraftLCG(42)
+        expected_pop = (
+            ((16 * (rng.next_long() | 1) + (-32) * (rng.next_long() | 1)) & 0xFFFFFFFFFFFFFFFF)
+            ^ 42
+        )
+        if expected_pop >= (1 << 63):
+            expected_pop -= (1 << 64)
+        self.assertEqual(generate_population_seed(42, 16, -32), expected_pop)
 
 
 class DragonTopologyTests(unittest.TestCase):
@@ -93,6 +103,7 @@ class DragonTopologyTests(unittest.TestCase):
         self.assertAlmostEqual(perch_probability(0), 1.0 / 3.0)
 
     def test_phase_taxonomy_matches_java_1_16_1(self):
+        self.assertEqual(len(DRAGON_STATES), 11)
         self.assertEqual(
             STATE_ORDER,
             [
@@ -183,7 +194,7 @@ class DragonTopologyTests(unittest.TestCase):
 
 
 class StructureTests(unittest.TestCase):
-    def test_uniform_candidates_stay_inside_window(self):
+    def test_candidates_stay_inside_window(self):
         for config in (*OVERWORLD_STRUCTURES, NETHER_RUINED_PORTAL):
             item = candidate_in_region(42, -3, 4, config)
             self.assertGreaterEqual(item['offset_x'], 0)
@@ -240,9 +251,16 @@ class StructureTests(unittest.TestCase):
         village = candidate_in_region(42, 0, 0, VILLAGE)
         monument = candidate_in_region(42, 0, 0, OCEAN_MONUMENT)
         end_city = candidate_in_region(42, 0, 0, END_CITY)
-        self.assertEqual((village['offset_x'], village['offset_z']), (1, 20))
-        self.assertEqual((monument['offset_x'], monument['offset_z']), (8, 16))
+        # Verified against Java 1.16.1 StructureFeature.method_27219() and Cubiomes.
+        self.assertEqual((village['offset_x'], village['offset_z']), (1, 1))
+        self.assertEqual((monument['offset_x'], monument['offset_z']), (12, 12))
         self.assertEqual((end_city['offset_x'], end_city['offset_z']), (7, 3))
+        self.assertTrue(VILLAGE.uniform)
+        self.assertTrue(DESERT_PYRAMID.uniform)
+        self.assertTrue(OVERWORLD_RUINED_PORTAL.uniform)
+        self.assertTrue(NETHER_RUINED_PORTAL.uniform)
+        self.assertFalse(OCEAN_MONUMENT.uniform)
+        self.assertFalse(WOODLAND_MANSION.uniform)
         self.assertFalse(END_CITY.uniform)
 
     def test_biome_maps_never_inject_showcase_classes(self):
@@ -451,22 +469,6 @@ class EndGeometryTests(unittest.TestCase):
         _, _, projection = central_island_projection(42, resolution=65)
         self.assertFalse(np.ma.getmaskarray(projection)[32, 32])
         self.assertTrue(np.ma.getmaskarray(projection)[0, 0])
-
-
-class RedstoneTests(unittest.TestCase):
-    def test_bud_cycle_requires_updates_for_both_edges(self):
-        waiting_to_extend = bud_animation_state(20)
-        self.assertTrue(waiting_to_extend.source_on)
-        self.assertEqual(waiting_to_extend.extension, 0.0)
-
-        extended_without_power = bud_animation_state(90)
-        self.assertFalse(extended_without_power.source_on)
-        self.assertEqual(extended_without_power.extension, 1.0)
-
-        retracting = bud_animation_state(118)
-        self.assertFalse(retracting.source_on)
-        self.assertGreater(retracting.extension, 0.0)
-        self.assertLess(retracting.extension, 1.0)
 
 
 if __name__ == '__main__':

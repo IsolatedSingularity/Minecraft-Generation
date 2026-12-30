@@ -6,53 +6,68 @@ __pycache__/
 dist/
 build/
 .venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# Environment
+# Node / Viewer local builds
+node_modules/
+
+# Environment & secrets
 .env
+.env.*
+secrets/
+credentials/
+*.key
+*.pem
 
-# IDE
+# IDE & OS
 .vscode/
 .idea/
-
-# OS
 .DS_Store
 Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
 
-# Jenova agent system (symlinked, never push)
-Jenova/
+# Logs & local databases
+logs/
+*.log
+*.db
 
-# Local audit files
-audit-*.md
-OPEN_INACCURACIES.md
+# LaTeX build artifacts
+*.aux
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
 
 # Private Minecraft 1.16.1 source/data corpus (large and copyrighted)
 Game Reference/
 
-# Private user authorization statement for local Minecraft asset use
+# Private local authorization statement & build/oracle caches
 ASSET_PERMISSION.md
 .oracle-bin/
 
-Jenova/
+# Local audit notes & scratch ideas
+audit-*.md
+OPEN_INACCURACIES.md
+IDEAS_Minecraft_Generation.txt
 
-Jenova/
-
-Jenova/
-
-# Kilo Code / Agent Configuration
-.kilo/
-.kilocodeignore
+# Local agent / assistant configuration
 AGENTS.md
-Jenova/
-
-
-# AI & Problematic Content (Standardized)
 CLAUDE.md
 GEMINI.md
+masterContext.md
 *.agent.md
 *.instructions.md
-Jenova
-masterContext.md
+Jenova/
+.kilo/
 .kilocode/
+.kilocodeignore
 .kiloignore
 .gemini/
 .cursor/
@@ -64,27 +79,3 @@ masterContext.md
 .github/copilot-instructions.md
 .github/chat/
 .github/instructions/
-venv/
-node_modules/
-.env.*
-secrets/
-credentials/
-*.key
-*.pem
-desktop.ini
-*.swp
-*.swo
-*~
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-logs/
-*.log
-*.db
-*.aux
-*.toc
-*.out
-*.fls
-*.fdb_latexmk
-*.synctex.gz
-IDEAS_Minecraft_Generation.txt

@@ -44,7 +44,7 @@ apply_style()
 
 DRAGON_SPRITE_PATH = (
     Path(__file__).resolve().parents[1]
-    / 'pngfind.com-ender-dragon-png-6585528.png'
+    / 'Assets' / 'sprites' / 'ender_dragon.png'
 )
 HUD_PROBABILITY_X = 0.335
 HUD_PROBABILITY_WIDTH = 0.390

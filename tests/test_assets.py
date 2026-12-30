@@ -1,5 +1,6 @@
-"""Integrity checks for the retained README animations."""
+"""Integrity checks for the retained README visualizations and repo layout."""
 
+import json
 from pathlib import Path
 import unittest
 
@@ -20,11 +21,9 @@ RENDERED_GIFS = {
     'seed_loading.gif': (1200, 700, 20),
     'structure_placement.gif': (1000, 1000, 90),
     'multi_structure_generation.gif': (1000, 1000, 80),
-    'redstone_quasi_connectivity.gif': (900, 550, 45),
 }
 
 README_ASSETS = (
-    'dragon_pathfinding.gif',
     'dragon_pathfinding_hero.gif',
     'dragon_holding_strafe.gif',
     'dragon_landing_perch.gif',
@@ -46,7 +45,7 @@ README_ASSETS = (
 
 
 class AssetIntegrityTests(unittest.TestCase):
-    def test_retained_new_gifs_decode_and_are_bounded(self):
+    def test_retained_gifs_decode_and_are_bounded(self):
         maximum_sizes = {
             'dragon_pathfinding_hero.gif': 32 * 1024 * 1024,
             'dragon_trajectory_ensemble.gif': 55 * 1024 * 1024,
@@ -69,7 +68,7 @@ class AssetIntegrityTests(unittest.TestCase):
                 name,
             )
 
-    def test_new_static_end_structure_figure_is_readable(self):
+    def test_static_figures_are_high_resolution(self):
         for name in (
             'end_structure_generation.png',
             'lcg_bit_extraction.png',
@@ -89,7 +88,6 @@ class AssetIntegrityTests(unittest.TestCase):
             'seed_loading.gif': (7_000, 7_500),
             'structure_placement.gif': (10_000, 13_500),
             'multi_structure_generation.gif': (10_000, 14_000),
-            'redstone_quasi_connectivity.gif': (13_000, 16_000),
         }
         for name, (minimum_ms, maximum_ms) in expected_duration_ranges.items():
             with Image.open(PLOTS / name) as image:
@@ -108,13 +106,34 @@ class AssetIntegrityTests(unittest.TestCase):
                 final_dwell_ms += image.info.get('duration', 0)
             self.assertGreaterEqual(final_dwell_ms, 2_000)
 
-    def test_readme_references_restored_and_retained_assets(self):
+    def test_readme_references_retained_assets_only(self):
         root_text = (ROOT / 'README.md').read_text(encoding='utf-8')
         for name in README_ASSETS:
             self.assertTrue((PLOTS / name).is_file(), name)
             self.assertIn(f'Plots/{name}', root_text, name)
-        self.assertIn('## Legacy Simulations', root_text)
+        # Every media file in Plots/ should be referenced in README.md (no dead bloat).
+        plot_media = sorted(
+            p.name for p in PLOTS.iterdir()
+            if p.is_file() and p.suffix.lower() in {'.png', '.gif', '.svg'}
+        )
+        self.assertEqual(plot_media, sorted(README_ASSETS))
         self.assertTrue(root_text.rstrip().endswith('</details>'))
+
+    def test_repo_layout_sprites_docs_and_manifest(self):
+        self.assertTrue((ROOT / 'Assets' / 'sprites' / 'ender_dragon.png').is_file())
+        self.assertTrue((ROOT / 'docs' / 'ROADMAP.md').is_file())
+        self.assertTrue((ROOT / 'docs' / 'INDEX.md').is_file())
+        self.assertTrue(
+            (ROOT / 'docs' / 'research' / 'viewer_1_16_1_archive' / 'README.md').is_file()
+        )
+        self.assertTrue(
+            (ROOT / 'docs' / 'research' / 'xaero_world_map' / 'README.md').is_file()
+        )
+        manifest_path = PLOTS / 'manifest.json'
+        self.assertTrue(manifest_path.is_file())
+        manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+        self.assertEqual(manifest['minecraft_version'], 'Java 1.16.1')
+        self.assertIn('structure_placement', manifest['targets'])
 
     def test_active_readmes_exclude_redstone_content(self):
         for relative in ('README.md', 'Code/README.md', 'Plots/README.md'):

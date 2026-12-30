@@ -1,378 +1,45 @@
-# Plots Directory - Minecraft Analysis Visualizations
+# Plots Directory - Minecraft Generation Visualizations
 
-This directory contains comprehensive visualizations demonstrating Minecraft's procedural generation algorithms, mathematical foundations, and speedrunning optimization strategies. All outputs are generated with publication-quality standards, utilizing scientific color palettes and high-resolution rendering for educational and research applications.
+This directory contains only the active publication figures, animations, and flow diagrams referenced by the root `README.md`, together with `manifest.json` tracking render provenance and source hashes.
 
-## Primary Visualizations
+## Active Visualizations
 
-### Featured Animations
+| File | Generator | Description |
+|---|---|---|
+| `dragon_pathfinding_hero.gif` | `Code/dragon_pathfinding.py` | 24-node graph pathfinding, all 11 Java 1.16.1 dragon phases, crystal HUD, and steering effects |
+| `dragon_holding_strafe.gif` | `Code/dragon_pathfinding.py` | Detail clip: holding pattern and fireball strafing |
+| `dragon_landing_perch.gif` | `Code/dragon_pathfinding.py` | Detail clip: landing approach, sitting phases, and charging player |
+| `dragon_takeoff.gif` | `Code/dragon_pathfinding.py` | Detail clip: damage-triggered takeoff and return to outer ring |
+| `dragon_trajectory_ensemble.gif` | `Code/dragon_pathfinding.py` | 480 seeded landing approaches with binary cell occupancy and top 10 legal-edge usage |
+| `lcg_bit_extraction.png` | `Code/mathematical_foundations.py` | 64 exact 48-bit Java Random updates and high-bit extraction raster |
+| `brownian_noise_composition.png` | `Code/mathematical_foundations.py` | Four weighted octaves, combined field, and 1D cross-section slice |
+| `seed_loading.gif` | `Code/seed_loading.py` | 21x21 spawn region (441 chunks) progressing to `FULL` beside its 45x45 dependency tracker |
+| `structure_placement.gif` | `Code/structure_placement.py` | Java 1.16.1 Overworld structure candidates (scheduled for Phase 2 redesign and regeneration) |
+| `multi_structure_generation.gif` | `Code/multi_structure_generation.py` | Java 1.16.1 Nether fortress, bastion, and ruined-portal candidates (scheduled for Phase 2 redesign and regeneration) |
+| `stronghold_rings.png` | `Code/stronghold_distribution.py` | 128 seeded stronghold candidates across 8 rings and first-ring 112-block search detail |
+| `end_dimension_overview.png` | `Code/end_dimension_overview.py` | 32-bit overflow moire lattice, central fight arena, and first outer-island ring |
+| `end_structure_generation.png` | `Code/end_structure_generation.py` | End City 4-sample `WORLD_SURFACE_WG` height-60 qualification gate |
+| `world_generation_flow.svg` | `Code/readme_diagrams.py` | Seed-to-world pipeline diagram |
+| `noise_composition_flow.svg` | `Code/readme_diagrams.py` | Multi-octave noise composition diagram |
+| `structure_candidate_flow.svg` | `Code/readme_diagrams.py` | Random-spread structure candidate diagram |
+| `dragon_navigation_flow.svg` | `Code/readme_diagrams.py` | Ender Dragon graph, phase, and steering diagram |
 
-| File | Description |
-|------|-------------|
-| dragon_pathfinding_hero.gif | Source-shaped steering, enlarged phase-coloured dragon, phase graph, fireball, breath, and damage effects |
-| dragon_trajectory_ensemble.gif | Viridis ensemble of 240 synchronized source-steered approaches and legal-edge utilization |
-| lcg_bit_extraction.png | Exact 48-bit Java Random state updates and high-bit extraction |
-| brownian_noise_composition.png | Four weighted simplex octaves, their sum, and a shared spatial slice |
-| seed_loading.gif | All 441 spawn-region chunks progressing to `FULL`, with their wider dependency tracker |
-| structure_placement.gif | Complete wide-view Overworld candidates |
-| multi_structure_generation.gif | Exact Nether candidates with a five-biome explanatory proxy |
-| end_dimension_overview.png | End fight geometry, first island ring, and overflow lattice |
-| end_structure_generation.png | Dense End islands and four-sample modeled height qualification |
-| stronghold_rings.png | Source-correct stronghold candidate rings |
+## Mathematical Basis (Java 1.16.1)
 
----
+- **Java Random LCG**: `seed = (0x5DEECE66D * seed + 0xB) & ((1 << 48) - 1)`
+- **Region Seed**: `world_seed + 341873128712 * region_x + 132897987541 * region_z + salt` (signed 64-bit)
+- **Spread Rule**: Uniform `nextInt(spacing - separation)` by default; triangular `(nextInt(w) + nextInt(w)) // 2` for Ocean Monuments, Woodland Mansions, and End Cities
+- **Stronghold Rings**: 8 rings with counts `[3, 6, 10, 15, 21, 28, 36, 9]` (128 total; Ring 1 spans 1,408 to 2,688 blocks)
+- **Dragon Perch Roll**: `P(perch) = 1 / (3 + crystals_alive)`
 
-### `dragon_pathfinding_hero.gif`
-**Enhanced Ender Dragon AI Visualization**
+## Regenerating Outputs
 
-![Dragon Pathfinding](dragon_pathfinding_hero.gif)
+From the repository root:
 
-- **Type**: Real-time behavioral AI simulation
-- **Features**:
-  - Exact 24-node graph on 60, 40, and 20-block rings
-  - All 11 Java 1.16.1 dragon phase types highlighted at least once
-  - Source-confirmed solid phase transitions and dashed exceptional transitions
-  - Source-shaped island terrain, exact spike footprints, and End fountain
-  - Enlarged phase-coloured raster dragon and readable landing-roll/crystal HUD
-  - Source-shaped inertial steering plus translucent, growing fireball and breath effects
-  - Equal-size phase ovals with active-state highlighting
-  - Legal-route steering through the decoded 24-node graph
-- **Generated By**: `Code/dragon_pathfinding.py`
-
-```python
-# Perch probability formula
-P(perch) = 1 / (3 + crystals_alive)
-# With 10 crystals: 7.7% | With 0 crystals: 33%
+```bash
+python -m Code --list
+python -m Code --only lcg_bit_extraction
+python -m Code
 ```
 
----
-
-### `dragon_trajectory_ensemble.gif`
-**Seeded Dragon Approach Ensemble**
-
-![Dragon Trajectory Ensemble](dragon_trajectory_ensemble.gif)
-
-- **Type**: Accumulated seeded route visualization
-- **Features**:
-  - 240 approaches accumulated in synchronized fixed batches
-  - Deterministic player targets sampled across a 24-to-48-block annulus
-  - Source-shaped landing selection from an outer-ring start to the radius-40 node opposite the player, then the exit portal
-  - Every graph-bound transition follows a legal decoded edge
-  - The currently traversed graph edge is highlighted beneath the continuous trail
-  - Source-shaped yaw, turn-momentum, acceleration, and damping integrator
-  - Higher-density route raster for a crisper map
-  - Representative sprite, trail, highlighted edge, and density field synchronized to the same included route
-  - Ten most-used legal graph edges with distinct-route counts and percentages
-  - Source-shaped island, fountain, and End-spike context
-- **Generated By**: `Code/dragon_pathfinding.py`
-
----
-
-### structure_placement.gif
-**Java 1.16.1 Overworld Structure Candidates**
-
-![Structure Placement](structure_placement.gif)
-
-- **Type**: Exact candidate-stage visualization with source-informed terrain context
-- **Features**:
-  - Broad chunk view with every in-bounds candidate
-  - Exact region seeds and Java LCG candidate rolls for eleven structure families
-  - Structure-specific spacing, separation, and uniform or center-biased windows
-  - Exact pillager-outpost one-in-five and nearby-village gates
-  - Fixed detail inset that leaves the axis labels unobstructed
-  - Right-side structure and biome legend
-- **Generated By**: Code/structure_placement.py
-
----
-
-### seed_loading.gif
-**Java 1.16.1 Spawn Region Preparation**
-
-![Seed Loading](seed_loading.gif)
-
-- **Type**: Source-backed terminal states with modeled scheduling
-- **Features**:
-  - Exact thirteen-status order from `EMPTY` through `FULL`
-  - All 441 chunks in the 21 by 21 start-ticket region finish at `FULL`
-  - Terrain begins empty and appears as each chunk reaches biome, noise, and surface stages
-  - Separate 45 by 45 tracker using the source loading-screen colours
-  - Outer dependency shells ending at `FEATURES`, `LIQUID_CARVERS`, and `STRUCTURE_STARTS`
-  - Readable complete status key and source-informed terrain context
-- **Generated By**: `Code/seed_loading.py`
-
----
-
-### multi_structure_generation.gif
-**Java 1.16.1 Nether Candidate Layers**
-
-![Nether Structure Candidates](multi_structure_generation.gif)
-
-- **Type**: Exact candidate-stage animation
-- **Features**:
-  - Shared 27 x 27 fortress and bastion grid
-  - Exact 2/5 fortress and 3/5 bastion roll
-  - Independent 25 x 25 ruined-portal grid
-  - Main view fixed to -500 through 500 chunks with every in-bounds candidate retained
-  - 160-chunk-wide boundary-safe active-grid detail inset
-  - Five source biome prototypes classified from four seeded proxy fields
-  - Lava labeled separately as terrain, not a Nether biome
-  - Exact later gate labels: fortress 5/5, bastion 4/5, portal 5/5
-- **Generated By**: `Code/multi_structure_generation.py`
-
----
-
-### `end_dimension_overview.png`
-**End Dimension Structure and Distant Integer Overflow**
-
-![End Dimension Overview](end_dimension_overview.png)
-
-- **Type**: Three-panel static analysis
-- **Features**:
-  - Exact signed 32-bit overflow predicate sampled across a 12-million-block span
-  - Large-scale lattice-like moire formed by raster aliasing of thin radial bands
-  - Central fight arena with all spike footprints normalized to radius five for legibility
-  - Emphasized End fountain, caged crystals, and neutral spike outlines
-  - First outer-island ring shown as separate simplex-qualified seed sites
-  - Central island and 1,024-block outer-island gulf at true scale
-- **Generated By**: `Code/end_dimension_overview.py`
-
----
-
-### `end_structure_generation.png`
-**Fixed-Seed End-City Qualification Map**
-
-- **Type**: Source-informed fixed-seed structure visualization
-- **Features**:
-  - Two equal side-by-side maps with a narrow inter-panel gap
-  - Dense projected outer-island footprints and enlarged symbolic ship markers
-  - Exact End-city candidate grid and center-biased 9 by 9 candidate window
-  - Viridis heatmap of the documented modeled surface-height field
-  - Exact candidate rotation, four sample positions, minimum, and height-60 gate
-  - Vertical height colourbar, 60-block contour, failures, and visible legends
-- **Generated By**: `Code/end_structure_generation.py`
-
----
-
-### stronghold_rings.png
-**Java 1.16.1 Stronghold Candidate Rings**
-
-![Stronghold Rings](stronghold_rings.png)
-
-- **Type**: Publication-quality static plot
-- **Features**:
-  - 128 seeded candidates across all eight rings
-  - Correct 1.16.1 ring populations: 3, 6, 10, 15, 21, 28, 36, 9
-  - Correct candidate ranges, including the 1,408 to 2,688 block first ring
-  - First-ring detail with the 112-block biome-search radius
-  - Large ring map and count/range comparison
-- **Generated By**: Code/stronghold_distribution.py
-
-## Legacy Visualizations
-
-### Dynamic Animations (GIF/MP4)
-
-#### Core Algorithm Demonstrations
-
-**`minecraft_dragon_pathfinding.gif`** *(Legacy)*
-- **Type**: Real-time behavioral AI visualization
-- **Description**: Original dragon pathfinding with basic state transitions
-- **Dimensions**: 1200x1000 pixels, 10 FPS, ~150 frames
-- **Generated By**: `minecraftAnimations.py` → `animate_dragon_pathfinding()`
-
-**`minecraft_structure_placement.gif`** *(Legacy)*
-- **Type**: Algorithmic process visualization
-- **Description**: Original village placement using grid-based algorithms
-- **Dimensions**: 1200x1200 pixels, 10 FPS
-- **Generated By**: `minecraftAnimations.py` → `animate_structure_placement()`
-
-#### Extended Analysis Animations
-
-**`minecraft_comprehensive_analysis_animated.gif`**
-- **Type**: Six-panel evolutionary analysis
-- **Description**: Progressive development of Minecraft's generation systems including temperature/humidity noise fields, biome classification, village distribution, stronghold rings, and combined structure mapping
-- **Technical Details**: Multi-layered temporal evolution, dynamic biome classification, progressive reveal of 128 stronghold positions
-- **Dimensions**: 2000x1600 pixels, 10 FPS, 200 frames
-- **Generated By**: `minecraftExtendedAnimations.py` → `animate_comprehensive_analysis()`
-
-**Panel Breakdown**:
-1. **Temperature Field Evolution**: Dynamic Perlin noise visualization with temporal factors
-2. **Humidity Field Evolution**: Complementary moisture distribution patterns
-3. **Dynamic Biome Classification**: Real-time threshold-based biome assignment
-4. **Village Distribution**: Grid-based placement with animated spawn progression
-5. **Stronghold Ring Progression**: Ring-by-ring reveal with polar coordinate mathematics
-6. **Combined Structure Map**: Integrated visualization of all generation systems
-
-**`minecraft_speedrunning_analysis_animated.gif`**
-- **Type**: Four-panel optimization strategy visualization
-- **Description**: Speedrunning optimization including stronghold triangulation, route planning, distance analysis, and seed viability assessment
-- **Technical Details**: Eye of ender triangulation mathematics, optimal pathfinding algorithms, probability distributions
-- **Dimensions**: 2000x1200 pixels, 8 FPS, 150 frames
-- **Generated By**: `minecraftExtendedAnimations.py` → `animate_speedrunning_analysis()`
-
-**Panel Breakdown**:
-1. **Stronghold Triangulation Strategy**: Eye of ender throw visualization with geometric analysis
-2. **Route Optimization Pathfinding**: Travel time minimization with resource considerations
-3. **Distance Probability Analysis**: Statistical distribution of stronghold distances from spawn
-4. **Seed Viability Comparison**: Quantitative assessment for competitive gameplay optimization
-
-### Static Analysis Images (PNG)
-
-#### Foundational Visualizations
-
-**`minecraft_comprehensive_analysis.png`**
-- **Type**: Six-panel mathematical foundation analysis
-- **Description**: Complete overview of Minecraft's generation systems including noise fields, biome classification, structure distribution, and integrated mapping
-- **Technical Details**: High-resolution static version of comprehensive analysis, 300+ DPI
-- **Dimensions**: 2000x1600 pixels
-- **Generated By**: `minecraftStructureAnalysis.py` → `visualize_comprehensive_structure_analysis()`
-
-**Mathematical Components**:
-- Temperature/humidity noise fields using Perlin noise algorithms
-- Threshold-based biome classification with decision trees
-- Grid-based village placement with 32-chunk spacing
-- Polar coordinate stronghold ring mathematics
-- Integrated structure relationship mapping
-
-**`minecraft_speedrunning_analysis.png`**
-- **Type**: Four-panel speedrunning optimization analysis
-- **Description**: Strategic analysis for competitive gameplay including triangulation methods, route optimization, and probability calculations
-- **Technical Details**: Publication-quality static visualization for speedrunning community
-- **Dimensions**: 2000x1200 pixels
-- **Generated By**: `minecraftMathematicalAnalysis.py` → `visualize_speedrunning_optimization()`
-
-#### Specialized Structure Analysis
-
-**`stronghold_distribution.png`**
-- **Type**: Polar coordinate ring visualization
-- **Description**: Precise stronghold placement across three concentric rings with authentic angular distributions
-- **Technical Details**: Ring constraints, distance calculations, spawn point reference
-- **Mathematical Foundation**:
-  ```
-  Ring 1: 3 strongholds, radius 1,280-2,816 blocks
-  Ring 2: 6 strongholds, radius 4,352-5,888 blocks
-  Ring 3: 10 strongholds, radius 7,424-8,960 blocks
-  ```
-- **Generated By**: `minecraftStructureAnalysis.py` (panel 5 of comprehensive analysis)
-
-**`village_distribution.png`**
-- **Type**: Grid-based placement visualization
-- **Description**: Village placement demonstration with 32-chunk grid spacing and salt-based randomization
-- **Technical Details**: Region-based generation, 40% spawn probability, terrain suitability factors
-- **Generated By**: `minecraftStructureAnalysis.py` (panel 4 of comprehensive analysis)
-
-### Specialized Technical Diagrams
-
-**`ender_dragon_pathing_graph.png`**
-- **Type**: Network graph visualization
-- **Description**: Original dragon pathfinding graph showing node relationships and weighted edges
-- **Technical Details**: NetworkX graph layout, distance-based node coloring, edge weight visualization
-- **Generated By**: Original implementation (legacy from `minecraftGeneration.py`)
-
-**`ender_dragon_pathing_graph_adjusted.png`**
-- **Type**: Enhanced network graph
-- **Description**: Refined version of dragon pathfinding graph with improved visualization clarity
-- **Technical Details**: Optimized node positioning, enhanced edge visibility, improved color scheme
-- **Generated By**: Adjusted implementation with enhanced visual clarity
-
-## Technical Specifications
-
-### Color Palette Standards
-```python
-# Scientific Color Scheme (Dark Theme)
-backgroundColor = '#0D1117'      # GitHub dark background
-gridLineColor = '#21262D'        # Subtle grid lines
-textFontColor = '#E6EDF3'        # High contrast text
-accentColor = '#58A6FF'          # Primary accent (blue)
-
-# Biome Classification Colors
-biome_colors = {
-    'OCEAN': '#1E3A8A',          # Deep blue
-    'PLAINS': '#22C55E',         # Green
-    'DESERT': '#EAB308',         # Yellow
-    'FOREST': '#16A34A',         # Dark green
-    'TAIGA': '#0EA5E9',          # Light blue
-    'MOUNTAINS': '#6B7280',      # Gray
-    'SAVANNA': '#84CC16'         # Lime green
-}
-```
-
-### Resolution Standards
-| Visualization Type | Resolution | DPI | Frame Rate |
-|-------------------|------------|-----|------------|
-| Static Analysis | 2000x1600+ | 300+ | N/A |
-| Algorithm Demos | 1200x1200+ | 150+ | 10 FPS |
-| Extended Animations | 2000x1600+ | 150+ | 8-10 FPS |
-| Technical Diagrams | 1000x800+ | 200+ | N/A |
-
-### File Size Optimization
-- **GIF Compression**: Optimized palette reduction with dithering
-- **PNG Compression**: Lossless with metadata preservation
-- **Animation Length**: Balanced between detail and file size (<50MB per animation)
-- **Frame Optimization**: Strategic frame reduction without quality loss
-
-## Mathematical Accuracy
-
-All visualizations implement authentic Minecraft algorithms with mathematical precision:
-
-### Linear Congruential Generator Implementation
-```python
-# Java Random specification (bit-perfect)
-seed = (0x5DEECE66D * seed + 0xB) % (2**48)
-```
-
-### Structure Placement Algorithm
-```python
-# Salt-based region seed calculation
-region_seed = (world_seed +
-               region_x * region_x * 4987142 +
-               region_x * 5947611 +
-               region_z * region_z * 4392871 +
-               region_z * 389711 +
-               structure_salt) & 0xFFFFFFFF
-```
-
-### Stronghold Ring Mathematics
-```python
-# Polar coordinate placement with constraints
-radius = min_radius + random_float() * (max_radius - min_radius)
-angle = (2 * π * index / count) + random_variance()
-position = (radius * cos(angle), radius * sin(angle))
-```
-
-## Usage in Applications
-
-### Educational Resources
-- **Classroom Demonstrations**: High-quality animations for procedural generation courses
-- **Research Presentations**: Publication-ready figures for academic papers
-- **Algorithm Visualization**: Clear demonstration of complex mathematical concepts
-
-### Speedrunning Community
-- **Strategy Development**: Optimization analysis for competitive gameplay
-- **Seed Analysis**: Visual assessment of world generation patterns
-- **Route Planning**: Geometric analysis for optimal pathfinding
-
-### Game Development
-- **Algorithm Reference**: Authentic implementation examples
-- **Procedural Generation Study**: Mathematical foundation analysis
-- **Visualization Techniques**: Professional rendering standards
-
-## Excess Directory
-
-The `Excess/` subdirectory contains:
-- **Historical Versions**: Previous iterations of visualizations for comparison
-- **Development Artifacts**: Intermediate outputs during algorithm development
-- **Alternative Renderings**: Different visualization approaches and styles
-- **Backup Outputs**: Safety copies of critical visualizations
-
-## Validation and Quality Assurance
-
-All visualizations undergo comprehensive validation:
-- **Mathematical Verification**: Cross-reference with known Minecraft behavior
-- **Visual Quality Control**: Publication standards for clarity and accuracy
-- **Performance Optimization**: Efficient rendering without quality compromise
-- **Community Validation**: Verification by speedrunning experts and researchers
-
-> [!TIP]
-> For presentations, use static PNG files for slides and GIF animations for dynamic demonstrations. All visualizations are optimized for both digital display and print publication.
-
-> [!NOTE]
-> Visualization parameters can be customized by modifying the source code in the `Code/` directory. All outputs maintain mathematical accuracy while allowing aesthetic adjustments for specific applications.
+See `docs/ROADMAP.md` for planned Phase 2 visual upgrades and `Plots/manifest.json` for per-target source provenance.

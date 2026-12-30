@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "minecraft_version": "Java 1.16.1",
+  "targets": {
+    "readme_diagrams": {
+      "label": "README flow diagrams",
+      "seed": null,
+      "status": "pending_phase2_regeneration",
+      "outputs": {
+        "world_generation_flow.svg": {
+          "exists": true,
+          "bytes": 25227
+        },
+        "noise_composition_flow.svg": {
+          "exists": true,
+          "bytes": 23316
+        },
+        "structure_candidate_flow.svg": {
+          "exists": true,
+          "bytes": 25750
+        },
+        "dragon_navigation_flow.svg": {
+          "exists": true,
+          "bytes": 22811
+        }
+      },
+      "current_source_hashes": {
+        "Code/readme_diagrams.py": "b712f2976aa74011c7fb5d7c783903d8cc46f67bfe5445b2f9ec8e3592feb7cd",
+        "Code/core/style.py": "cba528afdd556f934401c3d3e4a99b341c7425a5bfbe0b42994a6bef04d33ef5"
+      },
+      "rendered_source_hashes": {}
+    },
+    "end_dimension_overview": {
+      "label": "End dimension structure",
+      "seed": 42,
+      "status": "untracked_pre_manifest",
+      "outputs": {
+        "end_dimension_overview.png": {
+          "exists": true,
+          "bytes": 1251652
+        }
+      },
+      "current_source_hashes": {
+        "Code/end_dimension_overview.py": "d9f830c72ef3a8e91dedc7020ec8769e7fa76ee611e1e35c9c0d32622be47bac",
+        "Code/core/end_generation.py": "8311ec86377ba3216c093522041cb7a6dd6b0f1b44bf1d95df81050d245e6467",
+        "Code/core/end_visuals.py": "4cdf0c54ae5473917500501d0fe5596240b8bdcc0006e666ee9a4c5a063ac86b"
+      },
+      "rendered_source_hashes": {}
+    },
+    "lcg_bit_extraction": {
+      "label": "LCG bit extraction",
+      "seed": 42,
+      "status": "untracked_pre_manifest",
+      "outputs": {
+        "lcg_bit_extraction.png": {
+          "exists": true,
+          "bytes": 198068
+        }
+      },
+      "current_source_hashes": {
+        "Code/mathematical_foundations.py": "e1172ba884633ff7b19a7bd35efb8b792a5100c422d6b69a0434799dfc5f469e",
+        "Code/core/lcg.py": "7480f4416bc4bf2c765a709b0316c6c6f9f9e236288f790502fb16d1b7230d59"
+      },
+      "rendered_source_hashes": {}
+    },
+    "brownian_noise_composition": {
+      "label": "Brownian noise composition",
+      "seed": 42,
+      "status": "pending_phase2_regeneration",
+      "outputs": {
+        "brownian_noise_composition.png": {
+          "exists": true,
+          "bytes": 1427920
+        }
+      },
+      "current_source_hashes": {
+        "Code/mathematical_foundations.py": "e1172ba884633ff7b19a7bd35efb8b792a5100c422d6b69a0434799dfc5f469e",
+        "Code/core/end_generation.py": "8311ec86377ba3216c093522041cb7a6dd6b0f1b44bf1d95df81050d245e6467"
+      },
+      "rendered_source_hashes": {}
+    },
+    "stronghold_rings": {
+      "label": "Stronghold rings",
+      "seed": 42,
+      "status": "pending_phase2_regeneration",
+      "outputs": {
+        "stronghold_rings.png": {
+          "exists": true,
+          "bytes": 1734916
+        }
+      },
+      "current_source_hashes": {
+        "Code/stronghold_distribution.py": "e6822e87a0dbe04288f7a66c9179379ada216430d9cd74aa1fe8a3854a79dc6f",
+        "Code/core/strongholds.py": "304278f726a1f2789ae318cf440ab1ab3263367ee8bc5096b498037da1decce8",
+        "Code/core/minecraft_visuals.py": "3d5d79c9395f7708f26991ceb57b60fc7a1da8864723ef5006c5241eaa23fdae"
+      },
+      "rendered_source_hashes": {}
+    },
+    "end_structure_generation": {
+      "label": "End structure generation",
+      "seed": 42,
+      "status": "pending_phase2_regeneration",
+      "outputs": {
+        "end_structure_generation.png": {
+          "exists": true,
+          "bytes": 602498
+        }
+      },
+      "current_source_hashes": {
+        "Code/end_structure_generation.py": "c72db500e3938ae45419a4b5d4f1bb44dfffbd9185461e8e9b752bbac9ccf3e5",
+        "Code/core/end_generation.py": "8311ec86377ba3216c093522041cb7a6dd6b0f1b44bf1d95df81050d245e6467",
+        "Code/core/structures.py": "305699c52a3933d1594562db9845beb2876cd54ffeda002aac6c40944fabd8bb"
+      },
+      "rendered_source_hashes": {}
+    },
+    "dragon_hero": {
+      "label": "Dragon hero",
+      "seed": 42,
+      "status": "untracked_pre_manifest",
+      "outputs": {
+        "dragon_pathfinding_hero.gif": {
+          "exists": true,
+          "bytes": 25448737
+        }
+      },
+      "current_source_hashes": {
+        "Code/dragon_pathfinding.py": "f970e164855fa915bcc524845dab2c3ed7d8e766e0d3440abbccc4156499ba4c",
+        "Code/core/dragon.py": "01163bc7fea5f10e7702819f34c27b8e92143a08b517d3666c5e9c1d394ed1d0",
+        "Code/core/end_visuals.py": "4cdf0c54ae5473917500501d0fe5596240b8bdcc0006e666ee9a4c5a063ac86b"
+      },
+      "rendered_source_hashes": {}
+    },
+    "dragon_clips": {
+      "label": "Dragon detail clips",
+      "seed": 42,
+      "status": "untracked_pre_manifest",
+      "outputs": {
+        "dragon_holding_strafe.gif": {
+          "exists": true,
+          "bytes": 2656776
+        },
+        "dragon_landing_perch.gif": {
+          "exists": true,
+          "bytes": 2845966
+        },
+        "dragon_takeoff.gif": {
+          "exists": true,
+          "bytes": 2629819
+        }
+      },
+      "current_source_hashes": {
+        "Code/dragon_pathfinding.py": "f970e164855fa915bcc524845dab2c3ed7d8e766e0d3440abbccc4156499ba4c",
+        "Code/core/dragon.py": "01163bc7fea5f10e7702819f34c27b8e92143a08b517d3666c5e9c1d394ed1d0",
+        "Code/core/end_visuals.py": "4cdf0c54ae5473917500501d0fe5596240b8bdcc0006e666ee9a4c5a063ac86b"
+      },
+      "rendered_source_hashes": {}
+    },
+    "dragon_ensemble": {
+      "label": "Dragon ensemble",
+      "seed": 42,
+      "status": "untracked_pre_manifest",
+      "outputs": {
+        "dragon_trajectory_ensemble.gif": {
+          "exists": true,
+          "bytes": 29679123
+        }
+      },
+      "current_source_hashes": {
+        "Code/dragon_pathfinding.py": "f970e164855fa915bcc524845dab2c3ed7d8e766e0d3440abbccc4156499ba4c",
+        "Code/core/dragon.py": "01163bc7fea5f10e7702819f34c27b8e92143a08b517d3666c5e9c1d394ed1d0",
+        "Code/core/end_visuals.py": "4cdf0c54ae5473917500501d0fe5596240b8bdcc0006e666ee9a4c5a063ac86b"
+      },
+      "rendered_source_hashes": {}
+    },
+    "seed_loading": {
+      "label": "Seed loading",
+      "seed": -4172144997902289642,
+      "status": "pending_phase2_regeneration",
+      "outputs": {
+        "seed_loading.gif": {
+          "exists": true,
+          "bytes": 1192702
+        }
+      },
+      "current_source_hashes": {
+        "Code/seed_loading.py": "9055725b332065512d37f36676a7363d27c885a96980eacba4090c5cf8436b94",
+        "Code/core/minecraft_visuals.py": "3d5d79c9395f7708f26991ceb57b60fc7a1da8864723ef5006c5241eaa23fdae"
+      },
+      "rendered_source_hashes": {}
+    },
+    "structure_placement": {
+      "label": "Overworld structures",
+      "seed": 42,
+      "status": "pending_phase2_regeneration",
+      "outputs": {
+        "structure_placement.gif": {
+          "exists": true,
+          "bytes": 31269425
+        }
+      },
+      "current_source_hashes": {
+        "Code/structure_placement.py": "641fadfbac68e2fdcf193d02cadc04888bafcb91b2f5eb0c6918dfc2e5911487",
+        "Code/core/structures.py": "305699c52a3933d1594562db9845beb2876cd54ffeda002aac6c40944fabd8bb",
+        "Code/core/minecraft_visuals.py": "3d5d79c9395f7708f26991ceb57b60fc7a1da8864723ef5006c5241eaa23fdae"
+      },
+      "rendered_source_hashes": {}
+    },
+    "multi_structure_generation": {
+      "label": "Nether structures",
+      "seed": 42,
+      "status": "pending_phase2_regeneration",
+      "outputs": {
+        "multi_structure_generation.gif": {
+          "exists": true,
+          "bytes": 28976582
+        }
+      },
+      "current_source_hashes": {
+        "Code/multi_structure_generation.py": "42c27caf731ae5fee416beeaed5f437bd2437055bc7b371165323b2a0930068c",
+        "Code/core/structures.py": "305699c52a3933d1594562db9845beb2876cd54ffeda002aac6c40944fabd8bb",
+        "Code/core/minecraft_visuals.py": "3d5d79c9395f7708f26991ceb57b60fc7a1da8864723ef5006c5241eaa23fdae"
+      },
+      "rendered_source_hashes": {}
+    }
+  }
+}

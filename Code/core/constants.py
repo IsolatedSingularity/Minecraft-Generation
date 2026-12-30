@@ -102,15 +102,19 @@ TOTAL_STRONGHOLDS = sum(ring['count'] for ring in STRONGHOLD_RINGS)  # 128
 # ENDER DRAGON AI PARAMETERS
 # ============================================================================
 
-# Dragon behavioral states
+# Dragon behavioral states (all 11 Java 1.16.1 PhaseType phases)
 DRAGON_STATES = [
-    'HOLDING',    # Circling the outer ring
-    'STRAFING',   # Attack runs with fireballs
-    'APPROACH',   # Moving toward fountain
-    'LANDING',    # Descending to perch
-    'PERCHING',   # Stationary on fountain (vulnerable)
-    'TAKEOFF',    # Launching from fountain
-    'CHARGING',   # Direct charge attack at player
+    'HOLDING_PATTERN',     # Circling the outer ring
+    'STRAFE_PLAYER',       # Attack runs with fireballs
+    'LANDING_APPROACH',    # Navigating toward fountain entry node
+    'LANDING',             # Descending to perch on fountain
+    'TAKEOFF',             # Launching back into the air
+    'SITTING_FLAMING',     # Dragon breath attack while perched
+    'SITTING_SCANNING',    # Scanning for player while perched
+    'SITTING_ATTACKING',   # Roaring before breathing flame
+    'CHARGING_PLAYER',     # Direct charge attack at player
+    'DYING',               # Flying toward fountain upon defeat
+    'HOVER',               # Hovering in place (initial/fallback phase)
 ]
 
 # Dragon arena dimensions

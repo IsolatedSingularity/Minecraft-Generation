@@ -7,18 +7,20 @@ from .lcg import MinecraftLCG
 
 
 def java_round(value):
-    """Match Java Math.round for the positive values used here."""
+    """Match Java Math.round(double): floor(value + 0.5)."""
     return math.floor(value + 0.5)
 
 
 def generate_stronghold_candidates(seed):
-    """Generate the 128 Java 1.16.1 stronghold candidates.
+    """Generate the 128 Java 1.16.1 stronghold ring candidates (without locateBiome).
 
     This follows the pre-1.19.3 ring iterator: the first candidate uses a
     random angle and radius, each ring advances by an even angular step, and
-    the next ring receives a random angular rotation. The game then searches
-    within 112 blocks for a valid biome, so these are approximate candidates,
-    not claims of exact portal-room coordinates.
+    the next ring receives a random angular rotation. Note that in Java 1.16.1,
+    ``BiomeSource.locateBiome`` consumes draws from the same ``Random`` stream
+    when snapping each stronghold within 112 blocks, so Stronghold #0 matches
+    exact pre-search coordinates while subsequent strongholds represent the
+    uncoupled polar-ring distribution rather than post-biome-search positions.
     """
     rng = MinecraftLCG(seed)
     candidates = []
