@@ -1,97 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="365" viewBox="0 0 1120 365" role="img" aria-label="ENDER DRAGON AI: 24-NODE GRAPH, 11 PHASES &amp; CONTINUOUS STEERING">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="415" viewBox="0 0 880 415" role="img" aria-label="ENDER DRAGON AI: 24-NODE GRAPH, 11 PHASES &amp; STEERING">
   <defs>
     <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#151D2E"/>
+      <circle cx="2" cy="2" r="1.05" fill="#172135"/>
     </pattern>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0A0E18"/>
-      <stop offset="100%" stop-color="#070A11"/>
+      <stop offset="0%" stop-color="#0B101B"/>
+      <stop offset="100%" stop-color="#080B13"/>
     </linearGradient>
-    <filter id="cardShadow" x="-8%" y="-12%" width="116%" height="132%">
-      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.45"/>
+    <filter id="cardShadow" x="-6%" y="-10%" width="112%" height="128%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000000" flood-opacity="0.45"/>
     </filter>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748B"/>
-    </marker>
-    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38BDF8"/>
-    </marker>
-    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#A78BFA"/>
-    </marker>
-    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#FBBF24"/>
-    </marker>
-    <marker id="arrowCoral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#FB7185"/>
-    </marker>
+    <marker id="arrow-cyan" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1.5 2 L 10.5 6 L 1.5 10 L 3.8 6 z" fill="#38BDF8"/></marker>
+    <marker id="arrow-teal" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1.5 2 L 10.5 6 L 1.5 10 L 3.8 6 z" fill="#2DD4BF"/></marker>
+    <marker id="arrow-violet" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1.5 2 L 10.5 6 L 1.5 10 L 3.8 6 z" fill="#A78BFA"/></marker>
+    <marker id="arrow-amber" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1.5 2 L 10.5 6 L 1.5 10 L 3.8 6 z" fill="#FBBF24"/></marker>
+    <marker id="arrow-coral" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1.5 2 L 10.5 6 L 1.5 10 L 3.8 6 z" fill="#FB7185"/></marker>
+    <marker id="arrow-green" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1.5 2 L 10.5 6 L 1.5 10 L 3.8 6 z" fill="#4ADE80"/></marker>
+    <marker id="arrow-muted" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1.5 2 L 10.5 6 L 1.5 10 L 3.8 6 z" fill="#64748B"/></marker>
   </defs>
-  <rect x="0.5" y="0.5" width="1119" height="364" rx="14" fill="url(#bgGrad)" stroke="#1E293B" stroke-width="1.2"/>
-  <rect x="1" y="1" width="1118" height="363" rx="14" fill="url(#dotGrid)" opacity="0.85"/>
-  <text x="28" y="34" fill="#F1F5F9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" letter-spacing="0.4">ENDER DRAGON AI: 24-NODE GRAPH, 11 PHASES &amp; CONTINUOUS STEERING</text>
-  <text x="28" y="53" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2">Discrete phase transitions pick legal targets on three concentric rings; continuous steering executes the turn.</text>
-  <rect x="22" y="72" width="274" height="266" rx="11" fill="#0D1321" fill-opacity="0.72" stroke="#FB7185" stroke-opacity="0.45" stroke-width="1.1" stroke-dasharray="4 4"/>
-  <text x="34" y="89" fill="#FB7185" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.0">FIGHT STATE INPUTS</text>
-  <rect x="322" y="72" width="434" height="266" rx="11" fill="#0D1321" fill-opacity="0.72" stroke="#A78BFA" stroke-opacity="0.45" stroke-width="1.1" stroke-dasharray="4 4"/>
-  <text x="334" y="89" fill="#A78BFA" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.0">DISCRETE GRAPH PLANNER</text>
-  <rect x="782" y="72" width="316" height="266" rx="11" fill="#0D1321" fill-opacity="0.72" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.1" stroke-dasharray="4 4"/>
-  <text x="794" y="89" fill="#38BDF8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.0">CONTINUOUS FLIGHT CONTROLLER</text>
+  <rect x="0.75" y="0.75" width="878.5" height="413.5" rx="14" fill="url(#bgGrad)" stroke="#1E293B" stroke-width="1.3"/>
+  <rect x="1.5" y="1.5" width="877" height="412" rx="13" fill="url(#dotGrid)" opacity="0.85"/>
+  <text x="24" y="34" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700" letter-spacing="0.3">ENDER DRAGON AI: 24-NODE GRAPH, 11 PHASES &amp; STEERING</text>
+  <text x="24" y="55" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2">Phase transitions pick legal ring targets; inertial steering converts waypoints into smooth flight.</text>
+  <rect x="26" y="74" width="226" height="292" rx="11" fill="#0D1424" fill-opacity="0.78" stroke="#FB7185" stroke-opacity="0.42" stroke-width="1.15" stroke-dasharray="4 4"/>
+  <text x="38" y="93" fill="#FB7185" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="700" letter-spacing="0.9">1. FIGHT STATE</text>
+  <rect x="284" y="74" width="280" height="292" rx="11" fill="#0D1424" fill-opacity="0.78" stroke="#A78BFA" stroke-opacity="0.42" stroke-width="1.15" stroke-dasharray="4 4"/>
+  <text x="296" y="93" fill="#A78BFA" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="700" letter-spacing="0.9">2. GRAPH PLANNER</text>
+  <rect x="596" y="74" width="266" height="292" rx="11" fill="#0D1424" fill-opacity="0.78" stroke="#38BDF8" stroke-opacity="0.42" stroke-width="1.15" stroke-dasharray="4 4"/>
+  <text x="608" y="93" fill="#38BDF8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="700" letter-spacing="0.9">3. FLIGHT CONTROLLER</text>
   <g filter="url(#cardShadow)">
-    <rect x="38" y="102" width="242" height="94" rx="9" fill="#111827" stroke="#27344D" stroke-width="1.1"/>
-    <rect x="38" y="102" width="4.5" height="94" rx="2.2" fill="#FB7185"/>
+    <rect x="40" y="108" width="198" height="104" rx="9" fill="#11192B" stroke="#26354F" stroke-width="1.15"/>
+    <rect x="40" y="108" width="5" height="104" rx="2.5" fill="#FB7185"/>
   </g>
-  <text x="53" y="125" fill="#F1F5F9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">Active PhaseType (11 states)</text>
-  <text x="53" y="141" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Holding, Strafe, Approach, Sitting...</text>
-  <rect x="52" y="172" width="216" height="17" rx="4" fill="#0A0F1B" stroke="#FB7185" stroke-opacity="0.35" stroke-width="0.9"/>
-  <text x="58" y="184" fill="#FB7185" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.4" font-weight="600">PhaseManager transition</text>
+  <text x="55" y="132" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.8" font-weight="700">PhaseType (11)</text>
+  <text x="55" y="149.5" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Holding, Strafe, Perch...</text>
+  <rect x="54" y="184" width="172" height="20" rx="5" fill="#090E1A" stroke="#FB7185" stroke-opacity="0.38" stroke-width="1"/>
+  <text x="61" y="198" fill="#FB7185" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="10.4" font-weight="600">PhaseManager state</text>
   <g filter="url(#cardShadow)">
-    <rect x="38" y="220" width="242" height="94" rx="9" fill="#111827" stroke="#27344D" stroke-width="1.1"/>
-    <rect x="38" y="220" width="4.5" height="94" rx="2.2" fill="#FBBF24"/>
+    <rect x="40" y="238" width="198" height="108" rx="9" fill="#11192B" stroke="#26354F" stroke-width="1.15"/>
+    <rect x="40" y="238" width="5" height="108" rx="2.5" fill="#FBBF24"/>
   </g>
-  <text x="53" y="243" fill="#F1F5F9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">Living End Crystals (0..10)</text>
-  <text x="53" y="259" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Controls perch roll on holding</text>
-  <rect x="52" y="290" width="216" height="17" rx="4" fill="#0A0F1B" stroke="#FBBF24" stroke-opacity="0.35" stroke-width="0.9"/>
-  <text x="58" y="302" fill="#FBBF24" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.4" font-weight="600">P(perch) = 1 / (3 + c)</text>
+  <text x="55" y="262" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.8" font-weight="700">Living Crystals</text>
+  <text x="55" y="279.5" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">0..10 active towers</text>
+  <rect x="54" y="318" width="172" height="20" rx="5" fill="#090E1A" stroke="#FBBF24" stroke-opacity="0.38" stroke-width="1"/>
+  <text x="61" y="332" fill="#FBBF24" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="10.4" font-weight="600">P(perch) = 1/(3 + c)</text>
   <g filter="url(#cardShadow)">
-    <rect x="338" y="154" width="188" height="98" rx="9" fill="#111827" stroke="#27344D" stroke-width="1.1"/>
-    <rect x="338" y="154" width="4.5" height="98" rx="2.2" fill="#A78BFA"/>
+    <rect x="298" y="108" width="252" height="104" rx="9" fill="#11192B" stroke="#26354F" stroke-width="1.15"/>
+    <rect x="298" y="108" width="5" height="104" rx="2.5" fill="#A78BFA"/>
   </g>
-  <text x="353" y="177" fill="#F1F5F9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">24-Node Ring Graph</text>
-  <text x="353" y="193" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">12 outer · 8 mid · 4 inner</text>
-  <rect x="352" y="228" width="162" height="17" rx="4" fill="#0A0F1B" stroke="#A78BFA" stroke-opacity="0.35" stroke-width="0.9"/>
-  <text x="358" y="240" fill="#A78BFA" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.4" font-weight="600">radii 60m / 40m / 20m</text>
+  <text x="313" y="132" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.8" font-weight="700">24-Node Ring Graph</text>
+  <text x="313" y="149.5" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">12 outer · 8 mid · 4 inner</text>
+  <rect x="312" y="184" width="226" height="20" rx="5" fill="#090E1A" stroke="#A78BFA" stroke-opacity="0.38" stroke-width="1"/>
+  <text x="319" y="198" fill="#A78BFA" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="10.4" font-weight="600">radii 60m / 40m / 20m</text>
   <g filter="url(#cardShadow)">
-    <rect x="554" y="154" width="188" height="98" rx="9" fill="#111827" stroke="#27344D" stroke-width="1.1"/>
-    <rect x="554" y="154" width="4.5" height="98" rx="2.2" fill="#A78BFA"/>
+    <rect x="298" y="238" width="252" height="108" rx="9" fill="#11192B" stroke="#26354F" stroke-width="1.15"/>
+    <rect x="298" y="238" width="5" height="108" rx="2.5" fill="#A78BFA"/>
   </g>
-  <text x="569" y="177" fill="#F1F5F9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">Shortest Legal Path</text>
-  <text x="569" y="193" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Exact adjacency bitmasks</text>
-  <rect x="568" y="228" width="162" height="17" rx="4" fill="#0A0F1B" stroke="#A78BFA" stroke-opacity="0.35" stroke-width="0.9"/>
-  <text x="574" y="240" fill="#A78BFA" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.4" font-weight="600">w(u,v) = ||x_u - x_v||_2</text>
+  <text x="313" y="262" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.8" font-weight="700">Shortest Legal Path</text>
+  <text x="313" y="279.5" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Exact adjacency bitmasks</text>
+  <rect x="312" y="318" width="226" height="20" rx="5" fill="#090E1A" stroke="#A78BFA" stroke-opacity="0.38" stroke-width="1"/>
+  <text x="319" y="332" fill="#A78BFA" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="10.4" font-weight="600">w(u,v) = ||x_u - x_v||_2</text>
   <g filter="url(#cardShadow)">
-    <rect x="798" y="102" width="284" height="94" rx="9" fill="#111827" stroke="#27344D" stroke-width="1.1"/>
-    <rect x="798" y="102" width="4.5" height="94" rx="2.2" fill="#38BDF8"/>
+    <rect x="610" y="108" width="238" height="104" rx="9" fill="#11192B" stroke="#26354F" stroke-width="1.15"/>
+    <rect x="610" y="108" width="5" height="104" rx="2.5" fill="#38BDF8"/>
   </g>
-  <text x="813" y="125" fill="#F1F5F9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">Inertial Yaw Steering</text>
-  <text x="813" y="141" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">50 deg clamp + turn momentum</text>
-  <rect x="812" y="172" width="258" height="17" rx="4" fill="#0A0F1B" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="0.9"/>
-  <text x="818" y="184" fill="#38BDF8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.4" font-weight="600">v *= s(align) damping</text>
+  <text x="625" y="132" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.8" font-weight="700">Inertial Steering</text>
+  <text x="625" y="149.5" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">50 deg clamp + momentum</text>
+  <rect x="624" y="184" width="212" height="20" rx="5" fill="#090E1A" stroke="#38BDF8" stroke-opacity="0.38" stroke-width="1"/>
+  <text x="631" y="198" fill="#38BDF8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="10.4" font-weight="600">v *= s(align) damping</text>
   <g filter="url(#cardShadow)">
-    <rect x="798" y="220" width="284" height="94" rx="9" fill="#111827" stroke="#27344D" stroke-width="1.1"/>
-    <rect x="798" y="220" width="4.5" height="94" rx="2.2" fill="#2DD4BF"/>
+    <rect x="610" y="238" width="238" height="108" rx="9" fill="#11192B" stroke="#26354F" stroke-width="1.15"/>
+    <rect x="610" y="238" width="5" height="108" rx="2.5" fill="#2DD4BF"/>
   </g>
-  <text x="813" y="243" fill="#F1F5F9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">Pose, Trail &amp; Effects</text>
-  <text x="813" y="259" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Updates dragon &amp; triggers phase</text>
-  <rect x="812" y="290" width="258" height="17" rx="4" fill="#0A0F1B" stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="0.9"/>
-  <text x="818" y="302" fill="#2DD4BF" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.4" font-weight="600">next waypoint | perch</text>
-  <path d="M 280.0 149.0 C 305.9 149.0, 308.1 190.0, 334.0 190.0" fill="none" stroke="#FB7185" stroke-width="1.85" marker-end="url(#arrowCoral)"/>
-  <path d="M 280.0 267.0 C 305.9 267.0, 308.1 218.0, 334.0 218.0" fill="none" stroke="#FBBF24" stroke-width="1.85" marker-end="url(#arrowAmber)"/>
-  <path d="M 526.0 203.0 C 537.5 203.0, 538.5 203.0, 550.0 203.0" fill="none" stroke="#A78BFA" stroke-width="1.85" marker-end="url(#arrowViolet)"/>
-  <path d="M 742.0 203.0 C 767.0 203.0, 769.0 149.0, 794.0 149.0" fill="none" stroke="#38BDF8" stroke-width="1.85" marker-end="url(#arrowCyan)"/>
-  <rect x="729.0" y="152.0" width="78.0" height="15" rx="4" fill="#090C14" fill-opacity="0.92"/>
-  <text x="768.0" y="163.0" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.0">target node</text>
-  <path d="M 940 196 L 940 216" fill="none" stroke="#38BDF8" stroke-width="1.85" marker-end="url(#arrowCyan)"/>
-  <path d="M 798 286 C 640 344, 340 344, 159 344 C 82 344, 12 318, 12 246 C 12 184, 18 148, 34 148" fill="none" stroke="#94A3B8" stroke-width="1.45" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
-  <rect x="430" y="334" width="212" height="16" rx="4" fill="#090C14"/>
-  <text x="536" y="345" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.0">arrival / crystal break / damage</text>
+  <text x="625" y="262" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.8" font-weight="700">Pose &amp; Fight Events</text>
+  <text x="625" y="279.5" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Advances trail &amp; checks hit</text>
+  <rect x="624" y="318" width="212" height="20" rx="5" fill="#090E1A" stroke="#2DD4BF" stroke-opacity="0.38" stroke-width="1"/>
+  <text x="631" y="332" fill="#2DD4BF" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="10.4" font-weight="600">arrival | crystal | dmg</text>
+  <path d="M 238.0 160.0 C 265.8 160.0, 268.2 160.0, 296.0 160.0" fill="none" stroke="#FB7185" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arrow-coral)"/>
+  <path d="M 238.0 292.0 C 265.8 292.0, 268.2 292.0, 296.0 292.0" fill="none" stroke="#FBBF24" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arrow-amber)"/>
+  <path d="M 424.0 212.0 L 424.0 236.0" fill="none" stroke="#A78BFA" stroke-width="2.0" stroke-linecap="round" marker-end="url(#arrow-violet)"/>
+  <path d="M 550.0 292.0 C 577.8 292.0, 580.2 160.0, 608.0 160.0" fill="none" stroke="#38BDF8" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arrow-cyan)"/>
+  <rect x="552.6" y="203.0" width="54.8" height="17" rx="4.5" fill="#080B13" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="0.8"/>
+  <text x="580.0" y="215.0" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.8" font-weight="600">target</text>
+  <path d="M 729.0 212.0 L 729.0 236.0" fill="none" stroke="#2DD4BF" stroke-width="2.0" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+  <path d="M 729 346 L 729 384 Q 729 396 717 396 L 24 396 Q 12 396 12 384 L 12 172 Q 12 160 24 160 L 38 160" fill="none" stroke="#64748B" stroke-width="1.9" stroke-dasharray="5 4" stroke-linecap="round" marker-end="url(#arrow-muted)"/>
+  <rect x="306" y="387" width="268" height="19" rx="5" fill="#080B13" stroke="#64748B" stroke-opacity="0.35" stroke-width="0.9"/>
+  <text x="440" y="400" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="10.0" font-weight="600">waypoint reached / crystal break / damage</text>
 </svg>

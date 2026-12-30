@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 import unittest
+import xml.etree.ElementTree as ET
 
 from PIL import Image
 
@@ -18,10 +19,24 @@ RENDERED_GIFS = {
     # The 3.2 s final hold is coalesced into the final optimized GIF frame.
     'dragon_trajectory_ensemble.gif': (1400, 800, 220),
     # Unchanged wave/hold frames are coalesced while loop timing is preserved.
-    'seed_loading.gif': (1200, 700, 45),
-    'structure_placement.gif': (1200, 720, 70),
-    'multi_structure_generation.gif': (1200, 720, 50),
+    'seed_loading.gif': (1200, 650, 45),
+    'seed_loading_nether.gif': (720, 440, 40),
+    'seed_loading_end.gif': (720, 440, 40),
+    'structure_placement.gif': (1200, 650, 70),
+    'multi_structure_generation.gif': (1200, 650, 50),
+    'end_structure_placement.gif': (1200, 650, 70),
 }
+
+SVG_ASSETS = (
+    'world_generation_flow.svg',
+    'noise_composition_flow.svg',
+    'dragon_navigation_flow.svg',
+    'structure_candidate_flow.svg',
+    'legend_spawn_statuses.svg',
+    'legend_overworld_structures.svg',
+    'legend_nether_structures.svg',
+    'legend_end_structures.svg',
+)
 
 README_ASSETS = (
     'dragon_pathfinding_hero.gif',
@@ -32,15 +47,14 @@ README_ASSETS = (
     'lcg_bit_extraction.png',
     'brownian_noise_composition.png',
     'end_dimension_overview.png',
-    'end_structure_generation.png',
+    'end_structure_placement.gif',
     'seed_loading.gif',
+    'seed_loading_nether.gif',
+    'seed_loading_end.gif',
     'structure_placement.gif',
     'multi_structure_generation.gif',
     'stronghold_rings.png',
-    'world_generation_flow.svg',
-    'noise_composition_flow.svg',
-    'dragon_navigation_flow.svg',
-    'structure_candidate_flow.svg',
+    *SVG_ASSETS,
 )
 
 
@@ -51,7 +65,10 @@ class AssetIntegrityTests(unittest.TestCase):
             'dragon_trajectory_ensemble.gif': 40 * 1024 * 1024,
             'structure_placement.gif': 20 * 1024 * 1024,
             'multi_structure_generation.gif': 20 * 1024 * 1024,
+            'end_structure_placement.gif': 20 * 1024 * 1024,
             'seed_loading.gif': 8 * 1024 * 1024,
+            'seed_loading_nether.gif': 5 * 1024 * 1024,
+            'seed_loading_end.gif': 5 * 1024 * 1024,
         }
         for name, dimensions in RENDERED_GIFS.items():
             minimum_width, minimum_height, minimum_frames = dimensions
@@ -71,9 +88,10 @@ class AssetIntegrityTests(unittest.TestCase):
 
     def test_static_figures_are_high_resolution(self):
         for name in (
-            'end_structure_generation.png',
             'lcg_bit_extraction.png',
             'brownian_noise_composition.png',
+            'stronghold_rings.png',
+            'end_dimension_overview.png',
         ):
             with Image.open(PLOTS / name) as image:
                 self.assertGreaterEqual(image.width, 2200, name)
@@ -86,9 +104,12 @@ class AssetIntegrityTests(unittest.TestCase):
             'dragon_landing_perch.gif': (7_000, 9_000),
             'dragon_takeoff.gif': (7_000, 9_000),
             'dragon_trajectory_ensemble.gif': (31_000, 33_500),
-            'seed_loading.gif': (7_000, 7_500),
+            'seed_loading.gif': (6_800, 7_600),
+            'seed_loading_nether.gif': (6_400, 7_200),
+            'seed_loading_end.gif': (6_400, 7_200),
             'structure_placement.gif': (10_000, 13_500),
             'multi_structure_generation.gif': (10_000, 14_000),
+            'end_structure_placement.gif': (10_000, 13_500),
         }
         for name, (minimum_ms, maximum_ms) in expected_duration_ranges.items():
             with Image.open(PLOTS / name) as image:
@@ -112,13 +133,19 @@ class AssetIntegrityTests(unittest.TestCase):
         for name in README_ASSETS:
             self.assertTrue((PLOTS / name).is_file(), name)
             self.assertIn(f'Plots/{name}', root_text, name)
-        # Every media file in Plots/ should be referenced in README.md (no dead bloat).
         plot_media = sorted(
             p.name for p in PLOTS.iterdir()
             if p.is_file() and p.suffix.lower() in {'.png', '.gif', '.svg'}
         )
         self.assertEqual(plot_media, sorted(README_ASSETS))
         self.assertTrue(root_text.rstrip().endswith('</details>'))
+
+    def test_svg_diagrams_and_legends_are_valid_xml_at_native_width(self):
+        for name in SVG_ASSETS:
+            path = PLOTS / name
+            self.assertTrue(path.is_file(), name)
+            root = ET.parse(path).getroot()
+            self.assertEqual(root.attrib.get('width'), '880', name)
 
     def test_repo_layout_sprites_docs_and_manifest(self):
         self.assertTrue((ROOT / 'Assets' / 'sprites' / 'ender_dragon.png').is_file())
@@ -134,7 +161,13 @@ class AssetIntegrityTests(unittest.TestCase):
         self.assertTrue(manifest_path.is_file())
         manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
         self.assertEqual(manifest['minecraft_version'], 'Java 1.16.1')
-        self.assertIn('structure_placement', manifest['targets'])
+        for target in (
+            'readme_diagrams', 'seed_loading', 'seed_loading_nether',
+            'seed_loading_end', 'structure_placement',
+            'multi_structure_generation', 'end_structure_placement',
+            'dragon_ensemble',
+        ):
+            self.assertIn(target, manifest['targets'], target)
 
     def test_active_readmes_exclude_redstone_content(self):
         for relative in ('README.md', 'Code/README.md', 'Plots/README.md'):
@@ -163,10 +196,7 @@ class AssetIntegrityTests(unittest.TestCase):
     def test_root_readme_uses_static_flow_figures(self):
         text = (ROOT / 'README.md').read_text(encoding='utf-8')
         self.assertNotIn('```mermaid', text)
-        for name in (
-            'world_generation_flow.svg', 'noise_composition_flow.svg',
-            'dragon_navigation_flow.svg', 'structure_candidate_flow.svg',
-        ):
+        for name in SVG_ASSETS:
             asset = PLOTS / name
             self.assertTrue(asset.is_file(), name)
             self.assertIn(f'Plots/{name}', text, name)

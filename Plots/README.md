@@ -1,6 +1,6 @@
 # Plots Directory - Minecraft Generation Visualizations
 
-This directory contains only the active publication figures, animations, and vector SVG flow diagrams referenced by the root `README.md`, together with `manifest.json` tracking render provenance and source hashes.
+This directory contains only the active publication figures, animations, vector SVG flow diagrams, and vector SVG legend strips referenced by the root `README.md`, together with `manifest.json` tracking render provenance and source hashes.
 
 ## Active Visualizations
 
@@ -10,19 +10,25 @@ This directory contains only the active publication figures, animations, and vec
 | `dragon_holding_strafe.gif` | `Code/dragon_pathfinding.py` | Detail clip: holding pattern and fireball strafing |
 | `dragon_landing_perch.gif` | `Code/dragon_pathfinding.py` | Detail clip: landing approach, sitting phases, and charging player |
 | `dragon_takeoff.gif` | `Code/dragon_pathfinding.py` | Detail clip: damage-triggered takeoff and return to outer ring |
-| `dragon_trajectory_ensemble.gif` | `Code/dragon_pathfinding.py` | 480 seeded landing approaches with transparent zero-masked binary occupancy and top 10 legal-edge usage |
+| `dragon_trajectory_ensemble.gif` | `Code/dragon_pathfinding.py` | Slate Card 480-route landing ensemble with zero-masked occupancy and top 10 legal-edge usage |
 | `lcg_bit_extraction.png` | `Code/mathematical_foundations.py` | 64 exact 48-bit Java Random updates and high-bit extraction raster |
 | `brownian_noise_composition.png` | `Code/mathematical_foundations.py` | Four per-octave normalized spatial scales with explicit weights, combined field, and true-scale 1D slice |
-| `seed_loading.gif` | `Code/seed_loading.py` | 1:1 block-scale 21x21 spawn region (seed 314159) with dependency-constrained async frontier and unified 45x45 tracker |
-| `structure_placement.gif` | `Code/structure_placement.py` | Regional 8x8 Overworld structure map (4,096x4,096 blocks, seed 42) with viable vs. rejected gating and live region anatomy |
-| `multi_structure_generation.gif` | `Code/multi_structure_generation.py` | Regional 6x6 Nether map (2,592x2,592 blocks, seed 42) with shared 27x27 fortress/bastion roll, 25x25 portals, and basalt-delta gating |
+| `seed_loading.gif` | `Code/seed_loading.py` | Slate Card 1:1 Overworld 21x21 spawn region (seed 314159) beside 45x45 async dependency halo |
+| `seed_loading_nether.gif` | `Code/seed_loading.py` | Compact Nether 21x21 chunk preparation over Multi-Noise biomes and Y=31 lava sea |
+| `seed_loading_end.gif` | `Code/seed_loading.py` | Compact End central-arena chunk preparation showing island and spikes emerging at `FEATURES` |
+| `structure_placement.gif` | `Code/structure_placement.py` | Two-card Overworld 8x8 structure map (4,096x4,096 blocks, seed 42) and magnified active region |
+| `multi_structure_generation.gif` | `Code/multi_structure_generation.py` | Two-card Nether 6x6 map (2,592x2,592 blocks, seed 42) with shared 27x27 roll, 25x25 portals, and live `nextInt(5)` strip |
+| `end_structure_placement.gif` | `Code/end_structure_generation.py` | Two-card End City 20x20 grid (6,400x6,400 blocks, seed 42) with magnified 9x9 window and rotated 4-corner `H_min >= 60` gate |
 | `stronghold_rings.png` | `Code/stronghold_distribution.py` | 128 seeded stronghold candidates over hillshaded seed-42 biomes plus Ring-1 biome-search relocation detail |
 | `end_dimension_overview.png` | `Code/end_dimension_overview.py` | 32-bit overflow moire lattice, central fight arena, and first outer-island ring |
-| `end_structure_generation.png` | `Code/end_structure_generation.py` | High-resolution End stone relief, 20 outer gateways, and rotated 4-corner `WORLD_SURFACE_WG` height-60 End City gate |
-| `world_generation_flow.svg` | `Code/readme_diagrams.py` | Publication-grade vector SVG: seed-to-world pipeline |
-| `noise_composition_flow.svg` | `Code/readme_diagrams.py` | Publication-grade vector SVG: multi-octave noise composition |
-| `structure_candidate_flow.svg` | `Code/readme_diagrams.py` | Publication-grade vector SVG: uniform vs. triangular structure candidate pipeline |
-| `dragon_navigation_flow.svg` | `Code/readme_diagrams.py` | Publication-grade vector SVG: Ender Dragon 24-node graph, 11 phases, and steering loop |
+| `world_generation_flow.svg` | `Code/readme_diagrams.py` | 880px native vector SVG: seed-to-world pipeline |
+| `noise_composition_flow.svg` | `Code/readme_diagrams.py` | 880px native vector SVG: multi-octave noise composition |
+| `structure_candidate_flow.svg` | `Code/readme_diagrams.py` | 880px native vector SVG: uniform vs. triangular structure candidate pipeline |
+| `dragon_navigation_flow.svg` | `Code/readme_diagrams.py` | 880px native vector SVG: Ender Dragon 24-node graph, 11 phases, and steering loop |
+| `legend_spawn_statuses.svg` | `Code/core/svg_legends.py` | Shared 12-status chunk pipeline legend for Overworld, Nether, and End chunk preparation |
+| `legend_overworld_structures.svg` | `Code/core/svg_legends.py` | Overworld structure marker and biome palette legend strip |
+| `legend_nether_structures.svg` | `Code/core/svg_legends.py` | Nether structure, grid, Multi-Noise biome, and lava legend strip |
+| `legend_end_structures.svg` | `Code/core/svg_legends.py` | End City, outer gateway, height contour, and viridis scale legend strip |
 
 ## Mathematical Basis (Java 1.16.1)
 
@@ -38,8 +44,8 @@ From the repository root:
 
 ```bash
 python -m Code --list
-python -m Code --only structure_placement --seed 42
+python -m Code --only end_structure_placement --seed 42
 python -m Code
 ```
 
-See `docs/ROADMAP.md` for project status and `Plots/manifest.json` for per-target source provenance.
+See `docs/ROADMAP.md` for project phases and `Plots/manifest.json` for per-target source provenance.

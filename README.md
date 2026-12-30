@@ -91,9 +91,22 @@ Creating a world is not the same as generating one chunk. In Java 1.16.1, the se
 
 Each of those chunks moves through an ordered pipeline: structure starts and references, biomes, noise, surface building, carvers, features, lighting, mob-spawn preparation, heightmaps, and finally `FULL`. Completing the edge chunks also requires a wider halo of neighboring chunks at lower statuses. The game tracks both ideas at once, which is why reducing the whole display to the dependencies of a single center chunk gives a misleading result.
 
-![All 441 chunks progressing through spawn-region preparation](Plots/seed_loading.gif)
+![All 441 chunks progressing through Overworld spawn-region preparation](Plots/seed_loading.gif)
 
-The left panel follows the 21 by 21 spawn region at exact 1:1 block resolution (336 by 336 blocks on seed `314159`, overridable via `--seed`) as each chunk transitions visually across blueprint starts, flat biomes, sculpted elevation noise, surface terrain, coastlines, forest features, daylight shading, and `FULL`. The right panel pairs the 45 by 45 dependency-halo tracker with a live stacked stage bar using one unified color key, driven by a deterministic dependency-constrained async frontier rather than a rigid concentric square wave.
+<table>
+<tr>
+<th>Nether chunk preparation (Multi-Noise + Y=31 lava)</th>
+<th>End arena chunk preparation (island + spikes at FEATURES)</th>
+</tr>
+<tr>
+<td><img src="Plots/seed_loading_nether.gif" alt="Nether 21x21 chunk preparation and 45x45 dependency halo" /></td>
+<td><img src="Plots/seed_loading_end.gif" alt="End central arena 21x21 chunk preparation and 45x45 dependency halo" /></td>
+</tr>
+</table>
+
+![Chunk generation status legend](Plots/legend_spawn_statuses.svg)
+
+The Overworld panel follows the 21 by 21 spawn region at exact 1:1 block scale (336 by 336 blocks on seed `314159`, overridable via `--seed`) as each chunk steps visually across blueprint starts, flat biomes, sculpted elevation noise, surface terrain, coastlines, forest features, daylight shading, and `FULL`. Underneath it, the Nether and End animations apply the same dependency-constrained async frontier and 45 by 45 dependency halo to Nether Multi-Noise biomes with Y=31 lava seas and to the central End island where obsidian spikes and the exit fountain appear at `FEATURES`. All three animations share the vector status key below.
 
 <details>
 <summary>Why the outer tracker does not finish uniformly</summary>
@@ -136,9 +149,9 @@ The candidate chunk is then $c_x=dR_x+J_x$ and $c_z=dR_z+J_z$.
 
 ![Overworld structure placement across seed 42](Plots/structure_placement.gif)
 
-The map zooms to a legible 8 by 8 village-region span (256 by 256 chunks, or 4,096 by 4,096 blocks on seed 42) over smooth hillshaded Java 1.16.1 biomes, so the 32 by 32 chunk region grid and local coastlines remain clear (for 52,000-block exploration, use the interactive Seed Atlas below). All eleven Overworld structure families follow their exact Java 1.16.1 spacing, separation, salt, and uniform versus triangular spread rules.
+![Overworld structures and biome legend](Plots/legend_overworld_structures.svg)
 
-Solid markers show biome-viable structures passing Cubiomes 1.16.1 `isViableStructurePos` (plus the Pillager Outpost 1/5 roll and nearby-village exclusion), while faint `x` markers show candidates rejected by the biome gate. The top-right panel magnifies the active scanning region, highlighting its candidate window, excluded separation strip, rolled offset, and gate outcome in real time.
+The left card zooms to a legible 8 by 8 village-region span (256 by 256 chunks, or 4,096 by 4,096 blocks on seed 42) over smooth hillshaded Java 1.16.1 biomes so the 32 by 32 chunk grid and local coastlines stay clear (for 52,000-block exploration, use the interactive Seed Atlas below). Solid markers show biome-viable structures passing Cubiomes 1.16.1 `isViableStructurePos` (plus the Pillager Outpost 1/5 roll and nearby-village exclusion), while faint `x` markers show biome-rejected candidates. The right card magnifies the active scanning region, highlighting its candidate window, excluded separation strip, rolled offset, and gate outcome.
 
 ### Fortresses and bastions share a dice roll
 
@@ -153,7 +166,9 @@ Ruined portals use a separate 25 by 25 grid and a separate random sequence. Shar
 
 ![Nether fortress, bastion, and ruined-portal candidates](Plots/multi_structure_generation.gif)
 
-This map covers a 6 by 6 shared-region span (162 by 162 chunks, or 2,592 by 2,592 blocks on seed 42) over hillshaded Java 1.16.1 Multi-Noise biomes, navigable cave-floor relief, and the Y=31 lava sea. The shared 27 by 27 fortress/bastion grid (solid gold) sits over the independent 25 by 25 ruined-portal grid (dotted violet). Coral crosses mark bastion candidates rejected specifically by basalt deltas, while the right-hand panels magnify the active 27 by 27 region and animate the live `nextInt(5)` roll alongside the running 40/60 convergence count.
+![Nether structures and Multi-Noise biome legend](Plots/legend_nether_structures.svg)
+
+The left card covers a 6 by 6 shared-region span (162 by 162 chunks, or 2,592 by 2,592 blocks on seed 42) over hillshaded Java 1.16.1 Multi-Noise biomes, navigable cave-floor relief, and the Y=31 lava sea. The shared 27 by 27 fortress/bastion grid (solid gold) sits over the independent 25 by 25 ruined-portal grid (dotted violet), with coral crosses marking bastions rejected specifically by basalt deltas. The right card magnifies the active 27 by 27 region above the live `nextInt(5)` roll strip and running 40/60 convergence readout.
 
 ### Why strongholds form rings
 
@@ -202,9 +217,11 @@ $$
 
 The start qualifies only when $H_{\min}\geq60$.
 
-![End City candidates tested against generated End heights](Plots/end_structure_generation.png)
+![End City placement and four-sample height gate](Plots/end_structure_placement.gif)
 
-The left panel marks qualified End City starts (purpur squares) and the 20 modeled outer-gateway endpoints (cyan diamonds) over high-resolution hillshaded End stone and the 20 by 20 chunk placement grid. The right panel exposes the `WORLD_SURFACE_WG` height field and four-sample gate directly: coral crosses fail ($H_{\min}<60$), purpur squares pass ($H_{\min}\geq60$), the white contour marks height 60, and the gold box highlights one 20 by 20 region with its 9 by 9 triangular candidate window. No marker represents an End ship.
+![End City placement and height-gate legend](Plots/legend_end_structures.svg)
+
+Matching the Overworld and Nether animations above, the left card scans outer End regions across a 6,400 by 6,400 block span over hillshaded End stone, marking qualified End City starts (purpur squares), rejected candidates (coral crosses), and the 20 modeled outer-gateway endpoints (teal diamonds) around the 1,024-block void gulf. The right card magnifies each active 20 by 20 region over the `WORLD_SURFACE_WG` heightmap and white $H=60$ contour, exposing the 9 by 9 triangular candidate window, the deterministic `BlockRotation`, and the four rotated amber corner samples whose minimum decides qualification. No marker represents an End ship.
 
 ## How the dragon finds its way home
 

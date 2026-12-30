@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="212" viewBox="0 0 880 212" role="img" aria-label="Overworld structure placement legend">
+  <rect x="0.75" y="0.75" width="878.5" height="210.5" rx="12" fill="#0F1624" stroke="#1E293B" stroke-width="1.3"/>
+  <rect x="18" y="0.75" width="76" height="3.2" rx="1.6" fill="#38BDF8"/>
+  <text x="20" y="25" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8">OVERWORLD STRUCTURES &amp; BIOMES</text>
+  <text x="860" y="25" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="10.2">SOLID = VIABLE START  ·  FAINT X = BIOME REJECTED  ·  U = UNIFORM  ·  T = TRIANGULAR</text>
+  <line x1="20" y1="35" x2="860" y2="35" stroke="#1E293B" stroke-width="1"/>
+  <circle cx="31.0" cy="58.0" r="6.0" fill="#FACC15" stroke="#090C14" stroke-width="1.3"/>
+  <text x="45.0" y="62.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Village</text>
+  <text x="218.0" y="61.5" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">32/8 U</text>
+  <polygon points="241.0,52.0 246.7,63.1 235.3,63.1" fill="#FB923C" stroke="#090C14" stroke-width="1.2"/>
+  <text x="255.0" y="62.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Desert pyramid</text>
+  <text x="428.0" y="61.5" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">32/8 U</text>
+  <polygon points="445.3,52.9 456.7,52.9 451.0,64.0" fill="#4ADE80" stroke="#090C14" stroke-width="1.2"/>
+  <text x="465.0" y="62.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Jungle pyramid</text>
+  <text x="638.0" y="61.5" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">32/8 U</text>
+  <rect x="655.8" y="52.8" width="10.5" height="10.5" rx="1.4" fill="#A3E635" stroke="#090C14" stroke-width="1.3"/>
+  <text x="675.0" y="62.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Swamp hut</text>
+  <text x="848.0" y="61.5" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">32/8 U</text>
+  <polygon points="28.7,79.9 33.3,79.9 33.3,83.7 37.1,83.7 37.1,88.3 33.3,88.3 33.3,92.1 28.7,92.1 28.7,88.3 24.9,88.3 24.9,83.7 28.7,83.7" fill="#F43F5E" stroke="#090C14" stroke-width="1.1"/>
+  <text x="45.0" y="90.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Pillager outpost</text>
+  <text x="218.0" y="89.5" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">32/8 U</text>
+  <polygon points="246.5,89.2 241.0,92.3 235.5,89.2 235.5,82.8 241.0,79.7 246.5,82.8" fill="#E2E8F0" stroke="#090C14" stroke-width="1.2"/>
+  <text x="255.0" y="90.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Igloo</text>
+  <text x="428.0" y="89.5" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">32/8 U</text>
+  <polygon points="445.9,80.6 457.0,86.0 445.9,91.4" fill="#60A5FA" stroke="#090C14" stroke-width="1.2"/>
+  <text x="465.0" y="90.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Shipwreck</text>
+  <text x="638.0" y="89.5" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">24/4 U</text>
+  <polygon points="666.1,80.6 655.0,86.0 666.1,91.4" fill="#38BDF8" stroke="#090C14" stroke-width="1.2"/>
+  <text x="675.0" y="90.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Ocean ruin</text>
+  <text x="848.0" y="89.5" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">20/8 U</text>
+  <polygon points="31.0,107.1 32.7,111.7 37.6,111.9 33.7,114.9 35.1,119.6 31.0,116.9 26.9,119.6 28.3,114.9 24.4,111.9 29.3,111.7" fill="#E879F9" stroke="#090C14" stroke-width="1.0"/>
+  <text x="45.0" y="118.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Ruined portal</text>
+  <text x="218.0" y="117.5" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">40/15 U</text>
+  <g stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round"><line x1="235.6" y1="108.6" x2="246.4" y2="119.4"/><line x1="246.4" y1="108.6" x2="235.6" y2="119.4"/></g>
+  <text x="255.0" y="118.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Ocean monument</text>
+  <text x="428.0" y="117.5" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">32/5 T</text>
+  <polygon points="451.0,107.4 457.6,114.0 451.0,120.6 444.4,114.0" fill="#C084FC" stroke="#090C14" stroke-width="1.3"/>
+  <text x="465.0" y="118.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Woodland mansion</text>
+  <text x="638.0" y="117.5" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">80/20 T</text>
+  <g stroke="#94A3B8" stroke-width="2.1" stroke-linecap="round"><line x1="656.3" y1="109.3" x2="665.7" y2="118.7"/><line x1="665.7" y1="109.3" x2="656.3" y2="118.7"/></g>
+  <text x="675.0" y="118.0" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Rejected candidate</text>
+  <text x="848.0" y="117.5" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.5">biome gate</text>
+  <line x1="20" y1="138" x2="860" y2="138" stroke="#1E293B" stroke-width="1"/>
+  <rect x="22.0" y="150.0" width="16" height="12" rx="3" fill="#15345B" stroke="#334155" stroke-width="0.9"/>
+  <text x="45.0" y="160.0" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0">Deep ocean</text>
+  <rect x="190.0" y="150.0" width="16" height="12" rx="3" fill="#286496" stroke="#334155" stroke-width="0.9"/>
+  <text x="213.0" y="160.0" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0">Ocean &amp; river</text>
+  <rect x="358.0" y="150.0" width="16" height="12" rx="3" fill="#D8C589" stroke="#334155" stroke-width="0.9"/>
+  <text x="381.0" y="160.0" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0">Beach &amp; shore</text>
+  <rect x="526.0" y="150.0" width="16" height="12" rx="3" fill="#7CB04E" stroke="#334155" stroke-width="0.9"/>
+  <text x="549.0" y="160.0" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0">Plains</text>
+  <rect x="694.0" y="150.0" width="16" height="12" rx="3" fill="#3F7D40" stroke="#334155" stroke-width="0.9"/>
+  <text x="717.0" y="160.0" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0">Forest</text>
+  <rect x="22.0" y="176.0" width="16" height="12" rx="3" fill="#2C5934" stroke="#334155" stroke-width="0.9"/>
+  <text x="45.0" y="186.0" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0">Dark forest</text>
+  <rect x="190.0" y="176.0" width="16" height="12" rx="3" fill="#4E7663" stroke="#334155" stroke-width="0.9"/>
+  <text x="213.0" y="186.0" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0">Taiga</text>
+  <rect x="358.0" y="176.0" width="16" height="12" rx="3" fill="#556D4C" stroke="#334155" stroke-width="0.9"/>
+  <text x="381.0" y="186.0" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0">Swamp</text>
+  <rect x="526.0" y="176.0" width="16" height="12" rx="3" fill="#D6E3E8" stroke="#334155" stroke-width="0.9"/>
+  <text x="549.0" y="186.0" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0">Snowy &amp; frozen</text>
+  <rect x="694.0" y="176.0" width="16" height="12" rx="3" fill="#7F868C" stroke="#334155" stroke-width="0.9"/>
+  <text x="717.0" y="186.0" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0">Mountains</text>
+</svg>

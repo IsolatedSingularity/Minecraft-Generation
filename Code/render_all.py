@@ -34,7 +34,14 @@ from mathematical_foundations import (
 )
 from multi_structure_generation import create_multi_structure_animation
 from readme_diagrams import create_readme_diagrams
-from seed_loading import DEFAULT_SPAWN_SEED, create_seed_loading_animation
+from seed_loading import (
+    DEFAULT_END_SPAWN_SEED,
+    DEFAULT_NETHER_SPAWN_SEED,
+    DEFAULT_SPAWN_SEED,
+    create_end_loading_animation,
+    create_nether_loading_animation,
+    create_seed_loading_animation,
+)
 from stronghold_distribution import create_stronghold_distribution
 from structure_placement import create_structure_placement_animation
 
@@ -51,18 +58,28 @@ def _target_specs(plots, seed=None):
     """Return ordered renderer definitions with outputs and source dependencies."""
     default_seed = 42 if seed is None else int(seed)
     spawn_seed = DEFAULT_SPAWN_SEED if seed is None else int(seed)
+    nether_spawn_seed = DEFAULT_NETHER_SPAWN_SEED if seed is None else int(seed)
+    end_spawn_seed = DEFAULT_END_SPAWN_SEED if seed is None else int(seed)
     return [
         {
             'id': 'readme_diagrams',
-            'label': 'README flow diagrams',
+            'label': 'README flow & legend SVGs',
             'seed': None,
             'outputs': [
                 'world_generation_flow.svg',
                 'noise_composition_flow.svg',
                 'structure_candidate_flow.svg',
                 'dragon_navigation_flow.svg',
+                'legend_spawn_statuses.svg',
+                'legend_overworld_structures.svg',
+                'legend_nether_structures.svg',
+                'legend_end_structures.svg',
             ],
-            'sources': ['Code/readme_diagrams.py', 'Code/core/style.py'],
+            'sources': [
+                'Code/readme_diagrams.py',
+                'Code/core/svg_legends.py',
+                'Code/core/design_system.py',
+            ],
             'render': lambda: create_readme_diagrams(plots),
         },
         {
@@ -117,17 +134,18 @@ def _target_specs(plots, seed=None):
             ),
         },
         {
-            'id': 'end_structure_generation',
-            'label': 'End structure generation',
+            'id': 'end_structure_placement',
+            'label': 'End City placement',
             'seed': default_seed,
-            'outputs': ['end_structure_generation.png'],
+            'outputs': ['end_structure_placement.gif'],
             'sources': [
                 'Code/end_structure_generation.py',
                 'Code/core/end_generation.py',
                 'Code/core/structures.py',
+                'Code/core/design_system.py',
             ],
             'render': lambda: create_end_structure_generation(
-                plots / 'end_structure_generation.png', seed=default_seed,
+                plots / 'end_structure_placement.gif', seed=default_seed,
             ),
         },
         {
@@ -169,6 +187,7 @@ def _target_specs(plots, seed=None):
                 'Code/dragon_pathfinding.py',
                 'Code/core/dragon.py',
                 'Code/core/end_visuals.py',
+                'Code/core/design_system.py',
             ],
             'render': lambda: create_trajectory_ensemble_animation(
                 plots / 'dragon_trajectory_ensemble.gif',
@@ -176,15 +195,44 @@ def _target_specs(plots, seed=None):
         },
         {
             'id': 'seed_loading',
-            'label': 'Seed loading',
+            'label': 'Overworld spawn loading',
             'seed': spawn_seed,
             'outputs': ['seed_loading.gif'],
             'sources': [
                 'Code/seed_loading.py',
                 'Code/core/minecraft_visuals.py',
+                'Code/core/design_system.py',
             ],
             'render': lambda: create_seed_loading_animation(
                 plots / 'seed_loading.gif', seed=spawn_seed,
+            ),
+        },
+        {
+            'id': 'seed_loading_nether',
+            'label': 'Nether chunk loading',
+            'seed': nether_spawn_seed,
+            'outputs': ['seed_loading_nether.gif'],
+            'sources': [
+                'Code/seed_loading.py',
+                'Code/core/minecraft_visuals.py',
+                'Code/core/design_system.py',
+            ],
+            'render': lambda: create_nether_loading_animation(
+                plots / 'seed_loading_nether.gif', seed=nether_spawn_seed,
+            ),
+        },
+        {
+            'id': 'seed_loading_end',
+            'label': 'End chunk loading',
+            'seed': end_spawn_seed,
+            'outputs': ['seed_loading_end.gif'],
+            'sources': [
+                'Code/seed_loading.py',
+                'Code/core/end_generation.py',
+                'Code/core/design_system.py',
+            ],
+            'render': lambda: create_end_loading_animation(
+                plots / 'seed_loading_end.gif', seed=end_spawn_seed,
             ),
         },
         {
@@ -196,6 +244,7 @@ def _target_specs(plots, seed=None):
                 'Code/structure_placement.py',
                 'Code/core/structures.py',
                 'Code/core/minecraft_visuals.py',
+                'Code/core/design_system.py',
             ],
             'render': lambda: create_structure_placement_animation(
                 plots / 'structure_placement.gif', seed=default_seed,
@@ -210,6 +259,7 @@ def _target_specs(plots, seed=None):
                 'Code/multi_structure_generation.py',
                 'Code/core/structures.py',
                 'Code/core/minecraft_visuals.py',
+                'Code/core/design_system.py',
             ],
             'render': lambda: create_multi_structure_animation(
                 plots / 'multi_structure_generation.gif', seed=default_seed,
@@ -218,7 +268,7 @@ def _target_specs(plots, seed=None):
     ]
 
 
-def build_manifest(root, plots, rendered_ids=None, seed=None, pending_phase2=()):
+def build_manifest(root, plots, rendered_ids=None, seed=None, pending_phase3=()):
     """Create or update Plots/manifest.json with source and output hashes."""
     manifest_path = plots / 'manifest.json'
     existing = {}
@@ -229,7 +279,7 @@ def build_manifest(root, plots, rendered_ids=None, seed=None, pending_phase2=())
             existing = {}
 
     rendered_ids = set(rendered_ids or ())
-    pending_phase2 = set(pending_phase2)
+    pending_phase3 = set(pending_phase3)
     targets = {}
     for spec in _target_specs(plots, seed=seed):
         target_id = spec['id']
@@ -249,8 +299,8 @@ def build_manifest(root, plots, rendered_ids=None, seed=None, pending_phase2=())
         if target_id in rendered_ids:
             status = 'current'
             rendered_source_hashes = source_hashes
-        elif target_id in pending_phase2:
-            status = 'pending_phase2_regeneration'
+        elif target_id in pending_phase3:
+            status = 'pending_phase3_design_system'
             rendered_source_hashes = prev.get('rendered_source_hashes', {})
         else:
             status = prev.get('status', 'untracked_pre_manifest')

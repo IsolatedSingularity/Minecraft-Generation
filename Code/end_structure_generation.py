@@ -1,27 +1,45 @@
-"""End City candidates and high-resolution Java 1.16.1 generated-height visualization."""
+"""Java 1.16.1 End City structure placement animation (Slate Card design).
+
+Replaces the older static End structure PNG with a decluttered two-card
+animation matching the Overworld and Nether structure-placement format (zero
+baked-in legend; paired with ``Plots/legend_end_structures.svg`` in README.md):
+  - Left card : Outer End islands over a 20x20 chunk grid with 20 modeled outer
+                gateways and progressive reveal of qualified vs. rejected End
+                City candidates.
+  - Right card: Magnified active 20x20 region over WORLD_SURFACE_WG viridis
+                heightmap + H=60 contour, displaying the 9x9 triangular window
+                and the 4 exact rotated height-sample corners.
+"""
 
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation, PillowWriter
 from matplotlib.colors import to_rgb
-from matplotlib.lines import Line2D
-from matplotlib.patches import Circle, Patch, Rectangle
+from matplotlib.patches import Circle, Rectangle
 import numpy as np
 from scipy.ndimage import gaussian_filter, sobel
 
 from core.cubiomes_bridge import cubiomes_available, sample_cubiomes_surface
+from core.design_system import (
+    THEME,
+    add_card,
+    apply_design_system,
+    create_card_figure,
+    style_map_axis,
+)
 from core.end_generation import (
     end_city_height_candidates,
     outer_gateway_positions,
 )
-from core.style import COLORS, apply_style, style_axis
+from core.rendering import optimize_gif
 
 
-apply_style()
+apply_design_system()
 
 
 def _end_surface_rgba(height):
-    """Render smooth NW-hillshaded End-stone outer islands over deep void."""
+    """Render smooth NW-hillshaded End stone over deep void."""
     mask = np.ma.getmaskarray(height)
     values = np.asarray(height.filled(0.0), dtype=float)
     smooth = gaussian_filter(values, sigma=0.75)
@@ -43,7 +61,6 @@ def _end_surface_rgba(height):
 
 
 def _high_res_end_heights(seed, limit, resolution=451):
-    """Sample high-res End surface heights via Cubiomes (Python fallback)."""
     if cubiomes_available():
         sampled = sample_cubiomes_surface(
             seed=int(seed),
@@ -61,10 +78,12 @@ def _high_res_end_heights(seed, limit, resolution=451):
     return None, None
 
 
-def create_end_structure_generation(save_path, dpi=210, seed=42):
-    """Render high-res End base terrain and the exact End City four-height gate."""
-    limit = 3600.0
-    coords_cb, height_cb = _high_res_end_heights(seed, limit, resolution=451)
+def create_end_structure_generation(save_path, seed=42, fps=8, duration=12):
+    """Render the animated two-card End City placement & 4-corner height gate."""
+    limit = 3200.0  # 200 chunks radius = exact 20x20 End City region grid
+    margin = 400.0
+    sample_limit = limit + margin
+    coords_cb, height_cb = _high_res_end_heights(seed, sample_limit, resolution=451)
     py_res = 1 if height_cb is not None else 121
     all_candidates, height_x, generated_height = end_city_height_candidates(
         seed, max_coordinate_blocks=int(limit), resolution=py_res,
@@ -72,184 +91,203 @@ def create_end_structure_generation(save_path, dpi=210, seed=42):
     if height_cb is not None:
         height_x, generated_height = coords_cb, height_cb
 
-    cities = [item for item in all_candidates if item['qualified']]
-    rejected = [item for item in all_candidates if not item['qualified']]
     outer_gateways = outer_gateway_positions(seed)
+    end_rgba = _end_surface_rgba(generated_height)
+    total_frames = int(fps * duration)
+    span_blocks = int(limit * 2)
 
-    figure = plt.figure(figsize=(16.8, 8.6), facecolor=COLORS['background'])
-    grid = figure.add_gridspec(
-        1, 3, width_ratios=[1.0, 1.0, 0.032],
-        left=0.045, right=0.955, top=0.815, bottom=0.08, wspace=0.08,
+    fig = create_card_figure(
+        figsize=(12.6, 6.8),
+        eyebrow='Java 1.16.1  ·  20x20 Triangular Grid & H_min >= 60 Gate',
+        title='End City Structure Placement',
+        subtitle=f'Seed {seed}  ·  {span_blocks:,} x {span_blocks:,} blocks (20x20 chunk regions)',
     )
-    axis = figure.add_subplot(grid[0, 0])
-    height_axis = figure.add_subplot(grid[0, 1])
-    colorbar_axis = figure.add_subplot(grid[0, 2])
+    left_card = add_card(
+        fig, (0.030, 0.055, 0.555, 0.815),
+        title='Outer Islands & Gateways',
+        accent=THEME['purpur'],
+        right_label='0 / 0 qualified',
+    )
+    right_card = add_card(
+        fig, (0.606, 0.055, 0.364, 0.815),
+        title='Active 20 x 20 Region',
+        accent=THEME['purpur'],
+        right_label='H_MIN GATE',
+    )
 
+    axis = fig.add_axes([0.068, 0.125, 0.488, 0.660])
+    anatomy_ax = fig.add_axes([0.642, 0.240, 0.300, 0.540])
+
+    # Left card: Outer islands + 20x20 chunk grid + 20 gateways + spiral End Cities
+    axis.set_xlim(-limit, limit)
+    axis.set_ylim(-limit, limit)
+    axis.set_aspect('equal')
+    style_map_axis(axis, show_ticks=True, tick_size=7.6)
+    axis.set_xlabel('Block X', fontsize=8.4)
+    axis.set_ylabel('Block Z', fontsize=8.4)
     axis.set_facecolor('#06080F')
     axis.imshow(
-        _end_surface_rgba(generated_height),
+        end_rgba,
         extent=(height_x[0], height_x[-1], height_x[0], height_x[-1]),
         origin='lower', interpolation='bilinear', zorder=1,
     )
-    # Subtle 20x20 chunk (320-block) End City placement grid
     for coord in range(-3200, 3201, 320):
-        axis.axvline(coord, color='#64748B', linewidth=0.35, alpha=0.20, zorder=2)
-        axis.axhline(coord, color='#64748B', linewidth=0.35, alpha=0.20, zorder=2)
-
+        lw = 0.75 if coord == 0 else 0.42
+        alpha = 0.38 if coord == 0 else 0.20
+        axis.axvline(coord, color='#94A3B8', linewidth=lw, alpha=alpha, zorder=2)
+        axis.axhline(coord, color='#94A3B8', linewidth=lw, alpha=alpha, zorder=2)
     axis.add_patch(Circle(
-        (0, 0), 1024, fill=False, edgecolor=COLORS['end_stone'],
+        (0, 0), 1024, fill=False, edgecolor=THEME['end_stone'],
         linewidth=1.35, linestyle='--', alpha=0.88, zorder=3,
     ))
-    axis.text(
-        0, -780, '1,024-block void gulf', color=COLORS['end_stone'],
-        fontsize=8.0, fontweight='bold', ha='center', va='center',
-        alpha=0.92, zorder=4,
-    )
     axis.scatter(
         [item['x'] for item in outer_gateways],
         [item['z'] for item in outer_gateways],
-        s=42, marker='D', c=COLORS['cyan'], alpha=0.92,
-        edgecolors='#06080F', linewidths=0.75, zorder=8,
-    )
-    axis.scatter(
-        [item['block_x'] for item in cities],
-        [item['block_z'] for item in cities],
-        s=48, marker='s', c='#D946EF',
-        edgecolors=COLORS['text'], linewidths=0.75, alpha=0.96, zorder=9,
+        s=42, marker='D', c=THEME['portal'], alpha=0.92,
+        edgecolors='#06080F', linewidths=0.75, zorder=6,
     )
 
-    axis.set_xlim(-limit, limit)
-    axis.set_ylim(-limit, limit)
-    axis.set_xlabel('Block X')
-    axis.set_ylabel('Block Z')
-    axis.set_title(
-        f'Hillshaded End terrain & {len(cities)} qualified End City starts (seed {seed})',
-        fontsize=11.4, fontweight='bold', pad=44,
+    qual_col = axis.scatter(
+        [], [], s=58, marker='s', c='#D946EF',
+        edgecolors='#F8FAFC', linewidths=0.85, alpha=0.98, zorder=9,
     )
-    style_axis(axis, equal=True, grid=False)
-    axis.legend(
-        handles=[
-            Line2D(
-                [], [], marker='D', linestyle='none', markersize=6.8,
-                markerfacecolor=COLORS['cyan'], markeredgecolor='#06080F',
-                label='Modeled outer gateway (20)',
-            ),
-            Line2D(
-                [], [], marker='s', linestyle='none', markersize=7.0,
-                markerfacecolor='#D946EF', markeredgecolor=COLORS['text'],
-                label=f'Qualified End City ({len(cities)})',
-            ),
-            Patch(
-                facecolor=COLORS['end_stone'], edgecolor='#77745F',
-                alpha=0.88, label='End stone (20x20 chunk grid)',
-            ),
-        ],
-        loc='lower left', bbox_to_anchor=(0.0, 1.015), ncol=3,
-        borderaxespad=0.0, columnspacing=1.0, handletextpad=0.45,
-        frameon=True, facecolor=COLORS['panel'],
-        edgecolor=COLORS['grid'], framealpha=0.96, fontsize=7.4,
+    rej_col = axis.scatter(
+        [], [], s=22, marker='x', c='#FB7185',
+        linewidths=0.85, alpha=0.58, zorder=5,
     )
+    active_region = Rectangle(
+        (0, 0), 320, 320, fill=False,
+        edgecolor='#D946EF', linewidth=2.0, alpha=0.0, zorder=11,
+    )
+    active_window = Rectangle(
+        (0, 0), 144, 144, facecolor='#D946EF', edgecolor='#D946EF',
+        linewidth=1.0, linestyle='--', alpha=0.0, zorder=4,
+    )
+    active_ring = Circle(
+        (0, 0), 85, fill=False, edgecolor=THEME['text'],
+        linewidth=1.5, alpha=0.0, zorder=12,
+    )
+    axis.add_patch(active_window)
+    axis.add_patch(active_region)
+    axis.add_patch(active_ring)
 
-    height_axis.set_facecolor('#06080F')
-    height_image = height_axis.imshow(
+    # Right card: Magnified 20x20 region over viridis heightmap + H=60 contour + 4 corners
+    anatomy_ax.set_aspect('equal')
+    style_map_axis(anatomy_ax, show_ticks=True, tick_size=7.0)
+    anatomy_ax.set_facecolor('#06080F')
+    anatomy_ax.imshow(
         generated_height,
         extent=(height_x[0], height_x[-1], height_x[0], height_x[-1]),
-        origin='lower', cmap='viridis',
-        vmin=20.0, vmax=80.0,
+        origin='lower', cmap='viridis', vmin=20.0, vmax=80.0,
         interpolation='bilinear', zorder=1,
     )
-    height_axis.contour(
+    anatomy_ax.contour(
         height_x, height_x, generated_height.filled(0.0), levels=[60.0],
-        colors=['#F8FAFC'], linewidths=0.75, alpha=0.72, zorder=2,
+        colors=['#F8FAFC'], linewidths=0.95, alpha=0.82, zorder=2,
     )
-    height_axis.add_patch(Circle(
-        (0, 0), 1024, fill=False, edgecolor=COLORS['end_stone'],
-        linewidth=1.0, linestyle='--', alpha=0.82, zorder=3,
-    ))
-    height_axis.scatter(
-        [item['block_x'] for item in rejected],
-        [item['block_z'] for item in rejected],
-        s=22, marker='x', c='#FB7185', linewidths=0.85,
-        alpha=0.72, zorder=4,
+    anat_region = Rectangle(
+        (0, 0), 320, 320, fill=False, edgecolor='#D946EF', linewidth=1.9, zorder=5,
     )
-    height_axis.scatter(
-        [item['block_x'] for item in cities],
-        [item['block_z'] for item in cities],
-        s=36, marker='s', c='#D946EF',
-        edgecolors=COLORS['text'], linewidths=0.65, alpha=0.96, zorder=5,
+    anat_window = Rectangle(
+        (0, 0), 144, 144, facecolor='#D946EF', edgecolor='#D946EF',
+        linewidth=1.15, linestyle='--', alpha=0.18, zorder=4,
+    )
+    anat_sep_x = Rectangle((0, 0), 176, 320, facecolor='#090C14', alpha=0.48, zorder=3)
+    anat_sep_z = Rectangle((0, 0), 144, 176, facecolor='#090C14', alpha=0.48, zorder=3)
+    anat_cross_v = anatomy_ax.axvline(0, color='#F8FAFC', linewidth=0.8, linestyle=':', alpha=0.75, zorder=6)
+    anat_cross_h = anatomy_ax.axhline(0, color='#F8FAFC', linewidth=0.8, linestyle=':', alpha=0.75, zorder=6)
+    anat_corners = anatomy_ax.scatter(
+        [], [], s=46, marker='o', c=THEME['amber'],
+        edgecolors='#090C14', linewidths=0.85, zorder=10,
+    )
+    anat_point = anatomy_ax.scatter(
+        [], [], s=130, marker='s', c='#D946EF',
+        edgecolors='#F8FAFC', linewidths=1.1, zorder=9,
+    )
+    anatomy_ax.add_patch(anat_sep_x)
+    anatomy_ax.add_patch(anat_sep_z)
+    anatomy_ax.add_patch(anat_window)
+    anatomy_ax.add_patch(anat_region)
+
+    spec_line_1 = fig.text(
+        0.628, 0.160, '', color=THEME['text'], fontsize=9.1,
+        family='monospace', fontweight='bold', va='center', ha='left',
+    )
+    spec_line_2 = fig.text(
+        0.628, 0.115, '', color=THEME['muted'], fontsize=8.6,
+        family='monospace', va='center', ha='left',
     )
 
-    # Highlight one qualified 20x20 region & its 9x9 triangular window
-    if cities:
-        featured = min(
-            cities,
-            key=lambda item: abs(item['block_x'] - 1700) + abs(item['block_z'] - 1400),
+    hold_frames = max(1, int(fps * 1.6))
+    scan_frames = max(2, total_frames - hold_frames)
+    qualified_all = [c for c in all_candidates if c['qualified']]
+    final_focus = qualified_all[-1] if qualified_all else all_candidates[-1]
+
+    def update(frame_index):
+        if frame_index >= scan_frames:
+            shown = len(all_candidates)
+            item = final_focus
+        else:
+            progress = frame_index / max(scan_frames - 1, 1)
+            shown = min(len(all_candidates), max(1, round(progress * len(all_candidates))))
+            item = all_candidates[shown - 1]
+            if frame_index % 2 == 0:
+                recent = [c for c in all_candidates[max(0, shown - 8):shown] if c['qualified']]
+                if recent:
+                    item = recent[-1]
+
+        vis = all_candidates[:shown]
+        q_pts = [(e['block_x'], e['block_z']) for e in vis if e['qualified']]
+        r_pts = [(e['block_x'], e['block_z']) for e in vis if not e['qualified']]
+        qual_col.set_offsets(np.asarray(q_pts, dtype=float) if q_pts else np.empty((0, 2)))
+        rej_col.set_offsets(np.asarray(r_pts, dtype=float) if r_pts else np.empty((0, 2)))
+
+        rx0 = item['region_x'] * 320
+        rz0 = item['region_z'] * 320
+        bx, bz = item['block_x'], item['block_z']
+
+        active_region.set_xy((rx0, rz0))
+        active_region.set_alpha(0.95)
+        active_window.set_xy((rx0, rz0))
+        active_window.set_alpha(0.20)
+        active_ring.center = (bx, bz)
+        active_ring.set_alpha(0.95)
+
+        pad = 44.0
+        anatomy_ax.set_xlim(rx0 - pad, rx0 + 320 + pad)
+        anatomy_ax.set_ylim(rz0 - pad, rz0 + 320 + pad)
+        anat_region.set_xy((rx0, rz0))
+        anat_window.set_xy((rx0, rz0))
+        anat_sep_x.set_xy((rx0 + 144, rz0))
+        anat_sep_z.set_xy((rx0, rz0 + 144))
+        anat_cross_v.set_xdata([bx, bx])
+        anat_cross_h.set_ydata([bz, bz])
+        anat_point.set_offsets([[bx, bz]])
+        anat_point.set_facecolor('#D946EF' if item['qualified'] else '#FB7185')
+        anat_corners.set_offsets(np.asarray(item['sample_positions'], dtype=float))
+
+        left_card['right_label'].set_text(f'{len(q_pts):2d} / {shown:3d} qualified')
+        rot_short = item['rotation'].replace('COUNTERCLOCKWISE_', 'CCW ').replace('CLOCKWISE_', 'CW ')
+        right_card['title'].set_text(f"Region ({item['region_x']}, {item['region_z']})  ·  {rot_short}")
+        right_card['right_label'].set_text('QUALIFIED' if item['qualified'] else 'REJECTED')
+        right_card['right_label'].set_color(THEME['green'] if item['qualified'] else THEME['coral'])
+
+        hs = ', '.join(str(v) for v in item['sample_heights'])
+        cmp_sym = '>=' if item['qualified'] else '<'
+        spec_line_1.set_text(
+            f"TRIANGULAR (9x9)   offset ({item['offset_x']}, {item['offset_z']})"
         )
-        rx0 = featured['region_x'] * 20 * 16
-        rz0 = featured['region_z'] * 20 * 16
-        height_axis.add_patch(Rectangle(
-            (rx0, rz0), 320, 320, fill=False,
-            edgecolor=COLORS['gold'], linewidth=1.35, zorder=7,
-        ))
-        height_axis.add_patch(Rectangle(
-            (rx0, rz0), 9 * 16, 9 * 16, facecolor=COLORS['gold'],
-            edgecolor=COLORS['gold'], linewidth=0.9, linestyle='--',
-            alpha=0.22, zorder=6,
-        ))
+        spec_line_2.set_text(
+            f"4-corner Y=[{hs}]  H_min={item['min_height']} {cmp_sym} 60"
+        )
+        return []
 
-    height_axis.set_xlim(-limit, limit)
-    height_axis.set_ylim(-limit, limit)
-    height_axis.set_xlabel('Block X')
-    height_axis.set_ylabel('Block Z')
-    height_axis.set_title(
-        f'Surface height & 4-sample H >= 60 gate ({len(cities)} pass, {len(rejected)} reject)',
-        fontsize=11.4, fontweight='bold', pad=44,
+    animation = FuncAnimation(
+        fig, update, frames=total_frames, interval=1000 / fps, blit=False,
     )
-    style_axis(height_axis, equal=True, grid=False)
-    height_axis.legend(
-        handles=[
-            Line2D(
-                [], [], color='#F8FAFC', linewidth=1.4,
-                label='Height = 60 contour',
-            ),
-            Line2D(
-                [], [], marker='s', linestyle='none', markersize=6.8,
-                markerfacecolor='#D946EF', markeredgecolor=COLORS['text'],
-                label='Pass (H_min >= 60)',
-            ),
-            Line2D(
-                [], [], marker='x', linestyle='none', markersize=6.5,
-                color='#FB7185', markeredgewidth=1.2,
-                label='Reject (H_min < 60)',
-            ),
-        ],
-        loc='lower left', bbox_to_anchor=(0.0, 1.015), ncol=3,
-        borderaxespad=0.0, columnspacing=1.0, handletextpad=0.45,
-        frameon=True, facecolor=COLORS['panel'],
-        edgecolor=COLORS['grid'], framealpha=0.96, fontsize=7.4,
-    )
-
-    colorbar = figure.colorbar(
-        height_image, cax=colorbar_axis, orientation='vertical',
-    )
-    colorbar.set_label('WORLD_SURFACE_WG height (Y)', fontsize=8.4, labelpad=7)
-    colorbar.set_ticks((20, 35, 50, 60, 70, 80))
-    colorbar.ax.tick_params(labelsize=7.6, pad=2)
-    colorbar.outline.set_edgecolor(COLORS['grid'])
-    figure.suptitle(
-        'END STRUCTURE GENERATION',
-        color=COLORS['text'], fontsize=18, fontweight='black', y=0.972,
-    )
-    figure.text(
-        0.50, 0.022,
-        '20x20 chunk regions with 9x9 triangular windows (gold example) and exact rotated 4-corner H_min >= 60 qualification.',
-        ha='center', va='center', color=COLORS['muted'], fontsize=9.0,
-    )
-    figure.savefig(
-        save_path, dpi=dpi, facecolor=COLORS['background'],
-        edgecolor='none', bbox_inches='tight',
-    )
-    plt.close(figure)
+    animation.save(save_path, writer=PillowWriter(fps=fps), dpi=100)
+    plt.close(fig)
+    optimize_gif(save_path, colors=192)
     return str(save_path)
 
 
@@ -257,7 +295,7 @@ def main():
     root = Path(__file__).resolve().parents[1]
     plots = root / 'Plots'
     plots.mkdir(exist_ok=True)
-    create_end_structure_generation(plots / 'end_structure_generation.png')
+    create_end_structure_generation(plots / 'end_structure_placement.gif')
 
 
 if __name__ == '__main__':

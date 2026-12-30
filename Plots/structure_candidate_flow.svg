@@ -1,97 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="365" viewBox="0 0 1120 365" role="img" aria-label="JAVA 1.16.1 STRUCTURE PLACEMENT: CANDIDATE STAGE TO VIABLE START">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" role="img" aria-label="JAVA 1.16.1 STRUCTURE PLACEMENT: CANDIDATE TO VIABLE START">
   <defs>
     <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#151D2E"/>
+      <circle cx="2" cy="2" r="1.05" fill="#172135"/>
     </pattern>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0A0E18"/>
-      <stop offset="100%" stop-color="#070A11"/>
+      <stop offset="0%" stop-color="#0B101B"/>
+      <stop offset="100%" stop-color="#080B13"/>
     </linearGradient>
-    <filter id="cardShadow" x="-8%" y="-12%" width="116%" height="132%">
-      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.45"/>
+    <filter id="cardShadow" x="-6%" y="-10%" width="112%" height="128%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000000" flood-opacity="0.45"/>
     </filter>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#64748B"/>
-    </marker>
-    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38BDF8"/>
-    </marker>
-    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#A78BFA"/>
-    </marker>
-    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#FBBF24"/>
-    </marker>
-    <marker id="arrowCoral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#FB7185"/>
-    </marker>
+    <marker id="arrow-cyan" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1.5 2 L 10.5 6 L 1.5 10 L 3.8 6 z" fill="#38BDF8"/></marker>
+    <marker id="arrow-teal" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1.5 2 L 10.5 6 L 1.5 10 L 3.8 6 z" fill="#2DD4BF"/></marker>
+    <marker id="arrow-violet" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1.5 2 L 10.5 6 L 1.5 10 L 3.8 6 z" fill="#A78BFA"/></marker>
+    <marker id="arrow-amber" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1.5 2 L 10.5 6 L 1.5 10 L 3.8 6 z" fill="#FBBF24"/></marker>
+    <marker id="arrow-coral" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1.5 2 L 10.5 6 L 1.5 10 L 3.8 6 z" fill="#FB7185"/></marker>
+    <marker id="arrow-green" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1.5 2 L 10.5 6 L 1.5 10 L 3.8 6 z" fill="#4ADE80"/></marker>
+    <marker id="arrow-muted" markerUnits="userSpaceOnUse" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1.5 2 L 10.5 6 L 1.5 10 L 3.8 6 z" fill="#64748B"/></marker>
   </defs>
-  <rect x="0.5" y="0.5" width="1119" height="364" rx="14" fill="url(#bgGrad)" stroke="#1E293B" stroke-width="1.2"/>
-  <rect x="1" y="1" width="1118" height="363" rx="14" fill="url(#dotGrid)" opacity="0.85"/>
-  <text x="28" y="34" fill="#F1F5F9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" letter-spacing="0.4">JAVA 1.16.1 STRUCTURE PLACEMENT: CANDIDATE STAGE TO VIABLE START</text>
-  <text x="28" y="53" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2">Every region picks one deterministic candidate chunk via StructureFeature.method_27219 before biome/height gates run.</text>
-  <rect x="22" y="72" width="424" height="270" rx="11" fill="#0D1321" fill-opacity="0.72" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.1" stroke-dasharray="4 4"/>
-  <text x="34" y="89" fill="#38BDF8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.0">1. REGION PARTITION &amp; LCG SEEDING</text>
-  <rect x="468" y="72" width="332" height="270" rx="11" fill="#0D1321" fill-opacity="0.72" stroke="#A78BFA" stroke-opacity="0.45" stroke-width="1.1" stroke-dasharray="4 4"/>
-  <text x="480" y="89" fill="#A78BFA" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.0">2. SPREAD RULE (METHOD_27219)</text>
-  <rect x="822" y="72" width="276" height="270" rx="11" fill="#0D1321" fill-opacity="0.72" stroke="#FBBF24" stroke-opacity="0.45" stroke-width="1.1" stroke-dasharray="4 4"/>
-  <text x="834" y="89" fill="#FBBF24" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.0">3. POST-CANDIDATE GATES</text>
+  <rect x="0.75" y="0.75" width="878.5" height="398.5" rx="14" fill="url(#bgGrad)" stroke="#1E293B" stroke-width="1.3"/>
+  <rect x="1.5" y="1.5" width="877" height="397" rx="13" fill="url(#dotGrid)" opacity="0.85"/>
+  <text x="24" y="34" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700" letter-spacing="0.3">JAVA 1.16.1 STRUCTURE PLACEMENT: CANDIDATE TO VIABLE START</text>
+  <text x="24" y="55" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2">Each region rolls one candidate chunk via StructureFeature.method_27219 before biome/height checks.</text>
+  <rect x="18" y="74" width="214" height="304" rx="11" fill="#0D1424" fill-opacity="0.78" stroke="#38BDF8" stroke-opacity="0.42" stroke-width="1.15" stroke-dasharray="4 4"/>
+  <text x="30" y="93" fill="#38BDF8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="700" letter-spacing="0.9">1. REGION SEED</text>
+  <rect x="266" y="74" width="322" height="304" rx="11" fill="#0D1424" fill-opacity="0.78" stroke="#A78BFA" stroke-opacity="0.42" stroke-width="1.15" stroke-dasharray="4 4"/>
+  <text x="278" y="93" fill="#A78BFA" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="700" letter-spacing="0.9">2. SPREAD RULE (METHOD_27219)</text>
+  <rect x="620" y="74" width="242" height="304" rx="11" fill="#0D1424" fill-opacity="0.78" stroke="#FBBF24" stroke-opacity="0.42" stroke-width="1.15" stroke-dasharray="4 4"/>
+  <text x="632" y="93" fill="#FBBF24" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="700" letter-spacing="0.9">3. CANDIDATE &amp; GATES</text>
   <g filter="url(#cardShadow)">
-    <rect x="36" y="154" width="186" height="98" rx="9" fill="#111827" stroke="#27344D" stroke-width="1.1"/>
-    <rect x="36" y="154" width="4.5" height="98" rx="2.2" fill="#38BDF8"/>
+    <rect x="32" y="108" width="186" height="102" rx="9" fill="#11192B" stroke="#26354F" stroke-width="1.15"/>
+    <rect x="32" y="108" width="5" height="102" rx="2.5" fill="#38BDF8"/>
   </g>
-  <text x="51" y="177" fill="#F1F5F9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">Region Coordinates</text>
-  <text x="51" y="193" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Spacing d, separation s</text>
-  <rect x="50" y="228" width="160" height="17" rx="4" fill="#0A0F1B" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="0.9"/>
-  <text x="56" y="240" fill="#38BDF8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.4" font-weight="600">R = floor(chunk / d)</text>
+  <text x="47" y="132" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.8" font-weight="700">Region Grid</text>
+  <text x="47" y="149.5" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Spacing d, sep s</text>
+  <rect x="46" y="182" width="160" height="20" rx="5" fill="#090E1A" stroke="#38BDF8" stroke-opacity="0.38" stroke-width="1"/>
+  <text x="53" y="196" fill="#38BDF8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="10.4" font-weight="600">R = floor(chunk / d)</text>
   <g filter="url(#cardShadow)">
-    <rect x="248" y="154" width="184" height="98" rx="9" fill="#111827" stroke="#27344D" stroke-width="1.1"/>
-    <rect x="248" y="154" width="4.5" height="98" rx="2.2" fill="#38BDF8"/>
+    <rect x="32" y="244" width="186" height="114" rx="9" fill="#11192B" stroke="#26354F" stroke-width="1.15"/>
+    <rect x="32" y="244" width="5" height="114" rx="2.5" fill="#38BDF8"/>
   </g>
-  <text x="263" y="177" fill="#F1F5F9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">Region Seed + LCG</text>
-  <text x="263" y="193" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Linear salt hash (64-bit)</text>
-  <rect x="262" y="228" width="158" height="17" rx="4" fill="#0A0F1B" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="0.9"/>
-  <text x="268" y="240" fill="#38BDF8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.4" font-weight="600">W + K1*Rx + K2*Rz + salt</text>
+  <text x="47" y="268" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.8" font-weight="700">Region LCG</text>
+  <text x="47" y="285.5" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">64-bit linear hash</text>
+  <rect x="46" y="330" width="160" height="20" rx="5" fill="#090E1A" stroke="#38BDF8" stroke-opacity="0.38" stroke-width="1"/>
+  <text x="53" y="344" fill="#38BDF8" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="10.4" font-weight="600">W+K1*Rx+K2*Rz+salt</text>
   <g filter="url(#cardShadow)">
-    <rect x="484" y="102" width="300" height="96" rx="9" fill="#111827" stroke="#27344D" stroke-width="1.1"/>
-    <rect x="484" y="102" width="4.5" height="96" rx="2.2" fill="#2DD4BF"/>
+    <rect x="280" y="108" width="294" height="108" rx="9" fill="#11192B" stroke="#26354F" stroke-width="1.15"/>
+    <rect x="280" y="108" width="5" height="108" rx="2.5" fill="#2DD4BF"/>
   </g>
-  <text x="499" y="125" fill="#F1F5F9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">Uniform Spread (Default: 10 families)</text>
-  <text x="499" y="141" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Villages, temples, huts, outposts, portals</text>
-  <rect x="498" y="174" width="274" height="17" rx="4" fill="#0A0F1B" stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="0.9"/>
-  <text x="504" y="186" fill="#2DD4BF" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.4" font-weight="600">J = nextInt(d - s)</text>
+  <text x="295" y="132" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.8" font-weight="700">Uniform Spread (10 families)</text>
+  <text x="295" y="149.5" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Villages, temples, huts, portals...</text>
+  <rect x="294" y="188" width="268" height="20" rx="5" fill="#090E1A" stroke="#2DD4BF" stroke-opacity="0.38" stroke-width="1"/>
+  <text x="301" y="202" fill="#2DD4BF" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="10.4" font-weight="600">J = nextInt(d - s)</text>
   <g filter="url(#cardShadow)">
-    <rect x="484" y="224" width="300" height="96" rx="9" fill="#111827" stroke="#27344D" stroke-width="1.1"/>
-    <rect x="484" y="224" width="4.5" height="96" rx="2.2" fill="#A78BFA"/>
+    <rect x="280" y="246" width="294" height="108" rx="9" fill="#11192B" stroke="#26354F" stroke-width="1.15"/>
+    <rect x="280" y="246" width="5" height="108" rx="2.5" fill="#A78BFA"/>
   </g>
-  <text x="499" y="247" fill="#F1F5F9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">Triangular Spread (3 large families)</text>
-  <text x="499" y="263" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Monuments, Mansions, End Cities</text>
-  <rect x="498" y="296" width="274" height="17" rx="4" fill="#0A0F1B" stroke="#A78BFA" stroke-opacity="0.35" stroke-width="0.9"/>
-  <text x="504" y="308" fill="#A78BFA" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.4" font-weight="600">J = (nextInt(w) + nextInt(w)) // 2</text>
+  <text x="295" y="270" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.8" font-weight="700">Triangular Spread (3 large)</text>
+  <text x="295" y="287.5" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Monuments, Mansions, End Cities</text>
+  <rect x="294" y="326" width="268" height="20" rx="5" fill="#090E1A" stroke="#A78BFA" stroke-opacity="0.38" stroke-width="1"/>
+  <text x="301" y="340" fill="#A78BFA" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="10.4" font-weight="600">J = (nextInt(w)+nextInt(w))//2</text>
   <g filter="url(#cardShadow)">
-    <rect x="838" y="102" width="244" height="96" rx="9" fill="#111827" stroke="#27344D" stroke-width="1.1"/>
-    <rect x="838" y="102" width="4.5" height="96" rx="2.2" fill="#FBBF24"/>
+    <rect x="634" y="108" width="214" height="104" rx="9" fill="#11192B" stroke="#26354F" stroke-width="1.15"/>
+    <rect x="634" y="108" width="5" height="104" rx="2.5" fill="#FBBF24"/>
   </g>
-  <text x="853" y="125" fill="#F1F5F9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">Candidate Chunk</text>
-  <text x="853" y="141" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Grid anchor + jitter</text>
-  <rect x="852" y="174" width="218" height="17" rx="4" fill="#0A0F1B" stroke="#FBBF24" stroke-opacity="0.35" stroke-width="0.9"/>
-  <text x="858" y="186" fill="#FBBF24" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.4" font-weight="600">c = (d*Rx + Jx, d*Rz + Jz)</text>
+  <text x="649" y="132" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.8" font-weight="700">Candidate Chunk</text>
+  <text x="649" y="149.5" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Grid origin + offset</text>
+  <rect x="648" y="184" width="188" height="20" rx="5" fill="#090E1A" stroke="#FBBF24" stroke-opacity="0.38" stroke-width="1"/>
+  <text x="655" y="198" fill="#FBBF24" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="10.4" font-weight="600">c = (d*Rx+Jx, d*Rz+Jz)</text>
   <g filter="url(#cardShadow)">
-    <rect x="838" y="224" width="244" height="96" rx="9" fill="#111827" stroke="#27344D" stroke-width="1.1"/>
-    <rect x="838" y="224" width="4.5" height="96" rx="2.2" fill="#4ADE80"/>
+    <rect x="634" y="248" width="214" height="106" rx="9" fill="#11192B" stroke="#26354F" stroke-width="1.15"/>
+    <rect x="634" y="248" width="5" height="106" rx="2.5" fill="#4ADE80"/>
   </g>
-  <text x="853" y="247" fill="#F1F5F9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">Biome &amp; Feature Gates</text>
-  <text x="853" y="263" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2">Outpost 1/5, biome, H &gt;= 60</text>
-  <rect x="852" y="296" width="218" height="17" rx="4" fill="#0A0F1B" stroke="#4ADE80" stroke-opacity="0.35" stroke-width="0.9"/>
-  <text x="858" y="308" fill="#4ADE80" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.4" font-weight="600">VIABLE start | REJECTED</text>
-  <path d="M 222.0 203.0 C 232.6 203.0, 233.4 203.0, 244.0 203.0" fill="none" stroke="#38BDF8" stroke-width="1.85" marker-end="url(#arrowCyan)"/>
-  <path d="M 432.0 188.0 C 455.0 188.0, 457.0 150.0, 480.0 150.0" fill="none" stroke="#2DD4BF" stroke-width="1.85" marker-end="url(#arrow)"/>
-  <rect x="433.0" y="144.0" width="46.0" height="15" rx="4" fill="#090C14" fill-opacity="0.92"/>
-  <text x="456.0" y="155.0" text-anchor="middle" fill="#2DD4BF" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.0">true</text>
-  <path d="M 432.0 218.0 C 455.0 218.0, 457.0 272.0, 480.0 272.0" fill="none" stroke="#A78BFA" stroke-width="1.85" marker-end="url(#arrowViolet)"/>
-  <rect x="433.0" y="250.0" width="46.0" height="15" rx="4" fill="#090C14" fill-opacity="0.92"/>
-  <text x="456.0" y="261.0" text-anchor="middle" fill="#A78BFA" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.0">false</text>
-  <path d="M 784.0 150.0 C 808.0 150.0, 810.0 144.0, 834.0 144.0" fill="none" stroke="#FBBF24" stroke-width="1.85" marker-end="url(#arrowAmber)"/>
-  <path d="M 784.0 272.0 C 808.0 272.0, 810.0 162.0, 834.0 162.0" fill="none" stroke="#FBBF24" stroke-width="1.85" marker-end="url(#arrowAmber)"/>
-  <path d="M 960 198 L 960 220" fill="none" stroke="#FBBF24" stroke-width="1.9" marker-end="url(#arrowAmber)"/>
+  <text x="649" y="272" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.8" font-weight="700">Biome &amp; Height Gate</text>
+  <text x="649" y="289.5" fill="#94A3B8" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3">Outpost 1/5, biome, H&gt;=60</text>
+  <rect x="648" y="326" width="188" height="20" rx="5" fill="#090E1A" stroke="#4ADE80" stroke-opacity="0.38" stroke-width="1"/>
+  <text x="655" y="340" fill="#4ADE80" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="10.4" font-weight="600">VIABLE | REJECTED</text>
+  <path d="M 125.0 210.0 L 125.0 242.0" fill="none" stroke="#38BDF8" stroke-width="2.0" stroke-linecap="round" marker-end="url(#arrow-cyan)"/>
+  <path d="M 218.0 286.0 C 246.8 286.0, 249.2 162.0, 278.0 162.0" fill="none" stroke="#2DD4BF" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+  <rect x="222.0" y="187.0" width="54.0" height="17" rx="4.5" fill="#080B13" stroke="#2DD4BF" stroke-opacity="0.32" stroke-width="0.8"/>
+  <text x="249.0" y="199.0" text-anchor="middle" fill="#2DD4BF" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.8" font-weight="600">true</text>
+  <path d="M 218.0 316.0 C 246.8 316.0, 249.2 300.0, 278.0 300.0" fill="none" stroke="#A78BFA" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arrow-violet)"/>
+  <rect x="222.0" y="315.0" width="54.0" height="17" rx="4.5" fill="#080B13" stroke="#A78BFA" stroke-opacity="0.32" stroke-width="0.8"/>
+  <text x="249.0" y="327.0" text-anchor="middle" fill="#A78BFA" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace" font-size="9.8" font-weight="600">false</text>
+  <path d="M 574.0 162.0 C 601.8 162.0, 604.2 152.0, 632.0 152.0" fill="none" stroke="#FBBF24" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arrow-amber)"/>
+  <path d="M 574.0 300.0 C 601.8 300.0, 604.2 174.0, 632.0 174.0" fill="none" stroke="#FBBF24" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arrow-amber)"/>
+  <path d="M 741.0 212.0 L 741.0 246.0" fill="none" stroke="#4ADE80" stroke-width="2.0" stroke-linecap="round" marker-end="url(#arrow-green)"/>
 </svg>

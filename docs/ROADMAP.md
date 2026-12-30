@@ -1,6 +1,6 @@
 # Minecraft Generation Roadmap
 
-This roadmap tracks the phased cleanup, accuracy hardening, visual redesign, and interactive viewer upgrades for **Minecraft Generation**. Every phase includes explicit testing and QA exit gates that must pass before moving to the next phase.
+This roadmap tracks the phased cleanup, accuracy hardening, visual design-system overhaul, and interactive viewer upgrades for **Minecraft Generation**. Every phase includes explicit testing and QA exit gates that must pass before moving to the next phase.
 
 ---
 
@@ -18,65 +18,83 @@ This roadmap tracks the phased cleanup, accuracy hardening, visual redesign, and
 
 ---
 
-## Phase 1: Repository Cleanup, Indexing & P0 Accuracy Fix
+## Phase 1: Repository Cleanup, Indexing & P0 Accuracy Fix (Complete)
 
 **Goals:**
-1. **Fix P0-1 (Critical)**: Invert `StructureConfig.uniform` in `Code/core/structures.py` so **uniform** spread is the default and only `OCEAN_MONUMENT`, `WOODLAND_MANSION`, and `END_CITY` use **triangular** spread, matching Java 1.16.1 `StructureFeature.method_27219()` and Cubiomes.
-2. **Fix core drift**: Update `Code/core/constants.py` `DRAGON_STATES` to all 11 Java 1.16.1 phases; remove legacy sine-wave `Code/core/noise.py`; clean `Code/core/__init__.py`.
-3. **Prune bloat (~105 MB tracked)**:
-   - Remove the 13 unreferenced plots, `Plots/archive/legacy-2026-07-26/`, and the 48.7 MB legacy `Plots/dragon_pathfinding.gif`.
-   - Remove 8 legacy/orphaned scripts in `Code/` (`minecraftStructureAnalysis_backup.py`, `minecraftGeneration.py`, `minecraftMathematicalAnalysis.py`, `minecraftExtendedAnimations.py`, `minecraftAnimations.py`, `minecraftStructureAnalysis.py`, `oneshot_dragon.py`, `redstone_quasi_connectivity.py`) and stray empty `Code/tests/`.
-   - Remove stale `.jenova-research/` and untracked `OPEN_PROBLEMS.md` (relevant long-term research ideas preserved below).
-4. **Reorganize & index**:
-   - Keep familiar top-level names (`Code/`, `Plots/`, `Assets/`, `Viewer/`, `Audits/`) and add `docs/`.
-   - Move `archives/` to `docs/research/viewer_1_16_1_archive/` and `NEW; Map Mod/` to `docs/research/xaero_world_map/`.
-   - Move root `pngfind.com-ender-dragon-png-6585528.png` into `Assets/sprites/ender_dragon.png`.
-   - Make `Code/` cleanly importable from the repository root (`python -m Code ...` and `python Code/render_all.py`) and add CLI flags (`--list`, `--only`, `--seed`) plus `Plots/manifest.json` staleness tracking.
-   - Deduplicate `.gitignore` and refresh `README.md`, `Code/README.md`, `Plots/README.md`, `docs/INDEX.md`, and `AGENTS.md`.
+1. Fixed P0-1 (`StructureFeature.method_27219()` uniform vs. triangular inversion in `Code/core/structures.py`), updated `DRAGON_STATES` to all 11 phases, removed fake `Code/core/noise.py`.
+2. Pruned ~106.7 MB of unreferenced/legacy plots (`Plots/archive/`, 13 unused plots, 48.7 MB legacy dragon GIF) and 8 dead/orphaned scripts.
+3. Consolidated research under `docs/research/`, moved dragon sprite to `Assets/sprites/ender_dragon.png`, added `docs/INDEX.md`, root-runnable `python -m Code` CLI, `Plots/manifest.json`, and Cubiomes WASM differential oracle.
 
 **Phase 1 Testing & QA Gates:**
-- [x] **Cubiomes differential parity suite** (`tests/test_cubiomes_parity.py` + `tests/cubiomes_oracle.mjs` + frozen `tests/fixtures/cubiomes_1_16_1_oracle.json`): verifies all 11 Overworld structures, Nether Fortress/Bastion/Ruined Portal, End City, Pillager Outpost 1/5 + village exclusion, all 128 Stronghold candidates (exact first pre-search candidate + 8-ring radial bands), and Overworld/Nether biomes across 5 seeds (`42`, `0`, `-1`, `-4172144997902289642`, `1234567890123456789`) and negative/positive regions.
-- [x] **Python unit & asset test suite**: `python -m unittest discover -s tests -v` passes (41/41 tests, zero skipped checks).
-- [x] **Import & CLI smoke checks**: `python -m Code --list`, `python Code/render_all.py --list`, and `cd Code && python render_all.py --list` all succeed cleanly.
-- [x] **Viewer smoke suite**: All 5 Node smoke tests (`builtins`, `client-assets`, `worldgen-registry`, `later-assets`, `legacy1161`) pass after reorganization.
-- [x] **CI hardening**: `.github/workflows/tests.yml` runs Python tests, root CLI check, Viewer smoke suite, and live Cubiomes WASM differential parity checks on push and PRs.
+- [x] **Cubiomes differential parity suite** (`tests/test_cubiomes_parity.py` + `tests/cubiomes_oracle.mjs` + `tests/fixtures/cubiomes_1_16_1_oracle.json`) across 5 seeds (`42`, `0`, `-1`, `-4172144997902289642`, `1234567890123456789`).
+- [x] **Python unit & asset test suite**: 41/41 tests passing.
+- [x] **Import & CLI smoke checks**: `python -m Code --list`, `python Code/render_all.py --list`, and `cd Code && python render_all.py --list`.
+- [x] **Viewer smoke suite**: All 5 Node smoke checks passing.
+- [x] **CI hardening**: `.github/workflows/tests.yml` runs Python tests, CLI check, live Cubiomes WASM parity, and Viewer smoke checks.
 
 ---
 
-## Phase 2: Visual Redesign & Regeneration (Overworld, Nether, Spawn, Diagrams, Secondary Figures)
+## Phase 2: Accuracy-Backed Visual Rebuild (Complete)
 
 **Goals:**
-1. **Overworld & Nether Structure Placement Overhaul** (`Code/structure_placement.py`, `Code/multi_structure_generation.py`):
-   - Replace the 52,480-block sub-Nyquist 161x161 noise soup with a **legible regional scale** (approx. 8x8 regions = 4,096x4,096 blocks for Overworld; 6x6 regions = 2,592x2,592 blocks for Nether) rendered with smooth, high-resolution (>=512x512) hillshaded biome maps (retiring aliased `mod 16` block-texture sampling at macro scale).
-   - Render visible region grids (`32x32` Overworld, `27x27` + `25x25` Nether), active candidate windows (`24x24`, `23x23`, `15x15`), **matching** icons between map and legend, and a clear distinction between **biome-viable** structures and **biome-rejected** candidates.
-   - Add a working, terrain-backed single-region anatomy inset showing the live LCG roll and `(offset_x, offset_z)` under the corrected Phase 1 spread rules.
-   - Keep animated GIFs sharp (128-256 colors with stable palette) while shrinking file size from ~28-30 MB down to ~3-8 MB each.
-2. **Preparing Spawn Region Upgrade** (`Code/seed_loading.py`):
-   - Support arbitrary seeds via CLI (with a visually varied default seed showcasing rivers, coastlines, forests, and hills instead of flat snow).
-   - Replace the rigid concentric square wave with a realistic **simulated asynchronous worker pool** (priority ticket frontier + dependency-halo backpressure).
-   - Differentiate visual passes beyond stage 5 (`BIOMES` -> `NOISE` relief -> `SURFACE` -> `FEATURES` vegetation/water cues -> `LIGHT` shading -> `FULL` completion highlight).
-   - Unify the tracker and legend color palettes so all displayed statuses match 1:1.
-3. **Publication-Grade Vector SVG Diagrams** (`Code/readme_diagrams.py`):
-   - Replace the bare rounded-box Matplotlib flowcharts with structured, publication-grade dark-theme SVG diagrams featuring subsystem grouping, exact formulas/bit-widths (`48-bit LCG`, `32x32 / 24x24`, `P = 1/(3 + c)`), orthogonal/curved routing, and clear typographic hierarchy.
-4. **Secondary Figure Polish**:
-   - **Stronghold Rings** (`stronghold_distribution.py`): Fix Ring 1 (`±3,100` blocks) so it renders high-res smooth biomes instead of upscaling a 19x19 crop from the 52k cache.
-   - **End Structure Generation** (`end_structure_generation.py`): Increase heightmap sampling resolution (e.g., 360-450 px instead of 101 px), smooth End-stone relief, and improve contrast of qualified/rejected End City starts and outer gateways.
-   - **Brownian Noise Composition** (`mathematical_foundations.py`): Normalize each octave panel to its own amplitude range with explicit weight badges (`x1`, `x1/2`, `x1/4`, `x1/8`) so Octaves 2 and 3 are clearly visible, while keeping the 1D profile slice in true weighted scale.
-   - **Dragon Trajectory Ensemble** (`dragon_pathfinding.py`): Mask zero-density heatmap bins to transparent (`alpha=0`) so the dark bounding square no longer clips the End island contour.
-5. **Memory & Manifest Discipline**:
-   - Explicit Matplotlib figure cleanup (`plt.close('all')` + `gc.collect()`) between renders in `Code/render_all.py`.
-   - Record updated source hashes, seeds, and parameters in `Plots/manifest.json`.
+1. Built fast Java 1.16.1 Cubiomes WASM terrain & viability bridge (`Code/core/cubiomes_sampler.mjs`, `Code/core/cubiomes_bridge.py`) with pure-Python fallback and smooth cartographic hillshaded rendering.
+2. Rebuilt Overworld/Nether structure placement at legible regional scales, upgraded Preparing Spawn Region with 1:1 block scale and dependency-constrained async frontier, upgraded Strongholds, End Structures, Brownian Noise, 4 flow SVGs, and transparent Dragon Ensemble heatmap mask.
 
 **Phase 2 Testing & QA Gates:**
-- [x] **Visual inspection QA**: Visually inspected all 3 upgraded PNGs (`brownian_noise_composition.png`, `stronghold_rings.png`, `end_structure_generation.png`), extracted frames of all 4 updated GIFs (`structure_placement.gif`, `multi_structure_generation.gif`, `seed_loading.gif`, `dragon_trajectory_ensemble.gif`), and XML-validated all 4 native vector SVGs—catching and fixing label overlaps, edge-region terrain padding, and palette drift.
-- [x] **Numerical accuracy QA**: Verified rendered Overworld and Nether candidates and viability against the Java 1.16.1 Cubiomes WASM oracle (`tests/test_cubiomes_parity.py`, 41/41 passing).
-- [x] **Any-seed smoke QA**: Rendered LCG, Brownian, Strongholds, Overworld, Nether, and Spawn Region for both positive (`1337`) and signed 64-bit negative (`-735619973123456789`) seeds cleanly with zero hardcoded seed assumptions.
-- [x] **Asset budget & timing QA**: `tests/test_assets.py` passes with tighter file-size budgets (`structure_placement.gif` 15.39 MB vs. 29.82 MB; `multi_structure_generation.gif` 12.24 MB vs. 27.63 MB; total `Plots/` down to 101.51 MB from 230.7 MB).
-- [x] **Memory & manifest hygiene**: `Code/render_all.py` calls `plt.close('all')` + `gc.collect()` after every render target and updates `Plots/manifest.json` with current SHA-256 source hashes.
+- [x] **Visual inspection QA** across all regenerated PNGs, GIFs, and SVGs.
+- [x] **Numerical accuracy QA** against Cubiomes 1.16.1 oracle (41/41 passing).
+- [x] **Any-seed smoke QA** across positive (`1337`) and signed 64-bit negative (`-735619973123456789`) seeds.
+- [x] **Asset budget & timing QA**: `Plots/` reduced from 230.7 MB to 101.51 MB.
+- [x] **Memory & manifest hygiene**: `plt.close('all')` + `gc.collect()` and synced `Plots/manifest.json`.
 
 ---
 
-## Phase 3: Interactive Viewer Hardening, Xaero-Style Map & Modern-Version Bridge
+## Phase 2.5: Slate Card Design System, Vector Legend Strips & Dimension Parity (Complete)
+
+**Goals:**
+1. **Shared Slate Card Design System** (`Code/core/design_system.py` + `Code/core/svg_legends.py`):
+   - Register bundled **Gabarito** sans-serif (`Viewer/tools/fonts/`) globally in Matplotlib so Windows and Linux CI share crisp editorial typography (retiring `DejaVu Sans` prototype defaults).
+   - Unify surfaces onto deep midnight slate (`#090C14`) with elevated rounded cards (`#0F1624`, `#1E293B` hairline borders), generous padding, minimal card headers outside plot areas, and **zero legends baked inside animations**.
+   - Generate crisp GitHub-native (`880px`-wide) vector SVG legend strips placed beneath figures in `README.md`.
+2. **Flow SVG Polish** (`Code/readme_diagrams.py`):
+   - Redesign all 4 flow diagrams at native GitHub README width (`880px`) with larger `13–16px` typography so they are crisp and readable inline without opening a new tab.
+   - Fix every arrowhead using `markerUnits="userSpaceOnUse"`, dedicated color-matched markers for every accent hue, and exact border-flush curve geometry.
+3. **Spawn Preparation Suite** (`Code/seed_loading.py`):
+   - Restyle Overworld Spawn Region (`Plots/seed_loading.gif`) into the decluttered Slate Card system (zero baked-in legend, zero floating map HUD boxes).
+   - Add side-by-side **Nether** (`Plots/seed_loading_nether.gif`) and **End** (`Plots/seed_loading_end.gif`) chunk-loading animations in a 2-column table below Overworld, sharing one sleek vector SVG legend (`Plots/legend_spawn_statuses.svg`).
+4. **Overworld, Nether & New End Structure Placement Suite**:
+   - Declutter Overworld (`Plots/structure_placement.gif`) and Nether (`Plots/multi_structure_generation.gif`) to pure two-card layouts (Main Map + Active Region Anatomy / Dice Roll), moving legends into `Plots/legend_overworld_structures.svg` and `Plots/legend_nether_structures.svg`.
+   - Replace static `Plots/end_structure_generation.png` with an animated **End Region Structure Placement** GIF (`Plots/end_structure_placement.gif`) matching the Overworld/Nether two-card format (`20x20` chunk grid + magnified `9x9` triangular window & rotated 4-corner `H_min >= 60` height gate) plus `Plots/legend_end_structures.svg`.
+5. **Dragon Trajectory Ensemble Card Polish** (`Code/dragon_pathfinding.py`):
+   - Restyle `Plots/dragon_trajectory_ensemble.gif` onto the same decluttered Slate Card & Gabarito design system while preserving its 480-route density and legal-edge chart.
+
+**Phase 2.5 Testing & QA Gates:**
+- [x] **Visual inspection QA (SVGs + GIFs)**: Rasterized and visually inspected all 4 flow SVGs, all 4 vector SVG legend strips (`880px` native width, flush color-matched arrowheads), and early/mid/final frames of all 7 animations (Overworld/Nether/End spawn, Overworld/Nether/End structures, Dragon Ensemble) with crisp Gabarito typography and zero overlap.
+- [x] **Numerical accuracy & Cubiomes parity QA**: Full `python -m unittest discover -s tests -v` passed (**42/42 OK**, 0 skips, 0 failures, including End City 4-corner rotation gate parity and SVG XML/width checks).
+- [x] **Any-seed smoke QA**: Verified custom seeds (`1337`, `-735619973123456789`) render cleanly across Overworld, Nether, and End chunk-loading and structure placement animations.
+- [x] **Asset budget & layout integrity QA**: `tests/test_assets.py` passed; all 25 files in `Plots/` (**98.89 MB**, down from 230.7 MB originally) are referenced in `README.md`, zero dead assets remain, and `Plots/manifest.json` is synced.
+- [x] **Viewer smoke QA**: All 5 Node Viewer smoke checks (`builtins`, `client-assets`, `worldgen-registry`, `later-assets`, `legacy1161`) passed.
+
+---
+
+## Phase 3: Design-System Overhaul for Remaining Static Figures & Hero Consistency
+
+**Goals:**
+1. Restyle all remaining older-styled static figures onto the unified **Slate Card & Gabarito Design System** (eliminating pitch-black backgrounds, generic `DejaVu Sans`, and prototype Matplotlib chrome):
+   - **Java's 48-Bit Clockwork** (`Plots/lcg_bit_extraction.png`)
+   - **Brownian Noise Composition** (`Plots/brownian_noise_composition.png`)
+   - **Stronghold Candidate Rings** (`Plots/stronghold_rings.png`) + separate vector SVG legend strip if helpful
+   - **End Dimension Overview** (`Plots/end_dimension_overview.png`)
+2. Optional light typographic/card consistency pass on `dragon_pathfinding_hero.gif` and its 3 detail clips (`dragon_holding_strafe.gif`, `dragon_landing_perch.gif`, `dragon_takeoff.gif`) so the entire README shares one cohesive typographic voice.
+
+**Phase 3 Testing & QA Gates:**
+- [ ] **Visual inspection QA**: Inspect every regenerated static PNG (and any touched dragon clips) for card balance, inline GitHub readability, zero text collision, and consistent Gabarito typography.
+- [ ] **Numerical & asset integrity QA**: Full `python -m unittest discover -s tests -v` + any-seed smoke tests + synced `Plots/manifest.json`.
+- [ ] **Viewer smoke QA**: All 5 Node Viewer smoke tests remain green.
+
+---
+
+## Phase 4: Interactive Viewer Hardening, Xaero-Style Map & Modern-Version Bridge
 
 **Goals:**
 1. **Fix `PRE_IMPLEMENTATION_QA.md` Viewer Bugs**:
@@ -90,9 +108,9 @@ This roadmap tracks the phased cleanup, accuracy hardening, visual redesign, and
 3. **Latest Prism Instance / Modern Minecraft Bridge (Java 1.21+)**:
    - Expose a version selector in Seed Atlas (`Java 1.16.1` vs `Java 1.21+`) leveraging the `MC_1_21` tables already inside `Viewer/vendor/cubiomes/`.
    - Refresh the 3D Structure Viewer later-version overlay from the local Prism client JAR when desired.
-   - Optional: add a dedicated **1.16.1 vs. Modern Worldgen** comparison notebook/figure (2D layers vs. 6D climate splines + noise caves).
+   - Optional: add a dedicated **1.16.1 vs. Modern Worldgen** comparison figure (2D layers vs. 6D climate splines + noise caves).
 
-**Phase 3 Testing & QA Gates:**
+**Phase 4 Testing & QA Gates:**
 - [ ] **Viewport stress test**: Enable all Overworld structure layers at 25k, 30k, 90k, and 140k spans without overflow, crash, or stale results.
 - [ ] **Worker fault injection test**: Force a worker error mid-request and confirm pending promises reject cleanly and worker pool recovers.
 - [ ] **World-border & hash fuzz tests**: Validate `±29,999,984`, `NaN`, `Infinity`, and malformed URL fragments.

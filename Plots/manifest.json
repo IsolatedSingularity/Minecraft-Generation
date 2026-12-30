@@ -3,40 +3,58 @@
   "minecraft_version": "Java 1.16.1",
   "targets": {
     "readme_diagrams": {
-      "label": "README flow diagrams",
+      "label": "README flow & legend SVGs",
       "seed": null,
       "status": "current",
       "outputs": {
         "world_generation_flow.svg": {
           "exists": true,
-          "bytes": 12258
+          "bytes": 12585
         },
         "noise_composition_flow.svg": {
           "exists": true,
-          "bytes": 10834
+          "bytes": 11554
         },
         "structure_candidate_flow.svg": {
           "exists": true,
-          "bytes": 10543
+          "bytes": 11361
         },
         "dragon_navigation_flow.svg": {
           "exists": true,
-          "bytes": 10566
+          "bytes": 11430
+        },
+        "legend_spawn_statuses.svg": {
+          "exists": true,
+          "bytes": 6343
+        },
+        "legend_overworld_structures.svg": {
+          "exists": true,
+          "bytes": 9915
+        },
+        "legend_nether_structures.svg": {
+          "exists": true,
+          "bytes": 4767
+        },
+        "legend_end_structures.svg": {
+          "exists": true,
+          "bytes": 4480
         }
       },
       "current_source_hashes": {
-        "Code/readme_diagrams.py": "e8504ad1b2dcc471586c1e85f077d1841aa885bb6a86ce4b959bb1ba56862adf",
-        "Code/core/style.py": "cba528afdd556f934401c3d3e4a99b341c7425a5bfbe0b42994a6bef04d33ef5"
+        "Code/readme_diagrams.py": "6b2427cf5e7eac2d9d693a4c4e8af925506201ccf1f0b577d5008293ef428e40",
+        "Code/core/svg_legends.py": "a671e89dc6c0e0e8703e0f3a92b8832ed3b3d97f98b0c01f31cdf7e265b28090",
+        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
       },
       "rendered_source_hashes": {
-        "Code/readme_diagrams.py": "e8504ad1b2dcc471586c1e85f077d1841aa885bb6a86ce4b959bb1ba56862adf",
-        "Code/core/style.py": "cba528afdd556f934401c3d3e4a99b341c7425a5bfbe0b42994a6bef04d33ef5"
+        "Code/readme_diagrams.py": "6b2427cf5e7eac2d9d693a4c4e8af925506201ccf1f0b577d5008293ef428e40",
+        "Code/core/svg_legends.py": "a671e89dc6c0e0e8703e0f3a92b8832ed3b3d97f98b0c01f31cdf7e265b28090",
+        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
       }
     },
     "end_dimension_overview": {
       "label": "End dimension structure",
       "seed": 42,
-      "status": "untracked_pre_manifest",
+      "status": "pending_phase3_design_system",
       "outputs": {
         "end_dimension_overview.png": {
           "exists": true,
@@ -53,7 +71,7 @@
     "lcg_bit_extraction": {
       "label": "LCG bit extraction",
       "seed": 42,
-      "status": "untracked_pre_manifest",
+      "status": "pending_phase3_design_system",
       "outputs": {
         "lcg_bit_extraction.png": {
           "exists": true,
@@ -69,7 +87,7 @@
     "brownian_noise_composition": {
       "label": "Brownian noise composition",
       "seed": 42,
-      "status": "current",
+      "status": "pending_phase3_design_system",
       "outputs": {
         "brownian_noise_composition.png": {
           "exists": true,
@@ -88,7 +106,7 @@
     "stronghold_rings": {
       "label": "Stronghold rings",
       "seed": 42,
-      "status": "current",
+      "status": "pending_phase3_design_system",
       "outputs": {
         "stronghold_rings.png": {
           "exists": true,
@@ -106,25 +124,27 @@
         "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa"
       }
     },
-    "end_structure_generation": {
-      "label": "End structure generation",
+    "end_structure_placement": {
+      "label": "End City placement",
       "seed": 42,
       "status": "current",
       "outputs": {
-        "end_structure_generation.png": {
+        "end_structure_placement.gif": {
           "exists": true,
-          "bytes": 4201806
+          "bytes": 10242421
         }
       },
       "current_source_hashes": {
-        "Code/end_structure_generation.py": "0106d4fdf58bdc92ea75e340cb6bc33052b3f30f67e53715ae1c5a179567ea91",
+        "Code/end_structure_generation.py": "a5e265938277fd631d44567a4ee930db1d16fc7adb3e5b458f821dc60db7fa7f",
         "Code/core/end_generation.py": "8311ec86377ba3216c093522041cb7a6dd6b0f1b44bf1d95df81050d245e6467",
-        "Code/core/structures.py": "305699c52a3933d1594562db9845beb2876cd54ffeda002aac6c40944fabd8bb"
+        "Code/core/structures.py": "305699c52a3933d1594562db9845beb2876cd54ffeda002aac6c40944fabd8bb",
+        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
       },
       "rendered_source_hashes": {
-        "Code/end_structure_generation.py": "0106d4fdf58bdc92ea75e340cb6bc33052b3f30f67e53715ae1c5a179567ea91",
+        "Code/end_structure_generation.py": "a5e265938277fd631d44567a4ee930db1d16fc7adb3e5b458f821dc60db7fa7f",
         "Code/core/end_generation.py": "8311ec86377ba3216c093522041cb7a6dd6b0f1b44bf1d95df81050d245e6467",
-        "Code/core/structures.py": "305699c52a3933d1594562db9845beb2876cd54ffeda002aac6c40944fabd8bb"
+        "Code/core/structures.py": "305699c52a3933d1594562db9845beb2876cd54ffeda002aac6c40944fabd8bb",
+        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
       }
     },
     "dragon_hero": {
@@ -138,7 +158,7 @@
         }
       },
       "current_source_hashes": {
-        "Code/dragon_pathfinding.py": "09489e72a770e41a03628f32c11feb5e6b28e8bbf3f49e0dfd6f961394938a58",
+        "Code/dragon_pathfinding.py": "e749bbb728146072c6d8c3fe2db6b402ae4519562480c152b5ff040ffa69a168",
         "Code/core/dragon.py": "01163bc7fea5f10e7702819f34c27b8e92143a08b517d3666c5e9c1d394ed1d0",
         "Code/core/end_visuals.py": "4cdf0c54ae5473917500501d0fe5596240b8bdcc0006e666ee9a4c5a063ac86b"
       },
@@ -163,7 +183,7 @@
         }
       },
       "current_source_hashes": {
-        "Code/dragon_pathfinding.py": "09489e72a770e41a03628f32c11feb5e6b28e8bbf3f49e0dfd6f961394938a58",
+        "Code/dragon_pathfinding.py": "e749bbb728146072c6d8c3fe2db6b402ae4519562480c152b5ff040ffa69a168",
         "Code/core/dragon.py": "01163bc7fea5f10e7702819f34c27b8e92143a08b517d3666c5e9c1d394ed1d0",
         "Code/core/end_visuals.py": "4cdf0c54ae5473917500501d0fe5596240b8bdcc0006e666ee9a4c5a063ac86b"
       },
@@ -176,37 +196,83 @@
       "outputs": {
         "dragon_trajectory_ensemble.gif": {
           "exists": true,
-          "bytes": 26401769
+          "bytes": 23935845
         }
       },
       "current_source_hashes": {
-        "Code/dragon_pathfinding.py": "09489e72a770e41a03628f32c11feb5e6b28e8bbf3f49e0dfd6f961394938a58",
+        "Code/dragon_pathfinding.py": "e749bbb728146072c6d8c3fe2db6b402ae4519562480c152b5ff040ffa69a168",
         "Code/core/dragon.py": "01163bc7fea5f10e7702819f34c27b8e92143a08b517d3666c5e9c1d394ed1d0",
-        "Code/core/end_visuals.py": "4cdf0c54ae5473917500501d0fe5596240b8bdcc0006e666ee9a4c5a063ac86b"
+        "Code/core/end_visuals.py": "4cdf0c54ae5473917500501d0fe5596240b8bdcc0006e666ee9a4c5a063ac86b",
+        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
       },
       "rendered_source_hashes": {
-        "Code/dragon_pathfinding.py": "09489e72a770e41a03628f32c11feb5e6b28e8bbf3f49e0dfd6f961394938a58",
+        "Code/dragon_pathfinding.py": "e749bbb728146072c6d8c3fe2db6b402ae4519562480c152b5ff040ffa69a168",
         "Code/core/dragon.py": "01163bc7fea5f10e7702819f34c27b8e92143a08b517d3666c5e9c1d394ed1d0",
-        "Code/core/end_visuals.py": "4cdf0c54ae5473917500501d0fe5596240b8bdcc0006e666ee9a4c5a063ac86b"
+        "Code/core/end_visuals.py": "4cdf0c54ae5473917500501d0fe5596240b8bdcc0006e666ee9a4c5a063ac86b",
+        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
       }
     },
     "seed_loading": {
-      "label": "Seed loading",
+      "label": "Overworld spawn loading",
       "seed": 314159,
       "status": "current",
       "outputs": {
         "seed_loading.gif": {
           "exists": true,
-          "bytes": 4475218
+          "bytes": 3425788
         }
       },
       "current_source_hashes": {
-        "Code/seed_loading.py": "5f7f783b46364d0c01bc41b72f073c8312bc15ac50b246a60a2eaab2f19e4427",
-        "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa"
+        "Code/seed_loading.py": "f32215238120219c70bd55b4a226781fafaef17ea3d3c0905af17dc336c8106a",
+        "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa",
+        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
       },
       "rendered_source_hashes": {
-        "Code/seed_loading.py": "5f7f783b46364d0c01bc41b72f073c8312bc15ac50b246a60a2eaab2f19e4427",
-        "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa"
+        "Code/seed_loading.py": "f32215238120219c70bd55b4a226781fafaef17ea3d3c0905af17dc336c8106a",
+        "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa",
+        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
+      }
+    },
+    "seed_loading_nether": {
+      "label": "Nether chunk loading",
+      "seed": 42,
+      "status": "current",
+      "outputs": {
+        "seed_loading_nether.gif": {
+          "exists": true,
+          "bytes": 1794473
+        }
+      },
+      "current_source_hashes": {
+        "Code/seed_loading.py": "f32215238120219c70bd55b4a226781fafaef17ea3d3c0905af17dc336c8106a",
+        "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa",
+        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
+      },
+      "rendered_source_hashes": {
+        "Code/seed_loading.py": "f32215238120219c70bd55b4a226781fafaef17ea3d3c0905af17dc336c8106a",
+        "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa",
+        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
+      }
+    },
+    "seed_loading_end": {
+      "label": "End chunk loading",
+      "seed": 42,
+      "status": "current",
+      "outputs": {
+        "seed_loading_end.gif": {
+          "exists": true,
+          "bytes": 1119845
+        }
+      },
+      "current_source_hashes": {
+        "Code/seed_loading.py": "f32215238120219c70bd55b4a226781fafaef17ea3d3c0905af17dc336c8106a",
+        "Code/core/end_generation.py": "8311ec86377ba3216c093522041cb7a6dd6b0f1b44bf1d95df81050d245e6467",
+        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
+      },
+      "rendered_source_hashes": {
+        "Code/seed_loading.py": "f32215238120219c70bd55b4a226781fafaef17ea3d3c0905af17dc336c8106a",
+        "Code/core/end_generation.py": "8311ec86377ba3216c093522041cb7a6dd6b0f1b44bf1d95df81050d245e6467",
+        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
       }
     },
     "structure_placement": {
@@ -216,18 +282,20 @@
       "outputs": {
         "structure_placement.gif": {
           "exists": true,
-          "bytes": 16141859
+          "bytes": 11392719
         }
       },
       "current_source_hashes": {
-        "Code/structure_placement.py": "3d24840a1bc4ceba22e4e8229202247388cfa72bcdf66a88949f2ea98b291d79",
+        "Code/structure_placement.py": "426f94008fbc1acfb7175b7b0ffe8b62f2c4a795260157585a5c98e19ab65b94",
         "Code/core/structures.py": "305699c52a3933d1594562db9845beb2876cd54ffeda002aac6c40944fabd8bb",
-        "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa"
+        "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa",
+        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
       },
       "rendered_source_hashes": {
-        "Code/structure_placement.py": "3d24840a1bc4ceba22e4e8229202247388cfa72bcdf66a88949f2ea98b291d79",
+        "Code/structure_placement.py": "426f94008fbc1acfb7175b7b0ffe8b62f2c4a795260157585a5c98e19ab65b94",
         "Code/core/structures.py": "305699c52a3933d1594562db9845beb2876cd54ffeda002aac6c40944fabd8bb",
-        "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa"
+        "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa",
+        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
       }
     },
     "multi_structure_generation": {
@@ -237,18 +305,20 @@
       "outputs": {
         "multi_structure_generation.gif": {
           "exists": true,
-          "bytes": 12836486
+          "bytes": 9367581
         }
       },
       "current_source_hashes": {
-        "Code/multi_structure_generation.py": "6c81239d816b1fa42beddffe9d94b2c9f0cffcf9c41ee55c2f8b0193958c0a98",
+        "Code/multi_structure_generation.py": "4cbd7e16d4e473dbfc136f14e721e51cf38e3eda1ce1a524c3ad78119fd77320",
         "Code/core/structures.py": "305699c52a3933d1594562db9845beb2876cd54ffeda002aac6c40944fabd8bb",
-        "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa"
+        "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa",
+        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
       },
       "rendered_source_hashes": {
-        "Code/multi_structure_generation.py": "6c81239d816b1fa42beddffe9d94b2c9f0cffcf9c41ee55c2f8b0193958c0a98",
+        "Code/multi_structure_generation.py": "4cbd7e16d4e473dbfc136f14e721e51cf38e3eda1ce1a524c3ad78119fd77320",
         "Code/core/structures.py": "305699c52a3933d1594562db9845beb2876cd54ffeda002aac6c40944fabd8bb",
-        "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa"
+        "Code/core/minecraft_visuals.py": "642d0826e72b31444f0171b6670bf035746a9c72657d2b312b1eb74eeb354caa",
+        "Code/core/design_system.py": "bbef14385324d97f72a470b08765f95f2384059b7a345ceb89d9da3180e437ef"
       }
     }
   }

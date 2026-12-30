@@ -19,6 +19,13 @@ from matplotlib.patches import (
 import numpy as np
 from PIL import Image, ImageFilter
 
+from core.design_system import (
+    THEME,
+    add_card,
+    apply_design_system,
+    create_card_figure,
+    style_map_axis,
+)
 from core.dragon import (
     DRAGON_EDGES,
     DRAGON_NODES,
@@ -891,17 +898,34 @@ def create_trajectory_ensemble_animation(
     selected_edges = [DRAGON_EDGES[index] for index in selected_edge_indices]
     selected_edge_counts = final_edge_counts[selected_edge_indices]
 
-    figure = plt.figure(figsize=(14.4, 8.1), facecolor=COLORS['background'])
-    grid = figure.add_gridspec(
-        1, 2, width_ratios=[1.54, 1.0],
-        left=0.055, right=0.985, top=0.90, bottom=0.115, wspace=0.055,
+    apply_design_system()
+    figure = create_card_figure(
+        figsize=(14.0, 7.8),
+        eyebrow='Java 1.16.1  ·  480 Seeded Landing Approaches',
+        title='Dragon Trajectory Distribution & Degeneracy',
+        subtitle='24-node legal graph  ·  occupancy capped at P98.5',
     )
-    axis = figure.add_subplot(grid[0, 0])
-    frequency_axis = figure.add_subplot(grid[0, 1])
+    left_card = add_card(
+        figure, (0.026, 0.052, 0.544, 0.818),
+        title='Spatial Occupancy (Central End Island)',
+        accent=THEME['violet'],
+        right_label=f'000 / {trajectories} routes',
+    )
+    add_card(
+        figure, (0.590, 0.052, 0.384, 0.818),
+        title='Top 10 Decoded Legal Edges',
+        accent=THEME['teal'],
+        right_label=f'Share of {trajectories} (%)',
+    )
+    axis = figure.add_axes([0.062, 0.120, 0.484, 0.665])
+    frequency_axis = figure.add_axes([0.674, 0.120, 0.280, 0.665])
     _arena_static(
         axis, seed=42, compact=True, axis_off=False,
-        limits=88, island_alpha=0.48,
+        limits=88, island_alpha=0.52,
     )
+    style_map_axis(axis, show_ticks=True, tick_size=7.6)
+    axis.set_xlabel('Block X', fontsize=8.4)
+    axis.set_ylabel('Block Z', fontsize=8.4)
 
     heatmap_cmap = plt.get_cmap('viridis').copy()
     heatmap_cmap.set_bad(alpha=0.0)
@@ -929,23 +953,17 @@ def create_trajectory_ensemble_animation(
     )
     axis.add_collection(local_trail)
     dragon = DragonSpriteArtist(axis, size_blocks=19.0, zorder=12)
-    count_text = axis.text(
-        0.985, 0.025, '', transform=axis.transAxes,
-        ha='right', va='bottom', color=COLORS['muted'],
-        fontsize=8, family='monospace',
-        bbox=dict(
-            boxstyle='round,pad=0.32', facecolor=COLORS['panel'],
-            edgecolor=COLORS['purpur'], alpha=0.90,
-        ),
-    )
+
     bars = frequency_axis.barh(
         np.arange(len(selected_edges)), np.zeros(len(selected_edges)),
+        height=0.64,
         color=plt.get_cmap('viridis')(0.0),
-        edgecolor=COLORS['text'], linewidth=0.45, alpha=0.92,
+        edgecolor='none', alpha=0.94,
     )
+    frequency_axis.set_facecolor(THEME['card'])
     frequency_axis.set_yticks(
         np.arange(len(selected_edges)),
-        [f'NODE {left:02d}  TO  {right:02d}' for left, right in selected_edges],
+        [f'N{left:02d} -> N{right:02d}' for left, right in selected_edges],
     )
     frequency_axis.invert_yaxis()
     maximum_edge_count = max(float(np.max(selected_edge_counts)), 1.0)
@@ -958,31 +976,25 @@ def create_trajectory_ensemble_animation(
     maximum_final_percentage = 100.0 * maximum_edge_count / trajectories
     bar_axis_limit = min(
         100.0,
-        max(35.0, 5.0 * np.ceil((maximum_final_percentage + 5.0) / 5.0)),
+        max(26.0, 5.0 * np.ceil((maximum_final_percentage + 7.0) / 5.0)),
     )
     frequency_axis.set_xlim(0, bar_axis_limit)
-    frequency_axis.set_xlabel(
-        f'Share of the final {trajectories}-route ensemble (%)'
-    )
-    frequency_axis.set_ylabel('Decoded path-node edge')
-    frequency_axis.set_title(
-        'Most-used legal navigation edges', fontsize=10.8, pad=8,
-    )
-    frequency_axis.grid(axis='x', color=COLORS['grid'], alpha=0.35, linewidth=0.55)
-    for spine in frequency_axis.spines.values():
-        spine.set_color(COLORS['grid'])
-    frequency_axis.tick_params(colors=COLORS['muted'], labelsize=7.7)
+    frequency_axis.set_xlabel('Ensemble share (%)', fontsize=8.4)
+    frequency_axis.grid(axis='x', color=THEME['grid'], alpha=0.55, linewidth=0.65)
+    frequency_axis.set_axisbelow(True)
+    for side_name in ('top', 'right'):
+        frequency_axis.spines[side_name].set_visible(False)
+    for side_name in ('bottom', 'left'):
+        frequency_axis.spines[side_name].set_color(THEME['inner_border'])
+        frequency_axis.spines[side_name].set_linewidth(0.9)
+    frequency_axis.tick_params(colors=THEME['muted'], labelsize=8.0, length=0)
     bar_value_texts = [
         frequency_axis.text(
             0.0, index, '', ha='left', va='center',
-            color=COLORS['text'], fontsize=7.2, family='monospace',
+            color=THEME['text_soft'], fontsize=7.8, family='monospace',
         )
         for index in range(len(selected_edges))
     ]
-    figure.suptitle(
-        'TRAJECTORY DISTRIBUTION AND DEGENERACY',
-        color=COLORS['text'], fontsize=17, fontweight='black', y=0.97,
-    )
 
     def update(frame_index):
         shown, featured_index, local_phase = trajectory_animation_state(
@@ -1049,10 +1061,8 @@ def create_trajectory_ensemble_animation(
             bar.set_width(percentage)
             bar.set_facecolor(plt.get_cmap('viridis')(bar_norm(float(value))))
             label.set_x(min(percentage + 0.6, bar_axis_limit - 3.5))
-            label.set_text(f'{int(value):3d} routes  {percentage:4.1f}%')
-        count_text.set_text(
-            f'{shown:03d}/{trajectories} exact routes  |  density capped at P98.5'
-        )
+            label.set_text(f'{int(value):3d} ({percentage:4.1f}%)')
+        left_card['right_label'].set_text(f'{shown:03d} / {trajectories} routes')
         return []
 
     animation = FuncAnimation(
