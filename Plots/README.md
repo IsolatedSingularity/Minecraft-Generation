@@ -6,28 +6,32 @@ This directory contains only the active publication figures, animations, vector 
 
 | File | Generator | Description |
 |---|---|---|
-| `dragon_pathfinding_hero.gif` | `Code/dragon_pathfinding.py` | 24-node graph pathfinding, all 11 Java 1.16.1 dragon phases, crystal HUD, and steering effects |
-| `dragon_holding_strafe.gif` | `Code/dragon_pathfinding.py` | Detail clip: holding pattern and fireball strafing |
-| `dragon_landing_perch.gif` | `Code/dragon_pathfinding.py` | Detail clip: landing approach, sitting phases, and charging player |
-| `dragon_takeoff.gif` | `Code/dragon_pathfinding.py` | Detail clip: damage-triggered takeoff and return to outer ring |
+| `dragon_pathfinding_hero.gif` | `Code/dragon_pathfinding.py` | Slate Card 24-node graph pathfinding, all 11 Java 1.16.1 dragon phases, crystal HUD, and steering effects |
+| `dragon_holding_strafe.gif` | `Code/dragon_pathfinding.py` | Slate Card detail clip: holding pattern and fireball strafing |
+| `dragon_landing_perch.gif` | `Code/dragon_pathfinding.py` | Slate Card detail clip: landing approach, sitting phases, and charging player |
+| `dragon_takeoff.gif` | `Code/dragon_pathfinding.py` | Slate Card detail clip: damage-triggered takeoff and return to outer ring |
 | `dragon_trajectory_ensemble.gif` | `Code/dragon_pathfinding.py` | Slate Card 480-route landing ensemble with zero-masked occupancy and top 10 legal-edge usage |
-| `lcg_bit_extraction.png` | `Code/mathematical_foundations.py` | 64 exact 48-bit Java Random updates and high-bit extraction raster |
-| `brownian_noise_composition.png` | `Code/mathematical_foundations.py` | Four per-octave normalized spatial scales with explicit weights, combined field, and true-scale 1D slice |
+| `lcg_bit_extraction.png` | `Code/mathematical_foundations.py` | Slate Card 64 exact 48-bit Java Random updates and high-bit extraction raster |
+| `brownian_noise_composition.png` | `Code/mathematical_foundations.py` | Six-card color-keyed spatial octaves, combined field, and true-scale 1D slice |
 | `seed_loading.gif` | `Code/seed_loading.py` | Slate Card 1:1 Overworld 21x21 spawn region (seed 314159) beside 45x45 async dependency halo |
 | `seed_loading_nether.gif` | `Code/seed_loading.py` | Compact Nether 21x21 chunk preparation over Multi-Noise biomes and Y=31 lava sea |
 | `seed_loading_end.gif` | `Code/seed_loading.py` | Compact End central-arena chunk preparation showing island and spikes emerging at `FEATURES` |
 | `structure_placement.gif` | `Code/structure_placement.py` | Two-card Overworld 8x8 structure map (4,096x4,096 blocks, seed 42) and magnified active region |
 | `multi_structure_generation.gif` | `Code/multi_structure_generation.py` | Two-card Nether 6x6 map (2,592x2,592 blocks, seed 42) with shared 27x27 roll, 25x25 portals, and 5-slot roll indicator |
 | `end_structure_placement.gif` | `Code/end_structure_generation.py` | Two-card End City 20x20 grid (6,400x6,400 blocks, seed 42) with magnified 9x9 window and rotated 4-corner `H_min >= 60` gate |
-| `stronghold_rings.png` | `Code/stronghold_distribution.py` | 128 seeded stronghold candidates over hillshaded seed-42 biomes plus Ring-1 biome-search relocation detail |
-| `end_dimension_overview.png` | `Code/end_dimension_overview.py` | 32-bit overflow moire lattice, central fight arena, and first outer-island ring |
+| `stronghold_rings.png` | `Code/stronghold_distribution.py` | Three-card 128 seeded stronghold candidates over hillshaded seed-42 biomes, Ring-1 relocation zoom, and ring counts |
+| `end_dimension_overview.png` | `Code/end_dimension_overview.py` | Three-card 32-bit overflow moire lattice, central fight arena, and first outer-island ring |
 | `world_generation_flow.svg` | `Code/readme_diagrams.py` | 880px native vector SVG: seed-to-world pipeline |
 | `noise_composition_flow.svg` | `Code/readme_diagrams.py` | 880px native vector SVG: multi-octave noise composition |
 | `structure_candidate_flow.svg` | `Code/readme_diagrams.py` | 880px native vector SVG: uniform vs. triangular structure candidate pipeline |
 | `dragon_navigation_flow.svg` | `Code/readme_diagrams.py` | 880px native vector SVG: Ender Dragon 24-node graph, 11 phases, and steering loop |
+| `legend_lcg_bits.svg` | `Code/core/svg_legends.py` | Java 48-bit LCG state update and returned/internal bit legend strip |
+| `legend_brownian_noise.svg` | `Code/core/svg_legends.py` | Brownian noise octave curve and normalized field scale legend strip |
 | `legend_spawn_statuses.svg` | `Code/core/svg_legends.py` | Shared 12-status chunk pipeline legend for Overworld, Nether, and End chunk preparation |
 | `legend_overworld_structures.svg` | `Code/core/svg_legends.py` | Overworld structure marker and biome palette legend strip |
 | `legend_nether_structures.svg` | `Code/core/svg_legends.py` | Nether structure, grid, Multi-Noise biome, and lava legend strip |
+| `legend_strongholds.svg` | `Code/core/svg_legends.py` | Stronghold ring band, search radius, and relocation marker legend strip |
+| `legend_end_overview.svg` | `Code/core/svg_legends.py` | End dimension overflow, spike, gateway, and void gulf legend strip |
 | `legend_end_structures.svg` | `Code/core/svg_legends.py` | End City, outer gateway, height contour, and viridis scale legend strip |
 
 ## Mathematical Basis (Java 1.16.1)

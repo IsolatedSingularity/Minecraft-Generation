@@ -43,10 +43,10 @@ from core.end_visuals import (
     set_crystal_states,
 )
 from core.rendering import optimize_gif
-from core.style import COLORS, STATE_COLORS, apply_style
+from core.style import COLORS, STATE_COLORS
 
 
-apply_style()
+apply_design_system()
 
 
 DRAGON_SPRITE_PATH = (
@@ -279,12 +279,12 @@ DRAGON_MARKER = MarkerPath(
 
 def _arena_static(
     ax, seed=42, compact=False, axis_off=True, limits=88,
-    island_alpha=0.52,
+    island_alpha=0.52, facecolor=None,
 ):
     ax.set_xlim(-limits, limits)
     ax.set_ylim(-limits, limits)
     ax.set_aspect('equal')
-    ax.set_facecolor(COLORS['background'])
+    ax.set_facecolor(facecolor if facecolor is not None else THEME['card'])
     if axis_off:
         ax.axis('off')
     else:
@@ -332,7 +332,7 @@ def _draw_state_machine(ax):
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.axis('off')
-    ax.set_facecolor(COLORS['background'])
+    ax.set_facecolor(THEME['card'])
 
     positions = {
         'holding': (0.50, 0.95),
@@ -431,55 +431,53 @@ def _draw_state_machine(ax):
         ax.add_patch(connection)
 
     hud = FancyBboxPatch(
-        (0.035, 0.012), 0.93, 0.216,
-        boxstyle='round,pad=0.012,rounding_size=0.022',
-        facecolor=to_rgba('#171D2A', 0.99),
-        edgecolor='#9B6FD1', linewidth=1.45, zorder=4,
+        (0.032, 0.016), 0.936, 0.214,
+        boxstyle='round,pad=0.010,rounding_size=0.022',
+        facecolor=to_rgba(THEME['card_alt'], 0.98),
+        edgecolor=THEME['inner_border'], linewidth=1.25, zorder=4,
     )
     ax.add_patch(hud)
     ax.add_patch(FancyBboxPatch(
-        (0.051, 0.126), 0.898, 0.084,
-        boxstyle='round,pad=0.006,rounding_size=0.014',
-        facecolor=to_rgba('#20293A', 0.94), edgecolor='#3B475E',
-        linewidth=0.65, zorder=4.5,
+        (0.050, 0.128), 0.900, 0.084,
+        boxstyle='round,pad=0.005,rounding_size=0.014',
+        facecolor=to_rgba('#0C1220', 0.96), edgecolor=THEME['card_border'],
+        linewidth=0.75, zorder=4.5,
     ))
     ax.add_patch(FancyBboxPatch(
-        (0.051, 0.031), 0.898, 0.078,
-        boxstyle='round,pad=0.006,rounding_size=0.014',
-        facecolor=to_rgba('#20293A', 0.94), edgecolor='#3B475E',
-        linewidth=0.65, zorder=4.5,
+        (0.050, 0.032), 0.900, 0.078,
+        boxstyle='round,pad=0.005,rounding_size=0.014',
+        facecolor=to_rgba('#0C1220', 0.96), edgecolor=THEME['card_border'],
+        linewidth=0.75, zorder=4.5,
     ))
     ax.text(
-        0.071, 0.187, 'NEXT HOLDING-PATH LANDING ROLL',
-        ha='left', va='center', color='#D7DDEA',
-        fontsize=7.7, fontweight='black', family='DejaVu Sans', zorder=5,
+        0.072, 0.170, 'LANDING ROLL',
+        ha='left', va='center', color=THEME['text_soft'],
+        fontsize=8.2, fontweight='bold', zorder=5,
     )
     probability_background = FancyBboxPatch(
-        (HUD_PROBABILITY_X, 0.139), HUD_PROBABILITY_WIDTH, 0.036,
+        (HUD_PROBABILITY_X, 0.152), HUD_PROBABILITY_WIDTH, 0.036,
         boxstyle='round,pad=0.002,rounding_size=0.010',
-        facecolor='#0B0F17', edgecolor='#59677E',
-        linewidth=0.60, alpha=1.0, zorder=5,
+        facecolor=THEME['canvas'], edgecolor=THEME['inner_border'],
+        linewidth=0.70, alpha=1.0, zorder=5,
     )
     probability_fill = FancyBboxPatch(
-        (HUD_PROBABILITY_X, 0.139), 0.002, 0.036,
+        (HUD_PROBABILITY_X, 0.152), 0.002, 0.036,
         boxstyle='round,pad=0.002,rounding_size=0.010',
-        facecolor='#A75DE1', edgecolor='none', zorder=6,
+        facecolor=THEME['violet'], edgecolor='none', zorder=6,
     )
     ax.add_patch(probability_background)
     ax.add_patch(probability_fill)
     probability_text = ax.text(
-        0.932, 0.170, '', ha='right', va='center',
-        color='#F4ECFF', fontsize=13.4, fontweight='black',
-        family='DejaVu Sans', zorder=6,
+        0.930, 0.180, '', ha='right', va='center',
+        color=THEME['text'], fontsize=13.2, fontweight='bold', zorder=6,
     )
     probability_formula = ax.text(
-        0.932, 0.140, '', ha='right', va='center',
-        color='#8F9CB1', fontsize=7.0, family='DejaVu Sans', zorder=6,
+        0.930, 0.145, '', ha='right', va='center',
+        color=THEME['muted'], fontsize=7.0, family='monospace', zorder=6,
     )
     crystal_label = ax.text(
-        0.071, 0.070, 'ACTIVE END CRYSTALS', ha='left', va='center',
-        color='#D7DDEA', fontsize=7.6, fontweight='black',
-        family='DejaVu Sans', zorder=5,
+        0.072, 0.071, 'CRYSTALS  10/10', ha='left', va='center',
+        color=THEME['text_soft'], fontsize=8.1, fontweight='bold', zorder=5,
     )
     crystal_icons = []
     for index in range(10):
@@ -543,14 +541,13 @@ def create_dragon_pathfinding_animation(
     if len(frames) > 448:
         indices = np.linspace(0, len(frames) - 1, 448).round().astype(int)
         frames = [frames[index] for index in indices]
-    figure = plt.figure(figsize=(12.8, 7.2), facecolor=COLORS['background'])
-    grid = figure.add_gridspec(
-        1, 2, width_ratios=[1.62, 1.08],
-        left=0.018, right=0.988, top=0.982, bottom=0.018, wspace=0.005,
-    )
-    arena = figure.add_subplot(grid[0, 0])
-    machine = figure.add_subplot(grid[0, 1])
-    spike_artists = _arena_static(arena)
+    apply_design_system()
+    figure = create_card_figure(figsize=(12.8, 7.2))
+    add_card(figure, (0.018, 0.034, 0.564, 0.932), accent=THEME['violet'])
+    add_card(figure, (0.598, 0.034, 0.384, 0.932), accent=THEME['cyan'])
+    arena = figure.add_axes([0.026, 0.048, 0.548, 0.896])
+    machine = figure.add_axes([0.606, 0.048, 0.368, 0.890])
+    spike_artists = _arena_static(arena, facecolor=THEME['card'])
     (
         state_nodes, crystal_icons, probability_fill, probability_text,
         probability_formula, crystal_label,
@@ -668,7 +665,7 @@ def create_dragon_pathfinding_animation(
         ))
         probability_text.set_text(f'{probability * 100:4.1f}%')
         probability_formula.set_text(f'1 / (3 + {frame.crystals_alive})')
-        crystal_label.set_text(f'CRYSTALS ALIVE  {frame.crystals_alive}/10')
+        crystal_label.set_text(f'CRYSTALS  {frame.crystals_alive}/10')
         alive_indices = (
             set(frame.alive_crystals)
             if frame.alive_crystals is not None
@@ -706,17 +703,27 @@ def _clip_ranges(frames):
 
 
 def create_dragon_detail_clips(output_dir, fps=12, dpi=100):
-    """Create compact zoomed state clips for the README detail section."""
+    """Create compact zoomed state clips in clean headerless Slate Cards."""
+    apply_design_system()
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
+    clip_accents = {
+        'dragon_holding_strafe.gif': THEME['cyan'],
+        'dragon_landing_perch.gif': THEME['violet'],
+        'dragon_takeoff.gif': THEME['amber'],
+    }
     outputs = []
     for name, clip in _clip_ranges(scripted_showcase()).items():
         if len(clip) > 96:
             indices = np.linspace(0, len(clip) - 1, 96).round().astype(int)
             clip = [clip[index] for index in indices]
-        figure, arena = plt.subplots(figsize=(9.6, 5.4), facecolor=COLORS['background'])
-        _arena_static(arena, compact=True, limits=70)
-        figure.subplots_adjust(left=0.02, right=0.98, top=0.94, bottom=0.02)
+        figure = create_card_figure(figsize=(9.6, 5.4))
+        add_card(
+            figure, (0.024, 0.040, 0.952, 0.920),
+            accent=clip_accents.get(name, THEME['violet']),
+        )
+        arena = figure.add_axes([0.040, 0.060, 0.920, 0.875])
+        _arena_static(arena, compact=True, limits=70, facecolor=THEME['card'])
         active_edge = LineCollection(
             [], linewidths=3.8, capstyle='round', joinstyle='round',
             alpha=0.82, zorder=8.4,
@@ -728,15 +735,6 @@ def create_dragon_detail_clips(output_dir, fps=12, dpi=100):
         arena.add_collection(trail)
         active = DragonSpriteArtist(arena, size_blocks=19.0, zorder=13)
         breath_cloud, breath_particles, breath_stream = _create_breath_artists(arena)
-        permanent_titles = {
-            'dragon_holding_strafe.gif': 'HOLDING AND STRAFING',
-            'dragon_landing_perch.gif': 'LANDING, PERCHED DECISIONS, AND CHARGING',
-            'dragon_takeoff.gif': 'TAKEOFF, RETURN, AND EXCEPTIONAL END STATE',
-        }
-        arena.set_title(
-            permanent_titles[name], color=COLORS['text'], fontsize=13.5,
-            fontweight='black', pad=7,
-        )
         history = []
         breath_linger = {}
 

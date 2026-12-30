@@ -19,8 +19,6 @@ raw JAR extractions, assets, tooling environments, or all mapped sources.
 
 *One seed goes in. Terrain, villages, strongholds, and one surprisingly opinionated dragon come out.*
 
-![Ender Dragon pathfinding across the central End island](Plots/dragon_pathfinding_hero.gif)
-
 ## From one seed to a world
 
 Minecraft worlds feel improvised. They are not. A world seed enters a chain of deterministic systems: Java's pseudorandom generator advances, noise fields give nearby coordinates related values, biome rules interpret those fields, and placement algorithms decide where a structure is allowed to try spawning. The same world seed produces the same decisions because the order of those operations is part of the algorithm.
@@ -45,7 +43,9 @@ The state space is finite, the update is exact, and calls must occur in the corr
 
 ![The Java Random state and the high bits returned to a caller](Plots/lcg_bit_extraction.png)
 
-The left side follows 64 exact state updates. The raster on the right separates the 48 bits Minecraft keeps internally from the high bits returned by calls such as `next_bits(16)`. This distinction is easy to miss and essential when reproducing seed-dependent behavior.
+![Java 48-bit LCG state and bit raster legend](Plots/legend_lcg_bits.svg)
+
+The left card follows 64 exact state updates $X_n/2^{48}$. The right card shows the 48-bit internal state for calls 1 to 24, separating the 16 cyan-tinted high bits returned by calls such as `next_bits(16)` from the 32 low bits retained inside the generator. This distinction is easy to miss and essential when reproducing seed-dependent behavior.
 
 <details>
 <summary>See the matching Python update</summary>
@@ -82,6 +82,10 @@ Here, $\eta$ is a smooth noise field. Each octave increases the frequency by $f$
 ![How several noise scales combine](Plots/noise_composition_flow.svg)
 
 ![Weighted noise octaves and their combined field](Plots/brownian_noise_composition.png)
+
+![Brownian noise octaves and field scale legend](Plots/legend_brownian_noise.svg)
+
+Across the two rows, the first four cards show octaves 0 through 3 (frequencies $1\times$, $2\times$, $4\times$, and $8\times$, each normalized to $[-1, 1]$ so fine structure stays legible), the bottom-middle card shows their weighted sum with its $z=0$ slice marked, and the bottom-right card plots all four weighted octaves and their sum at true amplitude along $z=0$. Each card's top accent bar matches its curve in the 1D slice.
 
 The Brownian figure is an explanation of the idea, not a substitute for Minecraft's generator. [`Code/core/vanilla_noise.py`](Code/core/vanilla_noise.py), [`Code/core/vanilla_biomes.py`](Code/core/vanilla_biomes.py), and [`Code/core/vanilla_terrain.py`](Code/core/vanilla_terrain.py) carry the version-specific work: Java-compatible initialization, octave Perlin and Double Perlin sampling, the Overworld biome-layer graph, Nether multi-noise selection, and the three-dimensional density calculations used for base height.
 
@@ -183,7 +187,9 @@ The ring index $i$ moves the baseline outward, while the random term moves an in
 
 ![The eight stronghold rings and a first-ring biome search](Plots/stronghold_rings.png)
 
-Panel (a) shows all 128 seeded ring candidates over hillshaded seed-42 biomes. Panel (b) zooms into the first ring (1,408 to 2,688 blocks), pairing each preliminary candidate and its dashed 112-block biome-search circle with the relocated Java 1.16.1 stronghold positions (cyan diamonds). Because `locateBiome()` consumes draws from the same `Random` stream in Java 1.16.1, Stronghold #1 snaps inside its 112-block neighborhood while Strongholds #2 and #3 also reflect that shared-RNG shift.
+![Stronghold rings and biome search legend](Plots/legend_strongholds.svg)
+
+The left card shows all 128 seeded ring candidates over hillshaded seed-42 biomes. The top-right card zooms into the first ring (1,408 to 2,688 blocks), pairing each preliminary candidate (1 to 3) and its dashed 112-block biome-search circle with the relocated Java 1.16.1 stronghold positions (cyan diamonds). Because `locateBiome()` consumes draws from the same `Random` stream in Java 1.16.1, Stronghold #1 snaps inside its 112-block neighborhood while Strongholds #2 and #3 also reflect that shared-RNG shift. The bottom-right card plots the eight ring populations and their radial bands in thousands of blocks.
 
 ## The End at three scales
 
@@ -205,7 +211,9 @@ When that signed value wraps below zero, the relevant square-root path becomes i
 
 ![The End island, outer-island band, and distant overflow pattern](Plots/end_dimension_overview.png)
 
-Panel (a) samples the overflow predicate near world-border scale. The thin bands alias against the image grid and form a lattice-like moire pattern; the apparent circles are sampling artifacts, not additional End origins. Panel (b) returns to the central fight geometry. Panel (c) shows the first outer-island source band as separate sites rather than a continuous ring of End stone.
+![End dimension overview legend](Plots/legend_end_overview.svg)
+
+The left card samples the overflow predicate near world-border scale (-30M to 30M blocks). The thin bands alias against the image grid and form a lattice-like moire pattern; the apparent circles are sampling artifacts, not additional End origins. The top-right card returns to the central fight geometry (ten obsidian spikes at radius 42, active exit fountain, and twenty numbered gateways at radius 96). The bottom-right card shows the first outer-island source band beyond the 1,024-block void gulf as separate sites rather than a continuous ring of End stone.
 
 ### Where End cities can exist
 
@@ -444,3 +452,5 @@ corpus plus the narrow, labelled Java 1.21 exception described above. A client
 JAR can still be selected as an optional override, but it is not required.
 
 </details>
+
+![Ender Dragon pathfinding across the central End island](Plots/dragon_pathfinding_hero.gif)

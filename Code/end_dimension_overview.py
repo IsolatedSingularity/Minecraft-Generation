@@ -1,4 +1,12 @@
-"""Three-panel Java 1.16.1 End dimension structure visualization."""
+"""Three-card Java 1.16.1 End dimension overview (Slate Card design).
+
+Follows the Visual Minimalism & Zero-Text-Bloat Rule (zero baked-in titles,
+panel badges, or explanatory labels; paired with ``Plots/legend_end_overview.svg``
+and prose in README.md):
+  - Left card        : World-border signed 32-bit overflow lattice (-30M..+30M).
+  - Top-right card   : Central fight geometry (10 spikes, exit fountain, 20 gateways).
+  - Bottom-right card: First outer-island seed ring beyond the 1,024-block gulf.
+"""
 
 from pathlib import Path
 
@@ -7,6 +15,13 @@ from matplotlib.colors import ListedColormap
 from matplotlib.patches import Circle
 import numpy as np
 
+from core.design_system import (
+    THEME,
+    add_card,
+    apply_design_system,
+    create_card_figure,
+    style_map_axis,
+)
 from core.end_generation import (
     end_overflow_generation_mask,
     gateway_positions,
@@ -18,18 +33,9 @@ from core.end_visuals import (
     draw_end_fountain,
     draw_end_spikes,
 )
-from core.style import COLORS, apply_style, style_axis
 
 
-apply_style()
-
-
-def _panel_label(ax, label):
-    ax.text(
-        0.018, 0.975, label, transform=ax.transAxes,
-        ha='left', va='top', color=COLORS['text'],
-        fontsize=11, fontweight='bold', zorder=20,
-    )
+apply_design_system()
 
 
 def _draw_million_scale_overflow(ax):
@@ -39,10 +45,7 @@ def _draw_million_scale_overflow(ax):
     coordinates = np.linspace(-limit, limit, resolution)
     x, z = np.meshgrid(coordinates, coordinates)
     generated = end_overflow_generation_mask(x, z)
-    colormap = ListedColormap([
-        '#05070C',
-        '#BFC18A',
-    ])
+    colormap = ListedColormap(['#06080F', '#D6D7A8'])
     ax.imshow(
         generated.astype(float),
         extent=(-limit, limit, -limit, limit),
@@ -50,27 +53,26 @@ def _draw_million_scale_overflow(ax):
         vmin=0.0, vmax=1.0, zorder=1,
     )
     ticks = [-30_000_000, -15_000_000, 0, 15_000_000, 30_000_000]
-    labels = [f'{value / 1_000_000:.0f}M' for value in ticks]
+    labels = ['-30M', '-15M', '0', '15M', '30M']
     ax.set_xticks(ticks, labels)
     ax.set_yticks(ticks, labels)
     ax.set_xlim(-limit, limit)
     ax.set_ylim(-limit, limit)
-    ax.set_xlabel('X (blocks)')
-    ax.set_ylabel('Z (blocks)')
-    ax.set_title('World-border sample: apparent overflow lattice', fontsize=11, pad=8)
-    style_axis(ax, equal=True, grid=False)
-    _panel_label(ax, '(a)')
+    ax.set_aspect('equal')
+    ax.set_xlabel('Block X', fontsize=8.8, labelpad=4)
+    ax.set_ylabel('Block Z', fontsize=8.8, labelpad=4)
+    style_map_axis(ax, show_ticks=True, tick_size=8.0)
 
 
 def _draw_central_geometry(ax, seed):
-    draw_central_island(ax, seed=seed, extent=112, alpha=0.62, zorder=0)
+    draw_central_island(ax, seed=seed, extent=112, alpha=0.66, zorder=0)
     ax.add_patch(Circle(
-        (0, 0), 42, fill=False, edgecolor=COLORS['muted'],
+        (0, 0), 42, fill=False, edgecolor=THEME['muted'],
         linewidth=0.85, linestyle=':', alpha=0.78,
     ))
     ax.add_patch(Circle(
-        (0, 0), 96, fill=False, edgecolor=COLORS['cyan'],
-        linewidth=0.95, linestyle='--', alpha=0.72,
+        (0, 0), 96, fill=False, edgecolor=THEME['cyan'],
+        linewidth=0.95, linestyle='--', alpha=0.74,
     ))
     draw_end_spikes(
         ax, seed=seed, crystals_alive=10,
@@ -79,36 +81,36 @@ def _draw_central_geometry(ax, seed):
     )
     draw_end_fountain(ax, active=True, zorder=8)
     ax.add_patch(Circle(
-        (0, 0), 8.0, fill=False, edgecolor=COLORS['gold'],
+        (0, 0), 8.0, fill=False, edgecolor=THEME['amber'],
         linewidth=1.35, alpha=0.95, zorder=10,
     ))
     ax.add_patch(Circle(
-        (0, 0), 5.6, facecolor=COLORS['portal'], edgecolor='none',
-        alpha=0.12, zorder=7,
+        (0, 0), 5.6, facecolor=THEME['portal'], edgecolor='none',
+        alpha=0.14, zorder=7,
     ))
 
     gateways = gateway_positions()
     ax.scatter(
         [item['x'] for item in gateways],
         [item['z'] for item in gateways],
-        s=24, c=COLORS['cyan'], marker='s',
-        edgecolors=COLORS['text'], linewidths=0.35, zorder=7,
+        s=26, c=THEME['cyan'], marker='s',
+        edgecolors=THEME['text'], linewidths=0.40, zorder=7,
     )
     for item in gateways[::2]:
         ax.text(
-            item['x'] * 1.08, item['z'] * 1.08, str(item['index']),
-            color=COLORS['muted'], fontsize=5.7,
+            item['x'] * 1.11, item['z'] * 1.11, str(item['index']),
+            color=THEME['muted'], fontsize=6.4,
             ha='center', va='center',
         )
-    ax.set_xlim(-116, 116)
-    ax.set_ylim(-116, 116)
+    ax.set_xlim(-122, 122)
+    ax.set_ylim(-122, 122)
+    ax.set_aspect('equal')
     ax.set_xticks([-96, -42, 0, 42, 96])
     ax.set_yticks([-96, -42, 0, 42, 96])
-    ax.set_xlabel('X (blocks)')
-    ax.set_ylabel('Z (blocks)')
-    ax.set_title('Central fight geometry', fontsize=11, pad=8)
-    style_axis(ax, equal=True, grid=True)
-    _panel_label(ax, '(b)')
+    ax.set_xlabel('Block X', fontsize=8.0, labelpad=2)
+    ax.set_ylabel('Block Z', fontsize=8.0, labelpad=2)
+    ax.grid(color=THEME['grid'], alpha=0.42, linewidth=0.6)
+    style_map_axis(ax, show_ticks=True, tick_size=7.4)
 
 
 def _draw_local_outer_islands(ax, seed):
@@ -120,58 +122,52 @@ def _draw_local_outer_islands(ax, seed):
     strength = 22.0 - sites['falloff'][first_ring]
     ax.scatter(
         sites['block_x'][first_ring], sites['block_z'][first_ring],
-        s=2.5 + 1.15 * strength,
+        s=2.6 + 1.15 * strength,
         c=strength, cmap=ISLAND_CMAP, vmin=1.0, vmax=13.0,
-        marker='o', linewidths=0, alpha=0.78, zorder=2,
+        marker='o', linewidths=0, alpha=0.80, zorder=2,
     )
     ax.add_patch(Circle(
-        (0, 0), 1_024, fill=False, edgecolor=COLORS['end_stone'],
-        linewidth=1.05, linestyle='--', alpha=0.88, zorder=5,
+        (0, 0), 1_024, fill=False, edgecolor=THEME['end_stone'],
+        linewidth=1.15, linestyle='--', alpha=0.88, zorder=5,
     ))
     draw_central_island(
         ax, seed=seed, extent=180, resolution=121,
         alpha=0.98, zorder=7,
     )
     ax.add_patch(Circle(
-        (0, 0), 185, fill=False, edgecolor=COLORS['end_stone'],
+        (0, 0), 185, fill=False, edgecolor=THEME['end_stone'],
         linewidth=0.85, alpha=0.72, zorder=8,
     ))
     ax.scatter(
-        [0], [0], s=28, marker='D', c=COLORS['portal'],
-        edgecolors=COLORS['text'], linewidths=0.55, zorder=9,
-    )
-    ax.text(
-        0, -300, 'central island', color=COLORS['muted'],
-        fontsize=6.8, ha='center', va='top', zorder=9,
+        [0], [0], s=32, marker='D', c=THEME['portal'],
+        edgecolors=THEME['text'], linewidths=0.60, zorder=9,
     )
     ax.set_xlim(-limit, limit)
     ax.set_ylim(-limit, limit)
+    ax.set_aspect('equal')
     ax.set_xticks([-3_000, 0, 3_000], ['-3k', '0', '3k'])
     ax.set_yticks([-3_000, 0, 3_000], ['-3k', '0', '3k'])
-    ax.set_xlabel('X (blocks)')
-    ax.set_ylabel('Z (blocks)')
-    ax.set_title('First outer-island seed ring', fontsize=11, pad=8)
-    style_axis(ax, equal=True, grid=False)
-    _panel_label(ax, '(c)')
+    ax.set_xlabel('Block X', fontsize=8.0, labelpad=2)
+    ax.set_ylabel('Block Z', fontsize=8.0, labelpad=2)
+    style_map_axis(ax, show_ticks=True, tick_size=7.4)
+    ax.set_facecolor('#06080F')
 
 
-def create_end_dimension_overview(save_path, dpi=220, seed=42):
-    figure = plt.figure(figsize=(15.5, 10.0), facecolor=COLORS['background'])
-    grid = figure.add_gridspec(
-        2, 2, width_ratios=[1.65, 1.0], height_ratios=[1.0, 0.92],
-        left=0.055, right=0.98, top=0.97, bottom=0.07,
-        wspace=0.16, hspace=0.18,
-    )
-    overflow = figure.add_subplot(grid[:, 0])
-    geometry = figure.add_subplot(grid[0, 1])
-    local_islands = figure.add_subplot(grid[1, 1])
+def create_end_dimension_overview(save_path, dpi=200, seed=42):
+    figure = create_card_figure(figsize=(14.4, 8.6))
+    add_card(figure, (0.020, 0.036, 0.562, 0.928), accent=THEME['end_stone'])
+    add_card(figure, (0.600, 0.514, 0.380, 0.450), accent=THEME['cyan'])
+    add_card(figure, (0.600, 0.036, 0.380, 0.450), accent=THEME['teal'])
+
+    overflow = figure.add_axes([0.074, 0.104, 0.488, 0.818])
+    geometry = figure.add_axes([0.654, 0.576, 0.302, 0.354])
+    local_islands = figure.add_axes([0.654, 0.098, 0.302, 0.354])
+
     _draw_million_scale_overflow(overflow)
     _draw_central_geometry(geometry, seed)
     _draw_local_outer_islands(local_islands, seed)
-    figure.savefig(
-        save_path, dpi=dpi, facecolor=COLORS['background'],
-        edgecolor='none', bbox_inches='tight',
-    )
+
+    figure.savefig(save_path, dpi=dpi, facecolor=THEME['canvas'])
     plt.close(figure)
     return str(save_path)
 

@@ -70,9 +70,13 @@ def _target_specs(plots, seed=None):
                 'noise_composition_flow.svg',
                 'structure_candidate_flow.svg',
                 'dragon_navigation_flow.svg',
+                'legend_lcg_bits.svg',
+                'legend_brownian_noise.svg',
                 'legend_spawn_statuses.svg',
                 'legend_overworld_structures.svg',
                 'legend_nether_structures.svg',
+                'legend_strongholds.svg',
+                'legend_end_overview.svg',
                 'legend_end_structures.svg',
             ],
             'sources': [
@@ -91,6 +95,7 @@ def _target_specs(plots, seed=None):
                 'Code/end_dimension_overview.py',
                 'Code/core/end_generation.py',
                 'Code/core/end_visuals.py',
+                'Code/core/design_system.py',
             ],
             'render': lambda: create_end_dimension_overview(
                 plots / 'end_dimension_overview.png', seed=default_seed,
@@ -101,7 +106,11 @@ def _target_specs(plots, seed=None):
             'label': 'LCG bit extraction',
             'seed': default_seed,
             'outputs': ['lcg_bit_extraction.png'],
-            'sources': ['Code/mathematical_foundations.py', 'Code/core/lcg.py'],
+            'sources': [
+                'Code/mathematical_foundations.py',
+                'Code/core/lcg.py',
+                'Code/core/design_system.py',
+            ],
             'render': lambda: create_lcg_bit_figure(
                 plots / 'lcg_bit_extraction.png', seed=default_seed,
             ),
@@ -114,6 +123,7 @@ def _target_specs(plots, seed=None):
             'sources': [
                 'Code/mathematical_foundations.py',
                 'Code/core/end_generation.py',
+                'Code/core/design_system.py',
             ],
             'render': lambda: create_brownian_composition_figure(
                 plots / 'brownian_noise_composition.png', seed=default_seed,
@@ -128,6 +138,7 @@ def _target_specs(plots, seed=None):
                 'Code/stronghold_distribution.py',
                 'Code/core/strongholds.py',
                 'Code/core/minecraft_visuals.py',
+                'Code/core/design_system.py',
             ],
             'render': lambda: create_stronghold_distribution(
                 plots / 'stronghold_rings.png', seed=default_seed,
@@ -157,6 +168,7 @@ def _target_specs(plots, seed=None):
                 'Code/dragon_pathfinding.py',
                 'Code/core/dragon.py',
                 'Code/core/end_visuals.py',
+                'Code/core/design_system.py',
             ],
             'render': lambda: create_dragon_pathfinding_animation(
                 plots / 'dragon_pathfinding_hero.gif',
@@ -175,6 +187,7 @@ def _target_specs(plots, seed=None):
                 'Code/dragon_pathfinding.py',
                 'Code/core/dragon.py',
                 'Code/core/end_visuals.py',
+                'Code/core/design_system.py',
             ],
             'render': lambda: create_dragon_detail_clips(plots),
         },

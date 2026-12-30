@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="56" viewBox="0 0 880 56" role="img" aria-label="End dimension overview legend">
+  <rect x="0.75" y="0.75" width="878.5" height="54.5" rx="12" fill="#0F1624" stroke="#1E293B" stroke-width="1.3"/>
+  <rect x="18" y="0.75" width="64" height="3.0" rx="1.5" fill="#D6D7A8"/>
+  <rect x="24" y="24.0" width="16" height="14" rx="3" fill="#D6D7A8" stroke="#475569" stroke-width="0.9"/>  <text x="48" y="35.2" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.0" font-weight="600">End stone</text>
+  <rect x="164" y="24.0" width="16" height="14" rx="3" fill="#06080F" stroke="#475569" stroke-width="1.0"/>  <text x="188" y="35.2" fill="#CBD5E1" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.0" font-weight="600">Void</text>
+  <circle cx="286" cy="31.0" r="6.8" fill="#2A1E3B" stroke="#A78BFA" stroke-width="1.2"/>  <circle cx="286" cy="31.0" r="2.4" fill="#F4ECFF"/>  <text x="302" y="35.2" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.0" font-weight="600">Obsidian spike</text>
+  <rect x="453.3" y="26.3" width="9.5" height="9.5" rx="1.4" fill="#38BDF8" stroke="#F1F5F9" stroke-width="1.3"/>
+  <text x="473" y="35.2" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.0" font-weight="600">Gateway</text>
+  <line x1="578" y1="31.0" x2="608" y2="31.0" stroke="#D6D7A8" stroke-width="1.8" stroke-dasharray="5 3"/>  <text x="616" y="35.2" fill="#CBD5E1" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.0" font-weight="600">1,024m gulf</text>
+  <polygon points="754.0,24.6 760.4,31.0 754.0,37.4 747.6,31.0" fill="#2DD4BF" stroke="#F1F5F9" stroke-width="1.3"/>
+  <text x="769" y="35.2" fill="#F1F5F9" font-family="Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.0" font-weight="600">Origin (0, 0)</text>
+</svg>

@@ -32,9 +32,13 @@ SVG_ASSETS = (
     'noise_composition_flow.svg',
     'dragon_navigation_flow.svg',
     'structure_candidate_flow.svg',
+    'legend_lcg_bits.svg',
+    'legend_brownian_noise.svg',
     'legend_spawn_statuses.svg',
     'legend_overworld_structures.svg',
     'legend_nether_structures.svg',
+    'legend_strongholds.svg',
+    'legend_end_overview.svg',
     'legend_end_structures.svg',
 )
 
@@ -138,7 +142,11 @@ class AssetIntegrityTests(unittest.TestCase):
             if p.is_file() and p.suffix.lower() in {'.png', '.gif', '.svg'}
         )
         self.assertEqual(plot_media, sorted(README_ASSETS))
-        self.assertTrue(root_text.rstrip().endswith('</details>'))
+        intro_section = root_text.split('## From one seed to a world', 1)[0]
+        self.assertNotIn('Plots/dragon_pathfinding_hero.gif', intro_section)
+        self.assertTrue(
+            root_text.rstrip().endswith('Plots/dragon_pathfinding_hero.gif)')
+        )
 
     def test_svg_diagrams_and_legends_are_valid_xml_at_native_width(self):
         forbidden_legend_phrases = (
@@ -177,12 +185,17 @@ class AssetIntegrityTests(unittest.TestCase):
         manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
         self.assertEqual(manifest['minecraft_version'], 'Java 1.16.1')
         for target in (
-            'readme_diagrams', 'seed_loading', 'seed_loading_nether',
+            'readme_diagrams', 'lcg_bit_extraction',
+            'brownian_noise_composition', 'stronghold_rings',
+            'end_dimension_overview', 'seed_loading', 'seed_loading_nether',
             'seed_loading_end', 'structure_placement',
             'multi_structure_generation', 'end_structure_placement',
-            'dragon_ensemble',
+            'dragon_hero', 'dragon_clips', 'dragon_ensemble',
         ):
             self.assertIn(target, manifest['targets'], target)
+            self.assertEqual(
+                manifest['targets'][target]['status'], 'current', target,
+            )
 
     def test_active_readmes_exclude_redstone_content(self):
         for relative in ('README.md', 'Code/README.md', 'Plots/README.md'):

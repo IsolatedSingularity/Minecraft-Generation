@@ -48,7 +48,7 @@ Running `python Code/render_all.py` from the repository root or `cd Code && pyth
 
 | Script | Output(s) in `Plots/` | Summary |
 |---|---|---|
-| `readme_diagrams.py` | 4 flow SVGs + 4 legend SVGs | GitHub-native 880px vector architecture diagrams and legend strips |
+| `readme_diagrams.py` | 4 flow SVGs + 8 legend SVGs | GitHub-native 880px vector architecture diagrams and legend strips |
 | `mathematical_foundations.py` | `lcg_bit_extraction.png`, `brownian_noise_composition.png` | 48-bit LCG state extraction and weighted fractal Brownian octave composition |
 | `seed_loading.py` | `seed_loading.gif`, `seed_loading_nether.gif`, `seed_loading_end.gif` | Overworld, Nether, and End 21x21 chunk preparation beside 45x45 async dependency halos |
 | `structure_placement.py` | `structure_placement.gif` | Two-card Overworld regional structure placement and live region anatomy |

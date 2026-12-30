@@ -262,10 +262,175 @@ def build_end_legend():
     return '\n'.join(lines) + '\n'
 
 
+def build_lcg_legend():
+    w, h = 880, 56
+    lines = _svg_card_shell(w, h, 'Java 48-bit LCG state and bit raster legend', '#38BDF8')
+    y = 31.0
+    # 1. State update (cyan line + amber dot)
+    lines.append(
+        f'  <line x1="26" y1="{y:.1f}" x2="52" y2="{y:.1f}" stroke="#38BDF8" stroke-width="2.0"/>'
+        f'  <circle cx="39" cy="{y:.1f}" r="4.6" fill="#FBBF24" stroke="#090C14" stroke-width="1.2"/>'
+        f'  <text x="61" y="{y + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="12.0" font-weight="600">State update</text>'
+    )
+    # 2. Bit 0
+    lines.append(
+        f'  <rect x="206" y="{y - 7:.1f}" width="16" height="14" rx="3" fill="#151E2E" stroke="#334155" stroke-width="1.0"/>'
+        f'  <text x="230" y="{y + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="12.0" font-weight="600">Bit 0</text>'
+    )
+    # 3. Bit 1
+    lines.append(
+        f'  <rect x="326" y="{y - 7:.1f}" width="16" height="14" rx="3" fill="#C084FC" stroke="#334155" stroke-width="1.0"/>'
+        f'  <text x="350" y="{y + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="12.0" font-weight="600">Bit 1</text>'
+    )
+    # 4. High 16 bits (returned)
+    lines.append(
+        f'  <rect x="454" y="{y - 7:.1f}" width="20" height="14" rx="3" fill="#38BDF8" fill-opacity="0.22" stroke="#38BDF8" stroke-width="1.3"/>'
+        f'  <line x1="474" y1="{y - 8:.1f}" x2="474" y2="{y + 8:.1f}" stroke="#38BDF8" stroke-width="2.0"/>'
+        f'  <text x="484" y="{y + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="12.0" font-weight="600">Returned (47..32)</text>'
+    )
+    # 5. Low 32 bits (internal)
+    lines.append(
+        f'  <rect x="668" y="{y - 7:.1f}" width="20" height="14" rx="3" fill="#151E2E" stroke="#475569" stroke-width="1.1"/>'
+        f'  <text x="698" y="{y + 4.2:.1f}" fill="{MUTED}" font-family="{SANS}" font-size="12.0" font-weight="600">Internal (31..0)</text>'
+    )
+    lines.append('</svg>')
+    return '\n'.join(lines) + '\n'
+
+
+def build_brownian_legend():
+    w, h = 880, 92
+    lines = _svg_card_shell(w, h, 'Brownian noise octaves and field scale legend', '#38BDF8')
+    series = [
+        ('#38BDF8', 2.4, 'Octave 0 (1x)'),
+        ('#FBBF24', 2.4, 'Octave 1 (1/2)'),
+        ('#FB7185', 2.4, 'Octave 2 (1/4)'),
+        ('#A78BFA', 2.4, 'Octave 3 (1/8)'),
+        ('#F1F5F9', 3.4, 'Weighted sum'),
+    ]
+    col_w = (w - 44) / 5.0
+    for i, (color, sw, label) in enumerate(series):
+        x = 24 + i * col_w
+        y = 28.0
+        lines.append(
+            f'  <line x1="{x:.1f}" y1="{y:.1f}" x2="{x + 22:.1f}" y2="{y:.1f}" '
+            f'stroke="{color}" stroke-width="{sw:.1f}" stroke-linecap="round"/>'
+        )
+        lines.append(
+            f'  <text x="{x + 30:.1f}" y="{y + 4.2:.1f}" fill="{TEXT}" '
+            f'font-family="{SANS}" font-size="12.0" font-weight="600">{escape(label)}</text>'
+        )
+
+    lines.append(f'  <line x1="22" y1="48" x2="{w - 22}" y2="48" stroke="{DIVIDER}" stroke-width="1"/>')
+    lines.append(
+        '  <defs><linearGradient id="coolwarmGrad" x1="0%" y1="0%" x2="100%" y2="0%">'
+        '<stop offset="0%" stop-color="#3B4CC0"/>'
+        '<stop offset="25%" stop-color="#7B9FF9"/>'
+        '<stop offset="50%" stop-color="#DDDDDD"/>'
+        '<stop offset="75%" stop-color="#F18D6F"/>'
+        '<stop offset="100%" stop-color="#B40426"/>'
+        '</linearGradient></defs>'
+    )
+    lines.append(
+        f'  <text x="150" y="73.5" text-anchor="end" fill="{MUTED}" font-family="{SANS}" font-size="11.6">Normalized field</text>'
+        f'  <text x="206" y="73.5" text-anchor="end" fill="{MUTED}" font-family="{MONO}" font-size="10.6">-1.0</text>'
+        '  <rect x="216" y="63" width="380" height="13" rx="3.5" fill="url(#coolwarmGrad)" stroke="#334155" stroke-width="0.9"/>'
+        f'  <text x="606" y="73.5" fill="{MUTED}" font-family="{MONO}" font-size="10.6">+1.0</text>'
+        f'  <line x1="704" y1="69.5" x2="734" y2="69.5" stroke="#F8FAFC" stroke-width="1.5" stroke-dasharray="3 3"/>'
+        f'  <text x="742" y="73.5" fill="{MUTED}" font-family="{SANS}" font-size="11.5">z = 0 slice</text>'
+    )
+    lines.append('</svg>')
+    return '\n'.join(lines) + '\n'
+
+
+def build_strongholds_legend():
+    w, h = 880, 96
+    lines = _svg_card_shell(w, h, 'Stronghold rings and biome search legend', '#FB7185')
+    # Row 1: markers
+    y1 = 28.0
+    lines.append(_marker_svg('o', 34, y1, '#FB7185', r=6.0, stroke='#F1F5F9'))
+    lines.append(f'  <text x="49" y="{y1 + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="12.0" font-weight="600">Ring candidate</text>')
+
+    lines.append(
+        f'  <circle cx="238" cy="{y1:.1f}" r="6.8" fill="none" stroke="#FBBF24" stroke-width="1.7" stroke-dasharray="3.5 2.5"/>'
+        f'  <text x="254" y="{y1 + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="12.0" font-weight="600">112m biome search</text>'
+    )
+
+    lines.append(_marker_svg('D', 466, y1, '#38BDF8', r=6.0, stroke='#090C14'))
+    lines.append(f'  <text x="481" y="{y1 + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="12.0" font-weight="600">Relocated stronghold</text>')
+
+    lines.append(_marker_svg('*', 706, y1, '#F1F5F9', r=6.6, stroke='#FBBF24'))
+    lines.append(f'  <text x="722" y="{y1 + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="12.0" font-weight="600">World origin</text>')
+
+    lines.append(f'  <line x1="22" y1="49" x2="{w - 22}" y2="49" stroke="{DIVIDER}" stroke-width="1"/>')
+    rings = [
+        ('#FB7185', 'R1 (3)'),
+        ('#F59E72', 'R2 (6)'),
+        ('#F6C85F', 'R3 (10)'),
+        ('#A5D66A', 'R4 (15)'),
+        ('#43D9C2', 'R5 (21)'),
+        ('#65C7F7', 'R6 (28)'),
+        ('#A78BFA', 'R7 (36)'),
+        ('#E879F9', 'R8 (9)'),
+    ]
+    col_w = (w - 44) / 8.0
+    for i, (color, label) in enumerate(rings):
+        x = 24 + i * col_w
+        y = 71.0
+        lines.append(
+            f'  <rect x="{x:.1f}" y="{y - 6.5:.1f}" width="14" height="13" rx="3" '
+            f'fill="{color}" stroke="#090C14" stroke-width="0.9"/>'
+        )
+        lines.append(
+            f'  <text x="{x + 20:.1f}" y="{y + 4.0:.1f}" fill="{MUTED}" '
+            f'font-family="{SANS}" font-size="11.4" font-weight="600">{label}</text>'
+        )
+    lines.append('</svg>')
+    return '\n'.join(lines) + '\n'
+
+
+def build_end_overview_legend():
+    w, h = 880, 56
+    lines = _svg_card_shell(w, h, 'End dimension overview legend', '#D6D7A8')
+    y = 31.0
+    # 1. End stone
+    lines.append(
+        f'  <rect x="24" y="{y - 7:.1f}" width="16" height="14" rx="3" fill="#D6D7A8" stroke="#475569" stroke-width="0.9"/>'
+        f'  <text x="48" y="{y + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="12.0" font-weight="600">End stone</text>'
+    )
+    # 2. Void
+    lines.append(
+        f'  <rect x="164" y="{y - 7:.1f}" width="16" height="14" rx="3" fill="#06080F" stroke="#475569" stroke-width="1.0"/>'
+        f'  <text x="188" y="{y + 4.2:.1f}" fill="{MUTED}" font-family="{SANS}" font-size="12.0" font-weight="600">Void</text>'
+    )
+    # 3. Obsidian spike
+    lines.append(
+        f'  <circle cx="286" cy="{y:.1f}" r="6.8" fill="#2A1E3B" stroke="#A78BFA" stroke-width="1.2"/>'
+        f'  <circle cx="286" cy="{y:.1f}" r="2.4" fill="#F4ECFF"/>'
+        f'  <text x="302" y="{y + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="12.0" font-weight="600">Obsidian spike</text>'
+    )
+    # 4. Exit gateway
+    lines.append(_marker_svg('s', 458, y, '#38BDF8', r=5.4, stroke='#F1F5F9'))
+    lines.append(f'  <text x="473" y="{y + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="12.0" font-weight="600">Gateway</text>')
+    # 5. 1,024m void gulf
+    lines.append(
+        f'  <line x1="578" y1="{y:.1f}" x2="608" y2="{y:.1f}" stroke="#D6D7A8" stroke-width="1.8" stroke-dasharray="5 3"/>'
+        f'  <text x="616" y="{y + 4.2:.1f}" fill="{MUTED}" font-family="{SANS}" font-size="12.0" font-weight="600">1,024m gulf</text>'
+    )
+    # 6. Origin
+    lines.append(_marker_svg('D', 754, y, '#2DD4BF', r=5.8, stroke='#F1F5F9'))
+    lines.append(f'  <text x="769" y="{y + 4.2:.1f}" fill="{TEXT}" font-family="{SANS}" font-size="12.0" font-weight="600">Origin (0, 0)</text>')
+    lines.append('</svg>')
+    return '\n'.join(lines) + '\n'
+
+
 LEGEND_BUILDERS = {
+    'legend_lcg_bits.svg': build_lcg_legend,
+    'legend_brownian_noise.svg': build_brownian_legend,
     'legend_spawn_statuses.svg': build_spawn_status_legend,
     'legend_overworld_structures.svg': build_overworld_legend,
     'legend_nether_structures.svg': build_nether_legend,
+    'legend_strongholds.svg': build_strongholds_legend,
+    'legend_end_overview.svg': build_end_overview_legend,
     'legend_end_structures.svg': build_end_legend,
 }
 

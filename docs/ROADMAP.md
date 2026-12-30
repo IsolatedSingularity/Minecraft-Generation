@@ -81,20 +81,20 @@ This roadmap tracks the phased cleanup, accuracy hardening, visual design-system
 
 ---
 
-## Phase 3: Design-System Overhaul for Remaining Static Figures & Hero Consistency
+## Phase 3: Design-System Overhaul for Remaining Static Figures & Hero Consistency (Complete)
 
 **Goals:**
-1. Restyle all remaining older-styled static figures onto the unified **Slate Card & Gabarito Design System** (eliminating pitch-black backgrounds, generic `DejaVu Sans`, and prototype Matplotlib chrome):
-   - **Java's 48-Bit Clockwork** (`Plots/lcg_bit_extraction.png`)
-   - **Brownian Noise Composition** (`Plots/brownian_noise_composition.png`)
-   - **Stronghold Candidate Rings** (`Plots/stronghold_rings.png`) + separate vector SVG legend strip if helpful
-   - **End Dimension Overview** (`Plots/end_dimension_overview.png`)
-2. Optional light typographic/card consistency pass on `dragon_pathfinding_hero.gif` and its 3 detail clips (`dragon_holding_strafe.gif`, `dragon_landing_perch.gif`, `dragon_takeoff.gif`) so the entire README shares one cohesive typographic voice.
+1. Restyled all remaining older-styled static figures onto the unified **Slate Card & Gabarito Design System** (eliminating pitch-black backgrounds, generic `DejaVu Sans`, baked-in prose titles/footers, and internal legends) paired with standalone `880px` vector SVG legend strips:
+   - **Java's 48-Bit Clockwork** (`Plots/lcg_bit_extraction.png` + `Plots/legend_lcg_bits.svg`)
+   - **Brownian Noise Composition** (`Plots/brownian_noise_composition.png` + `Plots/legend_brownian_noise.svg`)
+   - **Stronghold Candidate Rings** (`Plots/stronghold_rings.png` + `Plots/legend_strongholds.svg`)
+   - **End Dimension Overview** (`Plots/end_dimension_overview.png` + `Plots/legend_end_overview.svg`)
+2. Completed the Slate Card & Gabarito consistency pass on `Plots/dragon_pathfinding_hero.gif` (two-card arena + state machine + aligned Gabarito HUD) and its 3 detail clips (`dragon_holding_strafe.gif`, `dragon_landing_perch.gif`, `dragon_takeoff.gif`, removing redundant all-caps baked-in titles), and relocated the top-of-README dragon hero banner to the very bottom of `README.md`.
 
 **Phase 3 Testing & QA Gates:**
-- [ ] **Visual inspection QA**: Inspect every regenerated static PNG (and any touched dragon clips) for card balance, inline GitHub readability, zero text collision, and consistent Gabarito typography.
-- [ ] **Numerical & asset integrity QA**: Full `python -m unittest discover -s tests -v` + any-seed smoke tests + synced `Plots/manifest.json`.
-- [ ] **Viewer smoke QA**: All 5 Node Viewer smoke tests remain green.
+- [x] **Visual inspection QA**: Inspected all 4 regenerated static PNGs, early/mid/final frames of `dragon_pathfinding_hero.gif`, mid frames of all 3 detail clips, and exact Gabarito pixel bounding boxes for all 4 new `880px` SVG legend strips (zero text collisions, clean card balance, cohesive typography).
+- [x] **Numerical & asset integrity QA**: Full `python -m unittest discover -s tests -v` passed (**42/42 OK**, 0 skips, 0 failures), any-seed smoke QA passed for positive (`1337`) and signed 64-bit negative (`-735619973123456789`) seeds across all 4 static figures, `Plots/` holds 27 referenced assets (**97.75 MB**, zero unreferenced files), and `Plots/manifest.json` reports all 14 targets `"current"`.
+- [x] **Viewer smoke QA**: All 5 Node Viewer smoke tests (`builtins`, `client-assets`, `worldgen-registry`, `later-assets`, `legacy1161`) passed.
 
 ---
 
